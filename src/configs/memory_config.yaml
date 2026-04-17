@@ -1,0 +1,25 @@
+# Pixi V15 [SOVEREIGN] Memory Configuration
+# Logic: Hybrid Compression & Multi-Tier Persistence
+
+# Option B: Hybrid Compression
+# Settings for syncing between fast local cache and long-term storage.
+storage_strategy:
+  primary: "local"           # High-speed SQLite/File storage
+  secondary: "supabase"      # Global long-term episodic memory
+  compression_enabled: true
+  sync_frequency_ms: 60000   # Sync every 60 seconds
+
+# Memory Weighting
+# Prioritize what the system "cares" about most.
+focus_weights:
+  code_snippets: 1.0         # Highest priority (Never forget logic)
+  research_findings: 0.8     # Critical for evolution
+  user_preferences: 0.9      # Essential for alignment
+  chat_logs: 0.4             # Low priority context
+
+# Vector Benchmarks
+vector_settings:
+  embedding_model: "all-Minilm-L6-v2"
+  dimensions: 384
+  recall_threshold: 0.75
+  auto_reindex_on_update: true

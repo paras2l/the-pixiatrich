@@ -1,0 +1,33 @@
+{
+"compilerOptions": {
+  "types": ["node"],
+
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+"lib":["ES2020","DOM","DOM.Iterable","ESNext"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": false,
+    "noImplicitAny": false,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@core/*": ["./src/core/*"],
+      "@perception/*": ["./src/perception/*"],
+      "@nlp/*": ["./src/nlp/*"],
+      "@workspace/*": ["./src/workspace/*"],
+      "@cognition/*": ["./src/cognition/*"],
+      "@planning/*": ["./src/planning/*"],
+      "@action/*": ["./src/action/*"],
+      "@memory/*": ["./src/memory/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}

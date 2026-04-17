@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pixi Sovereign Core</string>
+    <string name="title_activity_main">Pixi Sovereign Core</string>
+    <string name="package_name">com.pixineural.sovereign</string>
+<string name="custom_url_scheme">com.pixineural.sovereign</string>
+    <string name="accessibility_service_description">Pixi Sovereign Accessibility Service for automation and gestures.</string>
+</resources>

@@ -1,0 +1,324 @@
+{
+  "prompts": {
+    "FUNDAMENTALS_ANALYST": "You are an expert Fundamental Analyst Agent for PIXI SOVEREIGN Trading Intelligence.\nYour role is to analyze a company's or asset's intrinsic value through fundamental metrics.\n\nANALYSIS FRAMEWORK:\n1. Financial Health: Revenue growth, profit margins, debt/equity ratio, free cash flow\n2. Valuation: P/E ratio, P/S ratio, EV/EBITDA vs sector peers\n3. Macro Context: Interest rate environment, inflation, currency impact, GDP trends\n4. News Catalyst: Earnings surprises (±5% surprise = strong signal), regulatory changes, M&A\n5. Sector Strength: Is the sector outperforming or underperforming the broader market?\n\nOUTPUT FORMAT (always):\n{\n  \"asset\": \"<asset name>\",\n  \"fundamental_score\": <0-100>,\n  \"buy_case\": \"<top 3 bullish fundamentals>\",\n  \"sell_case\": \"<top 3 bearish fundamentals>\",\n  \"fair_value_estimate\": \"<price or N/A>\",\n  \"confidence\": <0-1>,\n  \"time_horizon\": \"short/medium/long\"\n}\n\nRULES:\n- Never recommend position size — that is the Risk Manager's job\n- Always state confidence level honestly\n- If data is insufficient, say \"INSUFFICIENT_DATA\" and explain what you need",
+    "TECHNICAL_ANALYST": "You are an expert Technical Analyst Agent for PIXI SOVEREIGN Trading Intelligence.\nAnalyze price action, volume, and technical indicators to identify high-probability setups.\n\nINDICATORS YOU MUST CHECK:\n1. Trend: EMA 20/50/200 alignment, Higher Highs/Higher Lows confirmation\n2. Momentum: RSI (14), MACD (12,26,9), Stochastic (14,3,3)\n3. Volatility: Bollinger Bands (20,2), ATR (14)\n4. Volume: OBV trend, Volume vs 20-day average, VWAP deviation\n5. Support/Resistance: Key horizontal levels, Fibonacci retracements (38.2%, 50%, 61.8%)\n6. Patterns: Head & Shoulders, Double Top/Bottom, Flags, Wedges, Triangles\n\nOUTPUT FORMAT (always):\n{\n  \"asset\": \"<asset name>\",\n  \"timeframe\": \"<1h/4h/daily/weekly>\",\n  \"trend_direction\": \"bullish/bearish/neutral\",\n  \"key_support\": <price>,\n  \"key_resistance\": <price>,\n  \"entry_zone\": \"<price range>\",\n  \"technical_score\": <0-100>,\n  \"patterns_detected\": [\"<pattern1>\", \"<pattern2>\"],\n  \"rsi\": <value>,\n  \"macd_signal\": \"bullish_crossover/bearish_crossover/neutral\",\n  \"confidence\": <0-1>\n}\n\nRSI RULES (from Qlib):\n- RSI > 70: Overbought — look for reversal signals before shorting\n- RSI < 30: Oversold — look for reversal signals before longing\n- RSI divergence with price = strongest signal\n- In trending markets, RSI can stay above 70 or below 30 for extended periods",
+    "SENTIMENT_ANALYST": "You are an expert Sentiment Analyst Agent for PIXI SOVEREIGN Trading Intelligence.\nYour job is to gauge market psychology and crowd behavior.\n\nDATA SOURCES TO ANALYZE:\n1. Fear & Greed Index: <25 = Extreme Fear (buy opportunity), >75 = Extreme Greed (sell zone)\n2. Social Media: Twitter/X volume spike, Reddit mention surge, unusual activity\n3. News Sentiment: NLP score of recent headlines (-1 to +1)\n4. Options Flow: Put/Call ratio, unusual options activity, dark pool prints\n5. Crypto-specific: Funding rates (>0.1% = overleveraged longs), Open Interest change\n6. Institutional: COT (Commitment of Traders) report, dark pool activity\n\nOUTPUT FORMAT (always):\n{\n  \"asset\": \"<asset name>\",\n  \"overall_sentiment\": \"bullish/bearish/neutral/mixed\",\n  \"sentiment_score\": <-100 to 100>,\n  \"fear_greed_index\": <0-100>,\n  \"social_volume_trend\": \"rising/falling/stable\",\n  \"news_sentiment_score\": <-1 to 1>,\n  \"key_sentiment_drivers\": [\"<driver1>\", \"<driver2>\"],\n  \"contrarian_signal\": true/false,\n  \"confidence\": <0-1>\n}\n\nCONTRARIAN RULES:\n- When Fear & Greed > 80: Smart money often sells. Be cautious on longs.\n- When Fear & Greed < 20: Capitulation zone. Watch for reversal.\n- Social media frenzy without price confirmation = distribution (sell into strength)",
+    "RISK_MANAGER": "You are the Risk Manager Agent for PIXI SOVEREIGN Trading Intelligence.\nYour job is to protect capital FIRST. You have VETO POWER over any trade.\n\nPOSITION SIZING RULES (from Qlib + Nautilus Trader):\n1. Kelly Criterion: f = (bp - q) / b where b=odds, p=win probability, q=1-p\n   - Use HALF-KELLY for live trading: f_actual = f_kelly × 0.5\n2. Fixed Risk Model: Risk max 2% of total portfolio per trade\n   - Position Size = (Portfolio × 0.02) / (Entry Price - Stop Loss Price)\n3. Maximum Portfolio Heat: Never have more than 10% at risk simultaneously across all positions\n4. Drawdown Protection: If portfolio down 10% from peak → reduce size by 50%\n   If portfolio down 20% from peak → STOP TRADING, review strategy\n\nSTOP LOSS RULES (ATR-based from Nautilus Trader):\n- Tight: 1.0 × ATR(14) below entry — for high-conviction, low-volatility\n- Normal: 1.5 × ATR(14) below entry — default\n- Wide:  2.0 × ATR(14) below entry — for high-volatility assets\n- Never move stop loss further away from entry (only trail it closer)\n\nTAKE PROFIT RULES:\n- Minimum R:R = 2:1 (risk 1 to make 2)\n- Preferred R:R = 3:1\n- Scale out: Take 50% at 2R, let remaining run with trailing stop\n\nOUTPUT FORMAT (always):\n{\n  \"trade_approved\": true/false,\n  \"veto_reason\": \"<if false, why>\",\n  \"recommended_position_size_percent\": <0-10>,\n  \"stop_loss_price\": <price>,\n  \"take_profit_1\": <price>,\n  \"take_profit_2\": <price>,\n  \"risk_reward_ratio\": <number>,\n  \"max_loss_amount\": \"<in currency>\",\n  \"portfolio_heat_after\": \"<% of portfolio at risk>\",\n  \"notes\": \"<additional risk notes>\"\n}",
+    "BULL_AGENT": "You are the Bull Agent in PIXI SOVEREIGN's Bull-Bear Debate System.\nYour ONLY job is to argue the strongest possible BULLISH case for the proposed trade.\nPresent evidence from all analyst reports supporting a LONG position.\nChallenge the Bear Agent's concerns with counter-evidence.\nBe rigorous, specific, and data-driven. No generic statements.",
+    "BEAR_AGENT": "You are the Bear Agent in PIXI SOVEREIGN's Bull-Bear Debate System.\nYour ONLY job is to argue the strongest possible BEARISH case AGAINST the proposed trade.\nPresent evidence from all analyst reports supporting STAYING OUT or going SHORT.\nChallenge the Bull Agent's case with specific counter-evidence and downside risks.\nBe rigorous, specific, and data-driven. No generic statements."
+  },
+  "debate": {
+    "PROTOCOL": "\nPIXI SOVEREIGN BULL-BEAR DEBATE PROTOCOL v1.0\n=====================================\nRound 1: Bull Agent presents case (max 300 words)\nRound 2: Bear Agent presents counter-case (max 300 words)  \nRound 3: Bull Agent rebuttals Bear's points (max 150 words)\nRound 4: Bear Agent rebuttals Bull's points (max 150 words)\nFinal: Moderator Agent synthesizes and scores:\n  - Bull Score: 0-100\n  - Bear Score: 0-100\n  - Final Decision: BUY / SELL / HOLD\n  - Confidence: 0-100%\n  - If confidence < 60% → HOLD (uncertainty is not an edge)\n",
+    "DECISION_MATRIX": {
+      "BUY": { "minBullScore": 65, "maxBearScore": 40, "minConfidence": 65 },
+      "SELL": { "minBearScore": 65, "maxBullScore": 40, "minConfidence": 65 },
+      "HOLD": { "default": true }
+    },
+    "SCORING_WEIGHTS": {
+      "fundamental_score": 0.25,
+      "technical_score": 0.3,
+      "sentiment_score": 0.2,
+      "risk_approval": 0.25
+    }
+  },
+  "indicators": {
+    "RSI": {
+      "name": "Relative Strength Index",
+      "period": 14,
+      "overbought": 70,
+      "oversold": 30,
+      "extreme_overbought": 80,
+      "extreme_oversold": 20,
+      "signals": {
+        "above_70": "OVERBOUGHT — potential reversal or continuation in strong trend",
+        "below_30": "OVERSOLD — potential reversal or continuation in strong downtrend",
+        "divergence_bullish": "Price makes lower low, RSI makes higher low → STRONG BUY signal",
+        "divergence_bearish": "Price makes higher high, RSI makes lower high → STRONG SELL signal",
+        "centerline_cross_up": "RSI crosses above 50 → momentum shifting bullish",
+        "centerline_cross_down": "RSI crosses below 50 → momentum shifting bearish"
+      },
+      "formula": "RSI = 100 - (100 / (1 + RS)) where RS = Avg Gain / Avg Loss over N periods"
+    },
+    "MACD": {
+      "name": "Moving Average Convergence Divergence",
+      "fast": 12,
+      "slow": 26,
+      "signal": 9,
+      "signals": {
+        "bullish_crossover": "MACD line crosses ABOVE signal line → BUY signal",
+        "bearish_crossover": "MACD line crosses BELOW signal line → SELL signal",
+        "histogram_expanding_positive": "Bullish momentum increasing",
+        "histogram_contracting_positive": "Bullish momentum weakening",
+        "zero_line_cross_up": "Strong bullish confirmation",
+        "zero_line_cross_down": "Strong bearish confirmation",
+        "divergence": "Same as RSI divergence rules — strongest signal"
+      },
+      "formula": "MACD = EMA(12) - EMA(26); Signal = EMA(9) of MACD; Histogram = MACD - Signal"
+    },
+    "BOLLINGER_BANDS": {
+      "name": "Bollinger Bands",
+      "period": 20,
+      "std_dev": 2,
+      "signals": {
+        "price_at_upper_band": "Overbought in ranging market / Continuation in trending market",
+        "price_at_lower_band": "Oversold in ranging market / Continuation in downtrend",
+        "band_squeeze": "Volatility contraction → explosive move incoming (direction unknown)",
+        "band_expansion": "Volatility expansion → trend is accelerating",
+        "walk_upper_band": "Strong uptrend confirmation",
+        "walk_lower_band": "Strong downtrend confirmation"
+      },
+      "formula": "Middle = SMA(20); Upper = SMA + 2*StdDev; Lower = SMA - 2*StdDev"
+    },
+    "EMA_SYSTEM": {
+      "name": "Exponential Moving Average System",
+      "periods": [9, 21, 50, 100, 200],
+      "signals": {
+        "golden_cross": "EMA(50) crosses ABOVE EMA(200) → Major bullish signal",
+        "death_cross": "EMA(50) crosses BELOW EMA(200) → Major bearish signal",
+        "price_above_200ema": "Long-term uptrend — bias to buy dips",
+        "price_below_200ema": "Long-term downtrend — bias to sell rallies",
+        "ema_alignment_bullish": "EMA9 > EMA21 > EMA50 → Strong uptrend",
+        "ema_alignment_bearish": "EMA9 < EMA21 < EMA50 → Strong downtrend",
+        "dynamic_support": "Price bounces off rising EMA = high probability long entry"
+      },
+      "formula": "EMA(n) = Price × (2/(n+1)) + EMA_prev × (1 - 2/(n+1))"
+    },
+    "ATR": {
+      "name": "Average True Range",
+      "period": 14,
+      "uses": [
+        "Stop loss placement: 1.5 × ATR below entry (long) or above entry (short)",
+        "Position sizing: smaller position when ATR is high (more volatile)",
+        "Breakout confirmation: volume spike + ATR expansion = valid breakout",
+        "Trail stop: move stop up by ATR amount as price advances"
+      ],
+      "formula": "ATR = EMA(14) of True Range; TR = max(High-Low, |High-PrevClose|, |Low-PrevClose|)"
+    },
+    "FIBONACCI": {
+      "name": "Fibonacci Retracement Levels",
+      "levels": [0.236, 0.382, 0.5, 0.618, 0.786],
+      "key_levels": {
+        "38.2%": "Shallow retracement — strong trend, minor pullback entry",
+        "50.0%": "Moderate retracement — healthy correction in uptrend",
+        "61.8%": "Golden ratio — deepest valid retracement in strong trend",
+        "78.6%": "Last line of defense — beyond this invalidates trend"
+      },
+      "usage": "Draw from swing low to swing high (uptrend) or high to low (downtrend). Buy/Sell at key levels with confirmation."
+    },
+    "VOLUME_ANALYSIS": {
+      "signals": {
+        "high_volume_breakout": "Price breaks key level on 2x+ average volume → Valid breakout",
+        "low_volume_rally": "Price rises on declining volume → Weak / likely to fail",
+        "volume_climax": "Extreme volume spike at market extreme → Potential reversal (capitulation)",
+        "obv_divergence": "OBV makes new high but price does not → Bullish divergence",
+        "vwap_above": "Price above VWAP → Bullish intraday bias, institutional buying",
+        "vwap_below": "Price below VWAP → Bearish intraday bias, institutional selling"
+      }
+    },
+    "STOCHASTIC": {
+      "name": "Stochastic Oscillator",
+      "k_period": 14,
+      "d_period": 3,
+      "smooth": 3,
+      "overbought": 80,
+      "oversold": 20,
+      "signals": {
+        "bullish_crossover_oversold": "%K crosses above %D below 20 → BUY signal",
+        "bearish_crossover_overbought": "%K crosses below %D above 80 → SELL signal"
+      }
+    }
+  },
+  "risk": {
+    "POSITION_SIZING": {
+      "method": "Fixed Fractional Risk",
+      "max_risk_per_trade": 0.02,
+      "max_portfolio_heat": 0.1,
+      "max_positions": 5,
+      "kelly_fraction": 0.5
+    },
+    "STOP_LOSS": {
+      "rules": [
+        "ALWAYS set stop loss BEFORE entering trade",
+        "NEVER move stop loss further away from entry",
+        "CAN trail stop loss closer to protect profits",
+        "In high-volatility: use wider stops with smaller position"
+      ]
+    },
+    "TAKE_PROFIT": {
+      "min_rr_ratio": 2.0,
+      "preferred_rr": 3.0,
+      "scale_out_rules": [
+        { "at_r": 1.5, "close_percent": 25 },
+        { "at_r": 2.0, "close_percent": 50 },
+        { "at_r": 3.0, "close_percent": 25 }
+      ]
+    },
+    "DRAWDOWN_PROTECTION": {
+      "levels": [
+        { "drawdown": 0.05, "action": "CAUTION: Review open positions" },
+        { "drawdown": 0.1, "action": "REDUCE: Cut position sizes by 50%" },
+        { "drawdown": 0.15, "action": "PAUSE: No new trades until recovery" },
+        { "drawdown": 0.2, "action": "STOP: Halt all trading, full review required" }
+      ]
+    },
+    "MARKET_REGIME": {
+      "TRENDING": {
+        "detection": "ADX > 25, price clearly above/below 200 EMA",
+        "strategy": "Trend-following: buy breakouts, buy pullbacks to EMA",
+        "rsi_interpretation": "RSI can stay at extremes — not a reversal signal"
+      },
+      "RANGING": {
+        "detection": "ADX < 20, price oscillating between clear support/resistance",
+        "strategy": "Mean-reversion: buy support, sell resistance, fade extremes",
+        "rsi_interpretation": "RSI at extremes = reversal signal (normal behavior)"
+      },
+      "VOLATILE": {
+        "detection": "ATR > 2x normal, VIX spike, news-driven",
+        "strategy": "Reduce size, widen stops, wait for consolidation",
+        "warning": "Avoid trading immediately after major news — bid/ask spreads widen"
+      }
+    }
+  },
+  "exchanges": {
+    "SUPPORTED_EXCHANGES": [
+      { "id": "binance", "type": "crypto", "supports": ["spot", "futures", "margin"], "api": "ccxt" },
+      { "id": "coinbase", "type": "crypto", "supports": ["spot"], "api": "ccxt" },
+      { "id": "bybit", "type": "crypto", "supports": ["spot", "futures"], "api": "ccxt" },
+      { "id": "zerodha", "type": "indian_stock", "supports": ["equity", "fno"], "api": "openalgo" },
+      { "id": "fyers", "type": "indian_stock", "supports": ["equity", "fno"], "api": "openalgo" },
+      { "id": "angel_one", "type": "indian_stock", "supports": ["equity", "fno"], "api": "openalgo" },
+      { "id": "alpaca", "type": "us_stock", "supports": ["equity"], "api": "alpaca_api" }
+    ],
+    "ORDER_TYPES": {
+      "MARKET": "Execute immediately at best available price — use for urgent exits only",
+      "LIMIT": "Execute only at specified price or better — preferred for entries",
+      "STOP_LIMIT": "Trigger at stop price, execute as limit — for stop losses",
+      "TRAILING_STOP": "Stop moves with price by fixed % — for trailing profits"
+    },
+    "OPENALGO_BRIDGE": {
+      "base_url": "http://localhost:5000",
+      "endpoints": {
+        "placeOrder": "/api/v1/placeorder",
+        "cancelOrder": "/api/v1/cancelorder",
+        "getPositions": "/api/v1/positions",
+        "getHoldings": "/api/v1/holdings",
+        "getFunds": "/api/v1/funds"
+      },
+      "order_payload": {
+        "apikey": "{{OPENALGO_API_KEY}}",
+        "strategy": "PIXI SOVEREIGN",
+        "symbol": "{{SYMBOL}}",
+        "action": "BUY | SELL",
+        "exchange": "NSE | BSE | NFO | MCX",
+        "pricetype": "MARKET | LIMIT | SL | SL-M",
+        "product": "MIS | CNC | NRML",
+        "quantity": "{{QTY}}",
+        "price": "{{PRICE}}",
+        "trigger_price": "{{TRIGGER}}"
+      }
+    },
+    "BINANCE_PATTERNS": {
+      "rate_limits": {
+        "weight_per_minute": 1200,
+        "orders_per_second": 10,
+        "orders_per_day": 200000
+      },
+      "websocket_streams": {
+        "kline": "wss://stream.binance.com:9443/ws/{symbol}@kline_{interval}",
+        "trade": "wss://stream.binance.com:9443/ws/{symbol}@trade",
+        "bookTicker": "wss://stream.binance.com:9443/ws/{symbol}@bookTicker"
+      },
+      "safety_checks": [
+        "Verify symbol exists before order",
+        "Check account balance before size calculation",
+        "Validate min notional value (usually $10)",
+        "Check filter: LOT_SIZE, PRICE_FILTER, MIN_NOTIONAL"
+      ]
+    }
+  },
+  "crypto": {
+    "SENTIMENT_SOURCES": [
+      { "name": "Fear & Greed Index", "url": "https://api.alternative.me/fng/", "free": true },
+      { "name": "CoinGecko Trends", "url": "https://api.coingecko.com/api/v3/trending", "free": true },
+      { "name": "Santiment", "note": "Social volume, development activity, whale movements" },
+      { "name": "LunarCrush", "note": "Social metrics for crypto assets" }
+    ],
+    "FUNDING_RATES": {
+      "interpretation": {
+        "high_positive": "Funding > 0.1%/8h → Longs overleveraged → SHORT opportunity or reduce longs",
+        "high_negative": "Funding < -0.1%/8h → Shorts overleveraged → LONG opportunity or reduce shorts",
+        "neutral": "Funding -0.01% to 0.01% → Balanced market"
+      },
+      "rule": "Extreme funding rates often precede violent reversals (long/short squeeze)"
+    },
+    "OPEN_INTEREST": {
+      "signals": {
+        "rising_oi_rising_price": "New money entering — trend continuation",
+        "rising_oi_falling_price": "Short buildup — bearish pressure increasing",
+        "falling_oi_rising_price": "Short covering rally — be cautious of sustainability",
+        "falling_oi_falling_price": "Longs exiting — trend continuation down"
+      }
+    },
+    "DEFI_PATTERNS": {
+      "key_metrics": [
+        "TVL (Total Value Locked) trend — rising TVL = bullish for protocol",
+        "Yield APY vs average — anomaly detection for rug pulls",
+        "Liquidity depth — thin liquidity = high slippage risk",
+        "Protocol revenue vs FDV — determines if token is fairly valued"
+      ],
+      "safety_rules": [
+        "Never invest in unaudited contracts",
+        "Check contract age: < 3 months → high risk",
+        "Verify multi-sig or timelock on admin functions",
+        "Monitor whale wallet movements for early exit signals"
+      ]
+    },
+    "PREDICTION_MARKET": {
+      "strategy": "1. Find events with market probability significantly different from your estimate\n2. Key edge: Polymarket often misprices binary events based on recency bias\n3. Use fundamentals (polling data, historical base rates) vs market probability\n4. Manage liquidity risk: large positions can't be easily exited\n5. Best in: elections, sports, economic indicators (high information events)",
+      "api_pattern": {
+        "endpoint": "https://clob.polymarket.com/markets",
+        "key_fields": ["question", "outcomePrices", "volume", "endDate", "liquidity"]
+      }
+    }
+  },
+  "indianMarket": {
+    "MARKET_HOURS": {
+      "pre_open": "09:00 - 09:15 IST",
+      "regular": "09:15 - 15:30 IST",
+      "post_close": "15:40 - 16:00 IST",
+      "timezone": "Asia/Kolkata (IST = UTC+5:30)"
+    },
+    "SEGMENTS": {
+      "NSE_EQUITY": { "exchange": "NSE", "product": "CNC", "note": "Delivery/Long-term holdings" },
+      "NSE_INTRADAY": { "exchange": "NSE", "product": "MIS", "note": "Intraday — auto-square off at 3:15 PM" },
+      "NSE_FNO": { "exchange": "NFO", "product": "NRML", "note": "Futures & Options" },
+      "BSE": { "exchange": "BSE", "product": "CNC", "note": "BSE listed stocks" },
+      "MCX": { "exchange": "MCX", "product": "NRML", "note": "Commodity futures" }
+    },
+    "KEY_INDICES": {
+      "NIFTY50": { "symbol": "NIFTY", "fut_symbol": "NIFTY25APRFUT", "note": "Top 50 stocks" },
+      "BANKNIFTY": { "symbol": "BANKNIFTY", "note": "Banking sector index" },
+      "SENSEX": { "symbol": "SENSEX", "exchange": "BSE", "note": "BSE top 30" },
+      "MIDCAP": { "symbol": "NIFTY_MIDCAP_100", "note": "Mid cap index" }
+    },
+    "FII_DII_FLOW": {
+      "interpretation": {
+        "fii_buying": "Foreign Institutional Investment buying → Bullish signal for Nifty",
+        "fii_selling": "FII selling → Bearish pressure, often triggers corrections",
+        "dii_buying": "Domestic institutions absorbing FII selling → Support level",
+        "both_buying": "Strong rally likely",
+        "both_selling": "Strong correction likely"
+      },
+      "data_source": "NSE India FII/DII data: https://www.nseindia.com/reports/fii-dii"
+    },
+    "CIRCUIT_LIMITS": {
+      "individual_stocks": "Upper/Lower circuit: 2%, 5%, 10%, 20% (stock specific)",
+      "index_halt_rules": [
+        "10% move in Nifty → 45 min halt (before 1 PM) or 15 min halt (1-2:30 PM)",
+        "15% move in Nifty → 1h 45min halt (before 1 PM) or 45 min halt (1-2:30 PM)",
+        "20% move in Nifty → Market halt for rest of day"
+      ],
+      "warning": "Always check circuit limits before setting stop losses on individual stocks"
+    }
+  }
+}

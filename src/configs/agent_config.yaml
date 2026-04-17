@@ -1,0 +1,25 @@
+# Pixi V15 [SOVEREIGN] Agent Configuration
+# Logic: Personality Sockets & Computational Budgets
+
+# Option A: Swarm Personality Matrix
+# Define the "Vibe" and Proactivity of the fleet.
+personalities:
+  research_lead:
+    proactivity: 0.8         # High drive to find new data
+    rigor: 0.9              # High requirement for citation stability
+    style: "analytical"
+  coding_guardian:
+    proactivity: 0.4         # Wait for user intent primarily
+    caution: 0.95           # Extremely high security/audit level
+    style: "precise"
+  automation_drafter:
+    proactivity: 0.6         # Suggest optimizations if CPU is low
+    minimalism: 0.8         # Prefer fewer steps over complexity
+
+# Option B: Budget Limits
+# Prevent autonomous compute cascades.
+execution_constraints:
+  max_parallel_tasks: 5
+  daily_api_token_cap: 500000
+  mission_timeout_seconds: 300
+  allow_autonomous_installation: false # Requires manual God-Approval
