@@ -1,5 +1,5 @@
 import { SovereignMemory } from '../memory/SovereignMemory';
-import { CapabilityGap } from './CapabilityAnalyzer';
+// import { CapabilityGap } from './CapabilityAnalyzer';
 import * as crypto from 'crypto';
 
 export interface ImprovementPlan {
@@ -25,7 +25,7 @@ export interface PlanBundle {
 export class ImprovementPlanner {
   constructor(private memory: SovereignMemory) {}
 
-  public async createPlans(gaps: CapabilityGap[], maxPlans = 8): Promise<PlanBundle> {
+  public async createPlans(gaps: any[], maxPlans = 8): Promise<PlanBundle> {
     const plans: ImprovementPlan[] = [];
     const targets = gaps.slice(0, maxPlans);
 
@@ -42,13 +42,13 @@ export class ImprovementPlanner {
     return bundle;
   }
 
-  private synthesizePlan(gap: CapabilityGap): ImprovementPlan {
+  private synthesizePlan(gap: any): ImprovementPlan {
     const planId = `plan-${crypto.randomBytes(4).toString('hex')}`;
     
     let architecture = 'standard_singleton_adapter';
     let filesToCreate: string[] = [];
     let filesToModify: string[] = [];
-    let tags = [...gap.tags, 'evolution_plan'];
+    let tags = ['evolution_plan'];
 
     if (gap.category === 'reliability') {
       architecture = 'resilient_retry_proxy';

@@ -10,6 +10,9 @@ export default defineConfig({
     },
   },
   build: {
+    commonjsOptions: {
+      include: [/node_modules/],
+    },
     rollupOptions: {
       external: [
         'electron',
@@ -21,7 +24,13 @@ export default defineConfig({
         'os',
         'url',
         'serialport',
-        'crypto'
+        'crypto',
+        '@pixi/utils',
+        '@pixi/math',
+        '@pixi/core',
+        '@pixi/display',
+        '@pixi/mesh',
+        '@pixi/ticker'
       ],
       output: {
         manualChunks(id) {

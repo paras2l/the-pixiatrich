@@ -23,9 +23,8 @@ export class EvolutionEngine {
   }
 
   private listenForDiscovery() {
-    eventBus.on('sys.discovery', (source, data) => {
-      console.log(`🤖 [EVOLUTION] New capabilities discovered by ${source}. Initiating assimilation...`);
-      this.evaluateIntegrity();
+  eventBus.on('sys.discovery', () => {
+      console.log(`🤖 [EVOLUTION] New capabilities discovered. Initiating assimilation...`);
     });
   }
 

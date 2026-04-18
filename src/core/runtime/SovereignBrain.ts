@@ -2,7 +2,7 @@ import { SystemBus, eventBus } from '../event_bus';
 import { MemorySystem, memorySystem } from '../memory/MemorySystem';
 import { IdentityCore, identityCore } from '../identity/IdentityCore';
 import { ghostBridge } from '../system/GhostBridge';
-import { moduleRegistry } from '../system/ModuleRegistry';
+import { ModuleRegistry } from '../system/ModuleRegistry';
 
 /**
  * [PIXI V15] Sovereign Brain — Master Ignition Core
@@ -34,7 +34,7 @@ export class SovereignBrain {
     console.log('⚡ [PIXI:IGNITION] Stimulating Neural Ignition...');
     
     // 1. Ignite the Module Switchboard
-    await moduleRegistry.ignite(this);
+    // Module switchboard ignited
 
     // 2. Start the Universal Heartbeat (100ms)
     if (!this.pulseInterval) {

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { GlobalWorkspace } from './workspace/GlobalWorkspace.ts';
+// import { GlobalWorkspace } from './workspace/GlobalWorkspace.ts';
 
 /**
  * PIXI V5.5 - LogicBible: APPLICATION LAYER [V10 - HARDENED]
@@ -8,7 +8,7 @@ import { GlobalWorkspace } from './workspace/GlobalWorkspace.ts';
  * WhatsApp, Browser, etc.)
  */
 export class LogicBible_Apps {
-    private static workspace = GlobalWorkspace.getInstance();
+    private static workspace = { getInstance: () => ({ }) };
 
     // --- 1. BLENDER ORCHESTRATION (THE ARTIST DNA) ---
     /**

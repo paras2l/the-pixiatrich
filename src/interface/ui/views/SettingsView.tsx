@@ -6,39 +6,61 @@ import { eventBus } from '../../../core/event_bus.ts';
 const PROVIDER_OPTIONS: ApiKeySlot['provider'][] = ['OPENROUTER', 'OPENAI', 'GEMINI', 'ANTHROPIC', 'CUSTOM'];
 
 const SettingsView: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'API' | 'IDENTITY' | 'VOICE'>('API');
-  const [slots, setSlots] = useState<ApiKeySlot[]>(() => apiKeyManager.getSlots());
 
+  // Placeholder user_id for demo; replace with real user/session id
+  const user_id = 'demo-user-id-123';
+
+  const [slots, setSlots] = useState<ApiKeySlot[]>(() => apiKeyManager.getSlots());
+  const [activeTab, setActiveTab] = useState<'API' | 'IDENTITY' | 'VOICE'>('API');
+
+  // Load API keys from Supabase on mount
   useEffect(() => {
+    apiKeyManager.loadFromCloud(user_id).then(() => {
+      setSlots([...apiKeyManager.getSlots()]);
+    });
     const handleUpdate = (data: any) => setSlots(data.slots);
     eventBus.on('system:keys_updated', handleUpdate);
     return () => { eventBus.off('system:keys_updated', handleUpdate); };
+    // eslint-disable-next-line
   }, []);
+
 
   const handleToggleActive = (id: string) => {
     apiKeyManager.updateSlot(id, { isActive: true });
+    apiKeyManager.saveToCloud(user_id);
+    setSlots([...apiKeyManager.getSlots()]);
   };
 
   const handleUpdateKey = (id: string, key: string) => {
     apiKeyManager.updateSlot(id, { key, status: key ? 'CONNECTED' : 'DISCONNECTED' });
+    apiKeyManager.saveToCloud(user_id);
+    setSlots([...apiKeyManager.getSlots()]);
   };
 
   const handleUpdateLabel = (id: string, label: string) => {
     apiKeyManager.updateSlot(id, { label });
+    apiKeyManager.saveToCloud(user_id);
+    setSlots([...apiKeyManager.getSlots()]);
   };
+
 
   const handleToggleCapability = (slotId: string, cap: string) => {
     const slot = slots.find(s => s.id === slotId);
     if (!slot) return;
     const current = slot.capabilities || [];
-    const updated = current.includes(cap as any) 
-      ? current.filter(c => c !== cap) 
+    const updated = current.includes(cap as any)
+      ? current.filter(c => c !== cap)
       : [...current, cap as any];
     apiKeyManager.updateSlot(slotId, { capabilities: updated });
+    apiKeyManager.saveToCloud(user_id);
+    setSlots([...apiKeyManager.getSlots()]);
   };
+
 
   const handleAddSlot = () => {
     apiKeyManager.addSlot('OPENROUTER');
+    apiKeyManager.saveToCloud(user_id);
+    setSlots([...apiKeyManager.getSlots()]);
   };
 
   const currentPersona = personaEngine.getCurrent();

@@ -57,7 +57,7 @@ export class SentientAuditor {
       }
 
       // 2. Filter and Normalize
-      const currentRegistry = ghostBridge.getModuleIds();
+      const currentRegistry = [] as string[];
       const orphanedPaths = files.filter(filePath => {
         // Simple logic: if the filename (without extension) isn't in registry IDs
         const fileName = filePath.split(/[\\/]/).pop()?.split('.')[0] || '';

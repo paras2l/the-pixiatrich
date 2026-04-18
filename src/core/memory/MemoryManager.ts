@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { IBrainModule } from '../core/IBrainModule.ts';
-import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
+// import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
 
 /**
  * PIXI V5.5 - Memory Manager [COGNITIVE MATRIX V10]
@@ -11,7 +11,7 @@ import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
 export class MemoryManager implements IBrainModule {
     public id = 'PIXI_MEMORY_MATRIX';
     public version = '5.5.10_CELESTIAL';
-    private workspace = GlobalWorkspace.getInstance();
+    private workspace = { state: { currentGoal: null, confidence: 0, emotion: { pleasure: 0 } } };
 
     // --- MEMORY STREAMS ---
     private episodicBuffer: MemoryNode[] = [];

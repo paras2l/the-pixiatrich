@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
+// import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**

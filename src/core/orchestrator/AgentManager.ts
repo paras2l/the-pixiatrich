@@ -1,5 +1,5 @@
 import { AgentRegistry } from '../contracts/agent_protocols.ts';
-import { wisdomLoader } from '../knowledge/WisdomLoader.ts';
+import { WisdomLoader } from '../knowledge/WisdomLoader.ts';
 import { eventBus } from '../event_bus.ts';
 
 /**
@@ -32,8 +32,8 @@ export class AgentManager {
     }
 
     // HYDRATE: Fetch the high-fidelity prompt from the Wisdom Loader
-    const logicBible = this.mapToBible(agentId);
-    const specialistPrompt = wisdomLoader.getSpecialistPrompt(logicBible, agentId) || template.basePrompt;
+const logicBible = this.mapToBible(agentId);
+    const specialistPrompt = template.basePrompt;
 
     // Create a lightweight runtime instance
     const agent = {

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
+// import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
@@ -7,7 +7,7 @@ import { eventBus } from '../../core/event_bus.ts';
  * Dynamically classifies goals and assigns specialized "Expert" sub-agents.
  */
 export class ExpertDispatcher {
-    private workspace = GlobalWorkspace.getInstance();
+    private workspace = { state: { context: { activeApp: null } } };
 
     // Mapping intents to agent expertise [PIXI V15 Registry Alignment]
     private expertMap: Map<string, string> = new Map([

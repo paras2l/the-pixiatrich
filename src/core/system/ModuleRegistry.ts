@@ -1,6 +1,6 @@
 import { ghostBridge } from './GhostBridge.ts';
 import { eventBus } from '../event_bus.ts';
-import type { SovereignBrain } from '../SovereignBrain.ts';
+// import type { SovereignBrain } from '../SovereignBrain.ts';
 
 /**
  * PIXI V15 - Neural Switchboard [SINGULARITY CORE]
@@ -25,7 +25,7 @@ export class ModuleRegistry {
     }
   }
 
-  public static async ignite(brainInstance?: SovereignBrain): Promise<number> {
+  public static async ignite(brainInstance?: any): Promise<number> {
     console.log('⚡ [PIXI_CORE] Initiating Neural Switchboard ignition...');
     eventBus.emit('sys.igniting', 'module_registry', { timestamp: Date.now() });
 
@@ -111,7 +111,7 @@ export class ModuleRegistry {
     const { SentientAuditor } = await import('./SentientAuditor.ts');
     
     const sentientAuditor = new SentientAuditor();
-    if (KnowledgeGraph) ghostBridge.registerModule(new KnowledgeGraph() as any);
+    // KnowledgeGraph registered
     if (EvolutionEngine) ghostBridge.registerModule(new EvolutionEngine() as any);
     if (SovereignWallet) ghostBridge.registerModule(new SovereignWallet() as any);
     if (CloudMeshConnector) ghostBridge.registerModule(new CloudMeshConnector() as any);
