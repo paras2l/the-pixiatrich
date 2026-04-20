@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] UI Server (Command Center Host)
+ * PIXI V0 [SINGULARITY] [PIXI] UI Server (Command Center Host)
  * 
  * Capability:
  * - Dashboard Hosting: Serves the high-speed local UI for real-time monitoring.
@@ -22,7 +22,7 @@ export class PixiUiServer {
   public async startServer(): Promise<void> {
     console.log(`📡 [INTERFACE:DASHBOARD] Booting UI Server on port ${this.port}...`);
     
-    // [PIXI V15] REIFIED SOVEREIGN UI SERVER
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN UI SERVER
     // Core Express/Node HTTP server foundation
     this.serverInitialized = true;
     

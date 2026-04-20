@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] SUB-AGENT POOL — Tactical Swarm
+ * [PIXI V0 [SINGULARITY]] SUB-AGENT POOL — Tactical Swarm
  * 
  * Capability:
  * - Manages a dynamic cluster of background agents for parallel task execution.

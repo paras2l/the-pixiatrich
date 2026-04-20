@@ -50,7 +50,7 @@ export class ActionCore {
   }
 
   /**
-   * [PIXI V15] REIFIED PAYLOAD EXECUTION
+   * [PIXI V0 [SINGULARITY]] REIFIED PAYLOAD EXECUTION
    * Dispatches to specific tools or shell commands.
    */
   async executePayload(payload: Record<string, any>): Promise<ActionResult> {

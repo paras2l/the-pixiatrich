@@ -1,5 +1,5 @@
 /**
- * PIXI V7.0 - SOVEREIGN MEMORY SYSTEM [COGNITIVE REPOSITORY]
+ * PIXI V0 [SINGULARITY].0 - SOVEREIGN MEMORY SYSTEM [COGNITIVE REPOSITORY]
  * 
  * Capability:
  * - Unified Episodic & Semantic Memory: Self-referential neural storage.
@@ -10,7 +10,7 @@ export class SovereignMemory {
   private shortTerm: Map<string, any> = new Map();
 
   public async remember(key: string, value: any, tags: string[] = []): Promise<void> {
-    console.log(`🧠 [MEMORY] Reifying Knowledge: ${key} [Tags: ${tags.join(', ')}]`);
+    // console.log(`🧠 [MEMORY] Reifying Knowledge: ${key} [Tags: ${tags.join(', ')}]`);
     this.shortTerm.set(key, { value, timestamp: new Date().toISOString(), tags });
   }
 

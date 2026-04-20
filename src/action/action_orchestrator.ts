@@ -7,7 +7,7 @@ import { commandExecutor } from './controllers/CommandExecutor.ts';
 import { platformAdapter } from './automation_system/PlatformAdapter.ts';
 
 /**
- * PIXI V5 [PIXI] Action Orchestrator
+ * PIXI V0 [SINGULARITY] [PIXI] Action Orchestrator
  * 
  * Capability:
  * - Reflex Routing (Thought -> Muscle)

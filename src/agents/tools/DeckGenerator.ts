@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] DECK GENERATOR — Creative Hub
+ * [PIXI V0 [SINGULARITY]] DECK GENERATOR — Creative Hub
  * 
  * Capability:
  * - Generates high-fidelity slide decks and presentations.

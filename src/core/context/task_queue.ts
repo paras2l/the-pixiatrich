@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Task Queue (Workspace Symphony)
+ * PIXI V0 [SINGULARITY] [PIXI] Task Queue (Workspace Symphony)
  * 
  * Capability:
  * - Parallel Execution Flow: Manages concurrent mission tasks with dependency resolving.

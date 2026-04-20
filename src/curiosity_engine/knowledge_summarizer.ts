@@ -3,7 +3,7 @@
 
 import { ResearchQuestion } from './question_generator';
 import { ResearchBatch, ResearchHit } from './research_agent';
-import { SovereignMemory } from '../core/memory/SovereignMemory';
+import { SovereignMemory } from "../core/memory/SovereignMemory";
 
 export interface SummaryRecord {
   summaryId: string;

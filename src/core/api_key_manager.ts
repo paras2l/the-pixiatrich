@@ -13,7 +13,18 @@ export interface ApiKeySlot {
 }
 
 export class ApiKeyManager {
-  private slots: ApiKeySlot[] = [];
+  private slots: ApiKeySlot[] = [
+    // Default slot so the settings UI always has something to show on first run
+    {
+      id: 'default_slot_groq',
+      provider: 'GROQ',
+      key: '',
+      status: 'DISCONNECTED',
+      capabilities: ['GENERAL', 'REASONING'],
+      isActive: false,
+      label: 'Groq (Llama3 — Free & Fast)'
+    }
+  ];
 
   // Load API keys from Supabase for the current user
   async loadFromCloud(user_id: string) {
@@ -21,7 +32,9 @@ export class ApiKeyManager {
     if (!client) return;
     // Simulate fetch for stub client (replace with real fetch logic for production)
     const { data, error } = { data: [], error: null };
-    if (!error && Array.isArray(data)) {
+    // ⚠️ Only overwrite local slots if cloud returns actual data.
+    // This prevents the stub [] response from wiping the default slot.
+    if (!error && Array.isArray(data) && data.length > 0) {
       this.slots = data.map((row: any) => ({
         id: row.id,
         provider: row.provider || '',
@@ -52,8 +65,13 @@ export class ApiKeyManager {
   }
 
   getKey(key: string): string {
-    const envKey = process.env[`PIXIE_${key.toUpperCase()}`];
-    return envKey || '';
+    const envKeyName = `PIXIE_${key.toUpperCase()}`;
+    // 1. Try Node process.env (or shim)
+    if (typeof process !== 'undefined' && process.env && process.env[envKeyName]) {
+      return process.env[envKeyName] || '';
+    }
+    // 2. Fallback to empty
+    return '';
   }
 
   getSlots(): ApiKeySlot[] {
@@ -72,7 +90,15 @@ export class ApiKeyManager {
     }
   }
 
-  addSlot(provider: string): void {
+  addSlot(provider: string = 'OPENROUTER'): void {
+    const providerLabels: Record<string, string> = {
+      'OPENROUTER': 'OpenRouter (Multi-Model)',
+      'GROQ': 'Groq (Llama3 — Free & Fast)',
+      'GEMINI': 'Google Gemini',
+      'OPENAI': 'OpenAI (GPT-4o)',
+      'ANTHROPIC': 'Anthropic (Claude)',
+      'CUSTOM': 'Custom Endpoint'
+    };
     this.slots.push({
       id: `slot_${Date.now()}`,
       provider,
@@ -80,7 +106,7 @@ export class ApiKeyManager {
       status: 'DISCONNECTED',
       capabilities: [],
       isActive: false,
-      label: provider
+      label: providerLabels[provider] || provider
     });
   }
 

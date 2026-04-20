@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] STT GATEWAY — Auditory Hub
+ * [PIXI V0 [SINGULARITY]] STT GATEWAY — Auditory Hub
  * 
  * Capability:
  * - Bridges the microphone stream to Speech-to-Text models (Whisper/Realtime).

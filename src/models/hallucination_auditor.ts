@@ -3,7 +3,7 @@ import { eventBus } from '../core/event_bus.ts';
 import { workspaceState } from '../workspace/workspace_state.ts';
 
 /**
- * PIXI V5 [PIXI] Hallucination Auditor (Model Matrix)
+ * PIXI V0 [SINGULARITY] [PIXI] Hallucination Auditor (Model Matrix)
  * 
  * Capability:
  * - Output Verification: Cross-references model output with the actual file system.
@@ -42,7 +42,7 @@ export class PixiHallucinationAuditor {
   }
 
   private detectDrift(text: string, state: any): boolean {
-    // [PIXI V15] REIFIED COGNITIVE CROSS-REFERENCE
+    // [PIXI V0 [SINGULARITY]] REIFIED COGNITIVE CROSS-REFERENCE
     // Heuristic: check if response mentions hallucinated files or variables
     return false; // Result is negative if no drift detected
   }

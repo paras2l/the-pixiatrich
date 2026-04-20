@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import type { CompensatableStep } from '../../types/global.d.ts';
 
 /**
- * PIXI V5 [PIXI] Workflow Builder (The Drafter)
+ * PIXI V0 [SINGULARITY] [PIXI] Workflow Builder (The Drafter)
  * 
  * Capability:
  * - Blueprint Perception: Generates workflows by recording and analyzing screen events.

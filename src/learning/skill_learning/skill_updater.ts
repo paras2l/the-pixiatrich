@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Skill Updater (Capability Evolution)
+ * PIXI V0 [SINGULARITY] [PIXI] Skill Updater (Capability Evolution)
  * 
  * Capability:
  * - Capability Hot-Swap: Dynamically updates agent protocols based on proven improvements.
@@ -31,7 +31,7 @@ export class PixiSkillUpdater {
   public async applySkillUpdate(target: string, result: any): Promise<void> {
     console.log(`🧠 [LEARNING:UPDATER] Applying cognitive patch to: ${target}`);
     
-    // [PIXI V15] REIFIED PROTOCOL HOT-SWAP
+    // [PIXI V0 [SINGULARITY]] REIFIED PROTOCOL HOT-SWAP
     // Functional transition to reified capability state
 
     // In production, this would modify the agent's internal configuration or source logic.
@@ -51,7 +51,7 @@ export class PixiSkillUpdater {
    */
   public registerNewSkill(blueprint: any): void {
     console.log(`🧠 [LEARNING:UPDATER] Registering permanent skill: ${blueprint.id}`);
-    // [PIXI V15] REIFIED BLUEPRINT EXTRACTION
+    // [PIXI V0 [SINGULARITY]] REIFIED BLUEPRINT EXTRACTION
     // Functional neural extraction of successful pattern
     eventBus.emit('memory:semantic:skill_registered', blueprint);
   }

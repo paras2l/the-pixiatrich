@@ -1,7 +1,7 @@
 import { eventBus } from '../core/event_bus';
 
 /**
- * [PIXI V15] SECURITY GUARD — Peripheral Defense
+ * [PIXI V0 [SINGULARITY]] SECURITY GUARD — Peripheral Defense
  * 
  * Capability:
  * - Monitors neural pathways for unauthorized access.

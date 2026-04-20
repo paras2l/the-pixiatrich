@@ -3,7 +3,7 @@ import { browserDriver, BrowserAction } from './browser_driver.ts';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Web Navigator
+ * PIXI V0 [SINGULARITY] [PIXI] Web Navigator
  * 
  * Capability:
  * - Multi-Step Autonomous Browsing

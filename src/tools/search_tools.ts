@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 Search Tools (The Web Scout)
+ * PIXI V0 [SINGULARITY] Search Tools (The Web Scout)
  * 
  * Capability:
  * - Multi-provider web search
@@ -39,7 +39,7 @@ export class PixiSearchTools {
     console.log(`🌐 [TOOLS:SEARCH] Executing search: ${query}`);
     
     try {
-      // [PIXI V15] REIFIED SEARCH GATEWAY
+      // [PIXI V0 [SINGULARITY]] REIFIED SEARCH GATEWAY
       // In a production environment, this bridges to the SearchGateway stream
       const results: SearchResult[] = []; 
       

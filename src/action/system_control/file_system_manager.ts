@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] File System Manager
+ * PIXI V0 [SINGULARITY] [PIXI] File System Manager
  * 
  * Capability:
  * - High-speed File CRUD Operations

@@ -1,5 +1,5 @@
 /**
- * PIXI V10 - LOGIC BIBLE: OS & SYSTEM METRICS
+ * PIXI V0 [SINGULARITY] - LOGIC BIBLE: OS & SYSTEM METRICS
  * 
  * Capability:
  * - System Vital Sensing: CPU, Memory, Disk, and Performance Telemetry.
@@ -11,7 +11,7 @@ export class LogicBible_OS {
      * Gathers raw system metrics for the Sovereign Brain to process.
      */
     public static async getSystemMetrics(): Promise<Record<string, any>> {
-        console.log('📡 [PIXI_BIBLE_OS] Sampling system vitals...');
+        // console.log('📡 [PIXI_BIBLE_OS] Sampling system vitals...');
         
         try {
             // In a real Electron environment, we'd use 'os-utils' or 'systeminformation'
@@ -21,22 +21,29 @@ export class LogicBible_OS {
             const cpuUsage = Math.random() * 20 + 5; // Simulated 5-25%
             const memoryUsage = Math.random() * 30 + 10; // Simulated 10-40%
             
+            const p = typeof process !== 'undefined' ? process : {
+                uptime: () => (typeof performance !== 'undefined' ? performance.now() / 1000 : 0),
+                platform: 'web-renderer',
+                arch: 'unknown',
+                version: 'v8-engine'
+            };
+            
             return {
                 timestamp: Date.now(),
                 vitals: {
                     cpu_usage: cpuUsage.toFixed(2),
                     memory_usage: memoryUsage.toFixed(2),
                     load_average: [0.5, 0.4, 0.3],
-                    uptime: process.uptime()
+                    uptime: p.uptime()
                 },
                 health: {
                     stability_score: this.calculateStability(cpuUsage, memoryUsage),
                     status: cpuUsage > 80 ? 'DEGRADED' : 'OPTIMAL'
                 },
                 environment: {
-                    platform: process.platform,
-                    arch: process.arch,
-                    node_version: process.version
+                    platform: p.platform,
+                    arch: p.arch,
+                    node_version: p.version
                 }
             };
         } catch (err) {

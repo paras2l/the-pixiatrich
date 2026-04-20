@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Learning Orchestrator (Evolution Mission Control)
+ * PIXI V0 [SINGULARITY] [PIXI] Learning Orchestrator (Evolution Mission Control)
  * 
  * Capability:
  * - Neural Plasticity: Schedules meta-cognitive tasks to improve system performance.

@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] QA Lab (Validation Suite)
+ * PIXI V0 [SINGULARITY] [PIXI] QA Lab (Validation Suite)
  * 
  * Capability:
  * - Autonomous Unit Testing: Generates and runs validation scripts for all cognitive mission outcomes.
@@ -26,7 +26,7 @@ export class PixiQaLab {
   public async runPostMissionQA(missionId: string, result: any): Promise<void> {
     console.log(`🧪 [TESTS:QA_LAB] Running autonomous validation for Mission: ${missionId}`);
 
-    // [PIXI V15] REIFIED SOVEREIGN VALIDATION
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN VALIDATION
     const qaResult = {
       passed: true,
       coverage: 0.95,

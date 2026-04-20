@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Pilot Proxy (The Cyber-Ghost Avatar)
+ * PIXI V0 [SINGULARITY] Pilot Proxy (The Cyber-Ghost Avatar)
  * 
  * Visual Indicator for Path E2:
  * - Watching: Gold Iris

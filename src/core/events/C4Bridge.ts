@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * PIXI V5.5 [PIXI] — C4 BRIDGE [UNIFIED CONSCIOUSNESS]
+ * PIXI V0 [SINGULARITY].5 [PIXI] — C4 BRIDGE [UNIFIED CONSCIOUSNESS]
  * 
  * Role:
  * - Direct synthesis of Zylos-Core "C4 Bridge" logic.
@@ -83,7 +83,7 @@ export class C4Bridge {
    */
   public async syncContext(targetSource: string): Promise<any> {
     console.log(`🔄 [C4-BRIDGE] Synchronizing Neural Context with ${targetSource}...`);
-    // [PIXI V15] REIFIED: Bridge to global event context
+    // [PIXI V0 [SINGULARITY]] REIFIED: Bridge to global event context
     const recentEvents = [...this.activeStreams.values()].slice(-10);
     return { 
         status: 'Synced', 

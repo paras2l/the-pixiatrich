@@ -1,9 +1,25 @@
-import { AgentRegistry } from '../contracts/agent_protocols.ts';
+import { AgentRegistry, AgentProfile } from '../contracts/agent_protocols.ts';
 import { WisdomLoader } from '../knowledge/WisdomLoader.ts';
 import { eventBus } from '../event_bus.ts';
 
+export class AgentProfileImpl implements AgentProfile {
+  agentId: string;
+  name: string;
+  status: 'idle' | 'busy' | 'unavailable';
+  basePrompt: string;
+  capabilities: string[];
+
+  constructor(init: Partial<AgentProfile>) {
+    this.agentId = init.agentId || '';
+    this.name = init.name || '';
+    this.status = init.status || 'idle';
+    this.basePrompt = init.basePrompt || '';
+    this.capabilities = init.capabilities || [];
+  }
+}
+
 /**
- * [PIXI V15] Agent Manager — Specialist Bridge
+ * [PIXI V0 [SINGULARITY]] Agent Manager — Specialist Bridge
  * 
  * Capability:
  * - Bridges the ExpertDispatcher to the AgentRegistry logic.
@@ -12,10 +28,37 @@ import { eventBus } from '../event_bus.ts';
  * - HYDRATED: Now uses WisdomLoader to inject Logic Bible prompts.
  */
 export class AgentManager {
+  public id = 'PIXI_AGENT_MANAGER';
+  public version = '0.0.0-singularity';
+  public status = 'active';
+
   private instances: Map<string, any> = new Map();
+  private profiles: Map<string, AgentProfileImpl> = new Map();
 
   constructor() {
     console.log('🤖 [PIXI:MANAGER] Hyper-Specialist Agent Manager initialized.');
+    this.syncFromRegistry();
+  }
+
+  private syncFromRegistry(): void {
+    const registryAgents = AgentRegistry.all();
+    for (const raw of registryAgents) {
+      if (!this.profiles.has(raw.agentId)) {
+        this.profiles.set(raw.agentId, new AgentProfileImpl(raw));
+      }
+    }
+  }
+
+  public listAgents(): AgentProfileImpl[] {
+    return Array.from(this.profiles.values());
+  }
+
+  public updateAgentStatus(agentId: string, status: 'idle' | 'busy' | 'unavailable'): void {
+    const profile = this.profiles.get(agentId);
+    if (profile) {
+      profile.status = status;
+      eventBus.emit('agent:status_changed', { agentId, status });
+    }
   }
 
   /**
@@ -24,37 +67,24 @@ export class AgentManager {
   public async getAgent(agentId: string): Promise<any> {
     if (this.instances.has(agentId)) return this.instances.get(agentId);
 
-    // Resolve agent from registry
-    const template = AgentRegistry.getAgent(agentId);
-    if (!template) {
+    const profile = this.profiles.get(agentId);
+    if (!profile) {
       console.warn(`⚠️ [PIXI:MANAGER] Unknown agent ID: ${agentId}. Falling back to Researcher.`);
       return this.getAgent('PIXI_RESEARCHER');
     }
 
-    // HYDRATE: Fetch the high-fidelity prompt from the Wisdom Loader
-const logicBible = this.mapToBible(agentId);
-    const specialistPrompt = template.basePrompt;
-
-    // Create a lightweight runtime instance
     const agent = {
       id: agentId,
-      name: template.name,
-      prompt: specialistPrompt,
+      name: profile.name,
+      prompt: profile.basePrompt,
       run: async (task: string) => {
         console.log(`📡 [PIXI:AGENT:${agentId}] Executed with Logic Bible Wisdom.`);
-        // In a real execution, this would be the prompt sent to the LLM
         return `[REIFIED OUTPUT FROM ${agentId}] using wisdom.`;
       }
     };
 
     this.instances.set(agentId, agent);
     return agent;
-  }
-
-  private mapToBible(agentId: string): 'Trading' | 'Researcher' | 'Coder' {
-    if (agentId.includes('TRADING') || agentId.includes('FUNDAMENTALS')) return 'Trading';
-    if (agentId.includes('RESEARCHER') || agentId.includes('SEARCH')) return 'Researcher';
-    return 'Coder';
   }
 
   public async broadcast(message: string) {

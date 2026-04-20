@@ -58,7 +58,7 @@ export class ToolDetector {
     if (!plan.steps) return needs;
 
     for (const step of plan.steps) {
-      // [PIXI V15] REIFIED CAPABILITY DETECTION
+      // [PIXI V0 [SINGULARITY]] REIFIED CAPABILITY DETECTION
       if (step.tool === 'ACQUIRE_TOOL' || (step.notes && step.notes.includes('acquire tool'))) {
         needs.push(this.createNeed({
           toolName: step.acquiredToolName || 'new_capability',

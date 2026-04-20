@@ -128,7 +128,7 @@ export class GoalManager {
             order: i + 1,
             priority: 80 - (i * 5),
             status: 'pending',
-            dependsOn: i > 0 ? [milestones[i - 1].milestoneId] : [], // [PIXI V15] REIFIED DEPENDENCY
+            dependsOn: i > 0 ? [milestones[i - 1].milestoneId] : [], // [PIXI V0 [SINGULARITY]] REIFIED DEPENDENCY
             metadata: {}
         });
     }

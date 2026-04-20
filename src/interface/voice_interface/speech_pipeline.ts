@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Speech Pipeline (Voice Interface)
+ * PIXI V0 [SINGULARITY] [PIXI] Speech Pipeline (Voice Interface)
  * 
  * Capability:
  * - Stream Normalization: Cleans and stabilizes audio chunks for consistent recognition.
@@ -26,7 +26,7 @@ export class PixiSpeechPipeline {
   public stabilizeAndRoute(rawAudio: any): void {
     console.log(`🎤 [VOICE:PIPELINE] Stabilizing audio stream...`);
     
-    // [PIXI V15] REIFIED SOVEREIGN SPEECH PIPELINE
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN SPEECH PIPELINE
     // Core audio DSP pipeline integration
 
     const processedAudio = { ...rawAudio, normalized: true };

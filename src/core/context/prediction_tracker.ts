@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Prediction Tracker (Workspace Symphony)
+ * PIXI V0 [SINGULARITY] [PIXI] Prediction Tracker (Workspace Symphony)
  * 
  * Capability:
  * - Accuracy Audit: Compares simulation predictions against actual mission outcomes.

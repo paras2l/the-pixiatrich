@@ -2,7 +2,7 @@ import { eventBus } from '../core/event_bus.ts';
 import { startupNexus } from '../heartbeat/life/startup_nexus.ts';
 
 /**
- * PIXI V5 [PIXI] Health Monitor
+ * PIXI V0 [SINGULARITY] [PIXI] Health Monitor
  * 
  * Capability:
  * - Real-time Vitals Tracking (Latency/Success Rate)

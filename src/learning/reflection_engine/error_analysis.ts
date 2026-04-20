@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Error Analysis Engine (Reflection)
+ * PIXI V0 [SINGULARITY] [PIXI] Error Analysis Engine (Reflection)
  * 
  * Capability:
  * - Lesson Distillation: Analyzes raw failures and extracts cognitive lessons.

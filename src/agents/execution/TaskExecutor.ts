@@ -11,7 +11,7 @@ export interface TaskPacket {
 }
 
 /**
- * PIXI V5 [PIXI] Task Executor
+ * PIXI V0 [SINGULARITY] [PIXI] Task Executor
  * 
  * Capability:
  * - Direct Neural/Tool Actuation.

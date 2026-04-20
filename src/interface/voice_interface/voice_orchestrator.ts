@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Voice Orchestrator (Voice Interface)
+ * PIXI V0 [SINGULARITY] [PIXI] Voice Orchestrator (Voice Interface)
  * 
  * Capability:
  * - Conversation Pacing: Manages turn-taking and dialogue flow for voice-first interactions.

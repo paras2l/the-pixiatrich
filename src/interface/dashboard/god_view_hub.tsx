@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 God-View Hub (3D Neural Space)
+ * PIXI V0 [SINGULARITY] God-View Hub (3D Neural Space)
  * 
  * Capability:
  * - High-performance 3D projection on 2D Canvas

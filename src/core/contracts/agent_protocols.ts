@@ -1,11 +1,19 @@
-// @ts-nocheck
 /**
- * PIXI V6 — LogicBible: AGENT TEMPLATES (LOGIC LAYER)
+ * PIXI V0 [SINGULARITY] — Agent Registry & Coordination Layer
  *
  * This file contains the agent registry and coordination logic.
  * The static data (templates, workflows) is now loaded via JSON 
  * to prevent Rollup stack overflow.
  */
+
+// ─── AGENT PROFILE CONTRACT ───────────────────────────────────────────────────
+export interface AgentProfile {
+  agentId: string;
+  name: string;
+  status: 'idle' | 'busy' | 'unavailable';
+  basePrompt: string;
+  capabilities: string[];
+}
 
 // ─── RUNTIME DATA INJECTION ──────────────────────────────────────────────────
 export let RAG_PATTERNS = {};
@@ -32,7 +40,7 @@ export class AgentRegistry {
 
   static register(): void {
     Object.entries(SPECIALIST_AGENTS).forEach(([key, agent]) => {
-      this.agents.set(agent.name, agent);
+      this.agents.set((agent as any).name, agent);
     });
   }
 
@@ -50,7 +58,7 @@ export class AgentRegistry {
           if (agentName === 'RESEARCH_AGENT') return 'PIXI_RESEARCHER';
           if (agentName === 'CODER_AGENT') return 'PIXI_CODER';
           if (agentName === 'TRADING_AGENT') return 'PIXI_TRADER';
-          return agentName;
+          return agentName as string;
       }
     }
     
@@ -61,6 +69,16 @@ export class AgentRegistry {
     const agent = this.getAgent(agentName);
     if (!agent) return task;
     return `${agent.system_prompt}\n\nTASK: ${task}\n\nCONTEXT: ${context}`;
+  }
+
+  static all(): AgentProfile[] {
+    return Array.from(this.agents.values()).map((agent: any) => ({
+      agentId: agent.name || 'UNKNOWN',
+      name: agent.name || 'Unknown Agent',
+      status: 'idle' as const,
+      basePrompt: agent.system_prompt || '',
+      capabilities: agent.capabilities || []
+    }));
   }
 }
 

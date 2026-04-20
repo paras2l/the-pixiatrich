@@ -1,7 +1,7 @@
 // AgentHealthManager for advanced PIXI orchestration
 // SOVEREIGN PIXI Logic PIXI.core_advanced.agent_health_manager
 
-import { AgentManager, AgentProfileImpl } from './agent_manager';
+import { AgentManager, AgentProfileImpl } from './orchestrator/AgentManager';
 import { MemorySystem } from './memory/MemorySystem';
 
 export interface AgentHealthState {

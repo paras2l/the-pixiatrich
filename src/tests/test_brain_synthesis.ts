@@ -16,7 +16,7 @@ async function runVerification() {
   const perception = new PerceptionCore();
   const systemMonitor = new MockSystemMonitor();
   
-  // [PIXI V15] REIFIED CORE ENGINES
+  // [PIXI V0 [SINGULARITY]] REIFIED CORE ENGINES
   const orchestrator = new AgentOrchestrator(null as any, null as any, memory);
 
   const brain = new SovereignBrain(memory as any);

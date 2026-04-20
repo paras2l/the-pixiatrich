@@ -1,7 +1,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V7.0 Data Processors (The Knowledge Digestor)
+ * PIXI V0 [SINGULARITY].0 Data Processors (The Knowledge Digestor)
  * 
  * Capability:
  * - Web Scraping (Native Reification)

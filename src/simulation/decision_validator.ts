@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Decision Validator (Simulation Layer)
+ * PIXI V0 [SINGULARITY] [PIXI] Decision Validator (Simulation Layer)
  * 
  * Capability:
  * - Multi-Outcome Simulator: Evaluates agent plans against Best-Case and Failure branches.

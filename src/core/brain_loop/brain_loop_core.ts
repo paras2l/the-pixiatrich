@@ -1,5 +1,5 @@
 /**
- * PIXI V15 [REIFIED] BRAIN LOOP CORE
+ * PIXI V0 [SINGULARITY] [REIFIED] BRAIN LOOP CORE
  * Central orchestration for sensory, reasoning, and action cycles.
  */
 
@@ -253,7 +253,7 @@ private _deriveNotes(
   private _persist(report: BrainLoopCycleReport): void {
     const stability = this.stabilityCore.memorySystem;
     if (!stability) return;
-    // [PIXI V15] REIFIED PERSISTENCE
+    // [PIXI V0 [SINGULARITY]] REIFIED PERSISTENCE
     const payload = { cycle: report.cycleId, timestamp: report.timestamp };
     localStorage.setItem('brain_loop:last_cycle', JSON.stringify(payload));
   }

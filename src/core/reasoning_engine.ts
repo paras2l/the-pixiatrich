@@ -314,7 +314,7 @@ export class ReasoningCore {
     const persona = personaEngine.getCurrent();
     const isPatrick = persona === 'PATRICK';
 
-    // [PIXI V15] ADAPTIVE PERSONA WEIGHTING
+    // [PIXI V0 [SINGULARITY]] ADAPTIVE PERSONA WEIGHTING
     const WEIGHTS = {
       quality: isPatrick ? 0.15 : 0.30,   // PIXI prioritizes Quality
       speed: isPatrick ? 0.30 : 0.15,     // PATRICK prioritizes Speed
@@ -327,7 +327,7 @@ export class ReasoningCore {
     // [SOVEREIGN V15] PREDICTIVE SCENARIO SIMULATION
     const scenarios = new ScenarioGenerator().generate(context);
 
-    // [PIXI V15] REIFIED SOVEREIGN SCORING MATRIX
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN SCORING MATRIX
     const scored: StrategyScore[] = strategies.map((item: any) => {
       const penalties: string[] = [];
       const bonuses: string[] = [];

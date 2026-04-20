@@ -5,7 +5,7 @@ import { osCommandRunner } from './os_command_runner.ts';
 import { gestureEngine } from '../gesture_engine.ts';
 
 /**
- * PIXI V5 Pilot Engine (The Autonomous Recursive Pilot)
+ * PIXI V0 [SINGULARITY] Pilot Engine (The Autonomous Recursive Pilot)
  * 
  * Capability:
  * - "Nitro" High-Frequency Vision (500ms sampling)

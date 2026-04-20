@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] PHANTOM DRIVER — Tactical Motor Control
+ * [PIXI V0 [SINGULARITY]] PHANTOM DRIVER — Tactical Motor Control
  * 
  * Capability:
  * - Bridges the ActionLayer to hardware-level OS commands (click, type, drag).

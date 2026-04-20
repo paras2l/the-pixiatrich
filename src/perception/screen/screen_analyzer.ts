@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] SCREEN ANALYZER — Visual Logic
+ * [PIXI V0 [SINGULARITY]] SCREEN ANALYZER — Visual Logic
  * 
  * Capability:
  * - Performs OCR, DOM-mapping, and object detection on the active display.

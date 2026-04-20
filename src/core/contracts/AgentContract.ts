@@ -1,5 +1,5 @@
 /**
- * PIXI V5 [PIXI] Agent Result Contract
+ * PIXI V0 [SINGULARITY] [PIXI] Agent Result Contract
  * 
  * Capability:
  * - Output Normalization.

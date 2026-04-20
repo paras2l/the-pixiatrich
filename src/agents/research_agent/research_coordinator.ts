@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Research Coordinator (The Librarian)
+ * PIXI V0 [SINGULARITY] [PIXI] Research Coordinator (The Librarian)
  * 
  * Capability:
  * - Goal Prioritizer: Decides which research thread is currently critical for the mission.

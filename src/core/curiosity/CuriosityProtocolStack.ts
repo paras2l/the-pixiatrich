@@ -114,7 +114,7 @@ export class CuriosityProtocolStack {
     this.worldModel.updateConfidence(this.worldModel.getCurrentState().confidence + 0.01);
   }
 
-    // [PIXI V15] REIFIED SOVEREIGN SCORING
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN SCORING
     // Functional neural evaluation logic
 
 

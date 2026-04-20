@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Response Renderer
+ * PIXI V0 [SINGULARITY] [PIXI] Response Renderer
  * 
  * Capability:
  * - Rich Media Display: Renders agent responses with embedded media, logs, and live code.

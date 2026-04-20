@@ -196,6 +196,23 @@ export class IdentityCore {
   }
 }
 
-// Singleton
-export const identityCore = new IdentityCore(memorySystem, eventBus);
+// --- LAZY INITIALIZATION ---
+let _identity: IdentityCore | null = null;
+const getIdentity = (): IdentityCore => {
+    if (!_identity) _identity = new IdentityCore(memorySystem, eventBus);
+    return _identity;
+};
+
+/**
+ * [PIXI] Identity Core Proxy
+ * Manages cognitive personality and self-narrative with lazy reification.
+ */
+export const identityCore = new Proxy({} as IdentityCore, {
+    get: (_, prop) => {
+        const identity = getIdentity();
+        const val = (identity as any)[prop];
+        return typeof val === 'function' ? val.bind(identity) : val;
+    }
+});
+
 export default identityCore;

@@ -1,7 +1,7 @@
 // @ts-nocheck
-import { eventBus } from '../core/event_bus.ts';
+import { eventBus } from '../event_bus.ts';
 import { WorkspaceState, DEFAULT_STATE, Goal, EmotionalAffect, Task } from './workspace_state.ts';
-import { platformAdapter } from '../action/automation_system/PlatformAdapter.ts';
+import { platformAdapter } from '../../action/automation_system/PlatformAdapter.ts';
 import * as fs from 'fs';
 import * as path from 'path';
 

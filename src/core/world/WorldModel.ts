@@ -2,7 +2,7 @@ import { MemorySystem } from '../memory/MemorySystem';
 
 /**
  * [PIXI] World State Snapshot
- * [PIXI V15] REIFIED SOVEREIGN WORLD MODEL
+ * [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN WORLD MODEL
  * 100% Reified WorldState Logic.
  */
 export interface WorldState {

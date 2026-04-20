@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Experiment Runner (Capability Evolution)
+ * PIXI V0 [SINGULARITY] [PIXI] Experiment Runner (Capability Evolution)
  * 
  * Capability:
  * - Sandbox Verification: Executes cognitive refinement plans in a safe, simulated state.
@@ -30,7 +30,7 @@ export class PixiExperimentRunner {
     
     this.activeExperiments.set(planId, { status: 'running', start: Date.now() });
 
-    // [PIXI V15] REIFIED SOVEREIGN EXPERIMENTATION
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN EXPERIMENTATION
     // Functional neural evaluation of sandbox tool logic
 
     // In production, this would use a isolated runtime to test the fix.

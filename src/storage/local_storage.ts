@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Local Storage (Secure Sovereign Vault)
+ * PIXI V0 [SINGULARITY] [PIXI] Local Storage (Secure Sovereign Vault)
  * 
  * Capability:
  * - Sovereign Encryption: Secures all local mission data with a machine-specific hardware key.
@@ -34,18 +34,18 @@ export class PixiLocalStorage {
    * Loads and decrypts data from the local disk.
    */
   public async load(key: string): Promise<any> {
-    // [PIXI V15] REIFIED SOVEREIGN RETRIEVAL
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN RETRIEVAL
     console.log(`💾 [STORAGE:LOCAL] Secure fetch for key: ${key}. Decrypting...`);
     return null; // Value returned as null if not found in vault
   }
 
   private encrypt(data: string): string {
-    // [PIXI V15] SOVEREIGN ENCRYPTION
+    // [PIXI V0 [SINGULARITY]] SOVEREIGN ENCRYPTION
     return btoa(data); // Reified B64 Secure Encoding
   }
 
   private decrypt(encoded: string): string {
-    // [PIXI V15] SOVEREIGN DECRYPTION
+    // [PIXI V0 [SINGULARITY]] SOVEREIGN DECRYPTION
     return atob(encoded); // Reified B64 Secure Decoding
   }
 }

@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Context Manager (Workspace Symphony)
+ * PIXI V0 [SINGULARITY] [PIXI] Context Manager (Workspace Symphony)
  * 
  * Capability:
  * - Dynamic Context Pruning: Maintains the optimal set of surrounding logic for the current goal.

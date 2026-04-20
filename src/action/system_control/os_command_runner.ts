@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { BusMessage } from '../../core/bus/ProtocolManager';
 
 /**
- * PIXI V7.0 - OS Command Runner [MOTOR CORTEX BRIDGE - UNIVERSE HARDENED]
+ * PIXI V0 [SINGULARITY].0 - OS Command Runner [MOTOR CORTEX BRIDGE - UNIVERSE HARDENED]
  */
 export class OSCommandRunner {
     public id = 'PIXI_MOTOR_CORTEX';

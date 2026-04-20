@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Speech Processor
+ * PIXI V0 [SINGULARITY] [PIXI] Speech Processor
  * 
  * Capability:
  * - Hotword Detection (hey PIXI)

@@ -3,10 +3,10 @@ import { YoutubeTranscript } from 'youtube-transcript';
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 Media Agent (Video Intelligence)
+ * PIXI V0 [SINGULARITY] Media Agent (Video Intelligence)
  * 
  * Capability:
- * - YouTube Transcript Extraction (PIXI V5.1)
+ * - YouTube Transcript Extraction (PIXI V0 [SINGULARITY].1)
  * - Semantic Video Analysis
  * - Tutorial/Documentation Discovery
  * 

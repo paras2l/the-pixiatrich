@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * Pixi V5 [PIXI] Muscle Fetcher (OTA Engine)
+ * PIXI V0 [SINGULARITY] [PIXI] Muscle Fetcher (OTA Engine)
  * 
  * Capability:
  * - OTA Capability Fetcher: Automatically updates the PIXI brain with new "Muscles".

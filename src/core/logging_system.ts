@@ -3,7 +3,7 @@ import { eventBus } from './event_bus.ts';
 import { toolRouter } from '../action/tool_router.ts';
 
 /**
- * PIXI V5 [PIXI] Logging System (The Chronicler)
+ * PIXI V0 [SINGULARITY] [PIXI] Logging System (The Chronicler)
  * 
  * Capability:
  * - Semantic Debugger: Records the "Inference Path" (event sequence) for every mission.

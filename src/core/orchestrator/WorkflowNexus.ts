@@ -1,5 +1,4 @@
-// @ts-nocheck
-// import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
+import { globalWorkspace } from '../context/GlobalWorkspace.ts';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
@@ -7,7 +6,11 @@ import { eventBus } from '../../core/event_bus.ts';
  * Manages multimodal data chains and self-healing execution paths.
  */
 export class WorkflowNexus {
-    private workspace = GlobalWorkspace.getInstance();
+    public id = 'PIXI_WORKFLOW_NEXUS';
+    public version = '1.0.0';
+    public status = 'active';
+    
+    private workspace = globalWorkspace;
     private activeChain: any[] = [];
 
     constructor() {

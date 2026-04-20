@@ -2,7 +2,7 @@
 import { eventBus } from './event_bus.ts';
 
 /**
- * PIXI V5 Telemetry Engine (Hardware Nervous System)
+ * PIXI V0 [SINGULARITY] Telemetry Engine (Hardware Nervous System)
  * 
  * Synthesized from:
  * - Legacy resource_monitor.py

@@ -3,7 +3,7 @@ import { browserDriver } from './browser_driver.ts';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Scraping Engine
+ * PIXI V0 [SINGULARITY] [PIXI] Scraping Engine
  * 
  * Capability:
  * - State-Machine Controlled Data Extraction

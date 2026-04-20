@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Permission Manager (Security Layer)
+ * PIXI V0 [SINGULARITY] [PIXI] Permission Manager (Security Layer)
  * 
  * Capability:
  * - Least-Privilege Gatekeeping: Restricts agent access to specific, mission-scoped tokens.

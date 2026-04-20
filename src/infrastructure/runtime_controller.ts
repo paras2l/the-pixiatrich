@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Runtime Controller
+ * PIXI V0 [SINGULARITY] [PIXI] Runtime Controller
  * 
  * Capability:
  * - Global System Lifecycle (Boot/Shutdown)
@@ -34,7 +34,7 @@ class PIXIRuntime {
 
     this.isBooted = true;
     eventBus.emit('runtime:ready', { status: 'sovereign' });
-    console.log('✅ [RUNTIME] PIXI V5.5 [PIXI] IS ONLINE.\n');
+    console.log('✅ [RUNTIME] PIXI V0 [SINGULARITY].5 [PIXI] IS ONLINE.\n');
   }
 
   /**

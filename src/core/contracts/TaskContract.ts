@@ -1,5 +1,5 @@
 /**
- * PIXI V5 [PIXI] Task Contract
+ * PIXI V0 [SINGULARITY] [PIXI] Task Contract
  * 
  * Capability:
  * - Mission Packet Schema.

@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { workspaceState } from '../../workspace/workspace_state.ts';
 
 /**
- * PIXI V5 [PIXI] System Monitor (The Guardian)
+ * PIXI V0 [SINGULARITY] [PIXI] System Monitor (The Guardian)
  * 
  * Capability:
  * - Resource Predictor: Anticipates CPU spikes and preemptively throttles background tasks.

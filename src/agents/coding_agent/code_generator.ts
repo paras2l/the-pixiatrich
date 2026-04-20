@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { toolRouter } from '../../action/tool_router.ts';
 
 /**
- * PIXI V5 [PIXI] Code Generator (The Artisan)
+ * PIXI V0 [SINGULARITY] [PIXI] Code Generator (The Artisan)
  * 
  * Capability:
  * - Component Factory: Generates high-fidelity React/Tailwind/TS components.

@@ -9,6 +9,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Sovereign Runtime: Live2D Core (Localized for 100% Uptime) -->
+    <script src="/live2d.min.js"></script>
+    <script src="/live2dcubismcore.min.js"></script>
+    <script>
+      // Cubism 2 Fallback
+      if (typeof Live2D === 'undefined') {
+        const s2 = document.createElement('script');
+        s2.src = "https://cdn.jsdelivr.net/gh/dylanNew/live2d/webgl/Live2D/lib/live2d.min.js";
+        document.head.appendChild(s2);
+      }
+      // Cubism 4 Fallback
+      if (typeof Live2DCubismCore === 'undefined') {
+        const s4 = document.createElement('script');
+        s4.src = "https://guansss.github.io/live2d-viewer-web/live2dcubismcore.min.js";
+        document.head.appendChild(s4);
+      }
+    </script>
     <style>
       body {
         margin: 0;

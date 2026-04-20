@@ -260,6 +260,6 @@ export class ReasoningCore {
   }
 }
 
-// [PIXI V15] REIFIED REASONING ENGINE SINGLETON
+// [PIXI V0 [SINGULARITY]] REIFIED REASONING ENGINE SINGLETON
 export const reasoningCore = new ReasoningCore();
 export default reasoningCore;

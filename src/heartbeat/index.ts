@@ -5,7 +5,7 @@ import globalSynchronizer from './state/global_synchronizer.ts';
 import crossDeviceBridge from './pulse/cross_device_bridge.ts';
 
 /**
- * PIXI V5 Heartbeat Layer (The PIXI Life Nexus)
+ * PIXI V0 [SINGULARITY] Heartbeat Layer (The PIXI Life Nexus)
  */
 
 export const HeartbeatLayer = {

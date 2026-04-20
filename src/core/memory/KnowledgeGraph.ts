@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] KNOWLEDGE GRAPH — Semantic Memory Bridge
+ * [PIXI V0 [SINGULARITY]] KNOWLEDGE GRAPH — Semantic Memory Bridge
  * 
  * Capability:
  * - Maps entities, concepts, and relationships across sessions.
@@ -45,4 +45,5 @@ export class KnowledgeGraph {
   }
 }
 
-export default KnowledgeGraph;
+export const knowledgeGraph = new KnowledgeGraph();
+export default knowledgeGraph;

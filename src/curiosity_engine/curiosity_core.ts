@@ -1,21 +1,22 @@
 // Core scheduler for autonomous PIXI research cycles [PIXI]
 // SOVEREIGN PIXI Logic PIXI.curiosity_engine.curiosity_core
 
-import { ContextSnapshot } from '../core/contracts/domain_contracts';
-import { PlanningEngine as PlannerEngine } from '../core/planning/PlanningEngine';
+import { ContextSnapshot } from "../core/contracts/domain_contracts";
+import { PlanningEngine as PlannerEngine } from "../core/planning/PlanningEngine";
 import { KnowledgeGapDetector, KnowledgeGapReport, WorldStateModel } from './knowledge_gap_detector';
 import { KnowledgeSummarizer, SummaryBatch } from './knowledge_summarizer';
 import { LearningMemoryUpdater, UpdateBatch } from './learning_memory_updater';
 import { QuestionGenerator, QuestionGenerationReport } from './question_generator';
 import { ResearchAgent, ResearchBatch } from './research_agent';
-import { SovereignMemory } from '../core/memory/SovereignMemory';
-import { SystemBus } from '../core/event_bus';
+import { SovereignMemory } from "../core/memory/SovereignMemory";
+import { SystemBus } from "../core/event_bus";
 
 /**
- * ReasoningCore Mock [PIXI] — Reifying broken anchors.
+ * ReasoningCore Interface [PIXI]
+ * Defines the shared cognitive footprint for curiosity-driven deduction.
  */
 export interface ReasoningCore {
-  // Add reasoning capabilities as needed
+  deriveIntent?(context: any): Promise<string>;
 }
 
 export interface IBrainModule {
@@ -58,8 +59,8 @@ export interface CuriosityCycleResult {
  * Implements a 5-stage pipeline: Detect -> Query -> Research -> Summarize -> Persist.
  */
 export class CuriosityCore implements IBrainModule {
-  public id = 'PIXI_CURIOSITY_V6';
-  public version = '6.0.0_STABLE';
+  public id = 'PIXI_CURIOSITY_SINGULARITY';
+  public version = '0.0.0-singularity';
   private memory: SovereignMemory;
   private worldModel: WorldStateModel;
   private reasoning: ReasoningCore;

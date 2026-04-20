@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Counterfactual Engine (Imagination Core)
+ * PIXI V0 [SINGULARITY] Counterfactual Engine (Imagination Core)
  * 
  * Role:
  * - Generates "What If" scenario branches before execution.

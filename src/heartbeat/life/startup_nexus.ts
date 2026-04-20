@@ -2,7 +2,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { appRuntime } from '../../core/runtime/app_runtime.ts';
 
 /**
- * PIXI V7.0 Startup Nexus (Sovereign Bootloader)
+ * PIXI V0 [SINGULARITY].0 Startup Nexus (Sovereign Bootloader)
  * 
  * Capability:
  * - Neural Ignition: Wakes the Sovereign Brain and Memory engines.
@@ -14,15 +14,10 @@ export class PixiStartupNexus {
     eventBus.emit('system:boot:started', { timestamp: Date.now() });
 
     try {
-      // Direct Ignite via AppRuntime
-      const brain = appRuntime.getBrain();
-      const memory = appRuntime.getMemory();
+      // MASTER IGNITION: Triggers Brain + ModuleRegistry + Heartbeat
+      await appRuntime.boot();
 
-      if (brain && memory) {
-        console.log('✅ [SYSTEM:BOOT] Neural Engines Verified.');
-      }
-
-      console.log('✅ [SYSTEM:BOOT] PIXI is Awake.');
+      console.log('✅ [SYSTEM:BOOT] PIXI is Awake. All Layers Orbital.');
       eventBus.emit('system:boot:completed', { status: 'SOVEREIGN' });
       return true;
 
@@ -48,5 +43,23 @@ export class PixiStartupNexus {
   }
 }
 
-export const startupNexus = new PixiStartupNexus();
+// --- LAZY INITIALIZATION ---
+let _nexus: PixiStartupNexus | null = null;
+const getNexus = (): PixiStartupNexus => {
+    if (!_nexus) _nexus = new PixiStartupNexus();
+    return _nexus;
+};
+
+/**
+ * [PIXI] Startup Nexus Proxy
+ * Manages the high-level ignition sequence with lazy reification.
+ */
+export const startupNexus = new Proxy({} as PixiStartupNexus, {
+    get: (_, prop) => {
+        const nexus = getNexus();
+        const val = (nexus as any)[prop];
+        return typeof val === 'function' ? val.bind(nexus) : val;
+    }
+});
+
 export default startupNexus;

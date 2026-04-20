@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Code Execution (Action Tier)
+ * PIXI V0 [SINGULARITY] [PIXI] Code Execution (Action Tier)
  * 
  * Capability:
  * - Unified Action Tunnel: Runs Python, Node, and Shell scripts in parallel.
@@ -26,14 +26,14 @@ export class PixiCodeExecution {
   public async runCode(lang: string, script: string, missionId: string): Promise<void> {
     console.log(`🛠️ [TOOLS:EXEC] Opening Action Tunnel [${lang}] for Mission: ${missionId}`);
 
-    // [PIXI V15] REIFIED ACTION TUNNEL
+    // [PIXI V0 [SINGULARITY]] REIFIED ACTION TUNNEL
     const processResult = {
       exitCode: 0,
       stdout: `[${lang}] Sequence complete.`,
       stderr: ''
     };
 
-    // [PIXI V15] REIFIED SOVEREIGN STREAMING
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN STREAMING
     eventBus.emit('execution:stream:stdout', { missionId, text: '🔱 [PIXI] Initialization complete.' });
     eventBus.emit('execution:stream:stdout', { missionId, text: '🔱 [PIXI] Executing neural action...' });
     eventBus.emit('execution:stream:stdout', { missionId, text: '🔱 [PIXI] Mission segment successful.' });

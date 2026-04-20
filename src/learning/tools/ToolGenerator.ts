@@ -19,6 +19,9 @@ export interface GeneratedToolArtifact {
  * Generates tool source code and optional runtime callables in TypeScript.
  */
 export class ToolGenerator {
+  public id = 'TOOL_GENERATOR';
+  public version = '1.0.0';
+
   constructor(
     private memory: SovereignMemory,
     private outputDir: string = 'src/learning/tools/generated',
@@ -208,7 +211,7 @@ export async function execute(payload: Record<string, any>): Promise<Record<stri
       console.warn(`[TOOL_GEN] Could not load callable for ${artifact.toolName}:`, err);
     }
 
-    // [PIXI V15] REIFIED FALLBACK HANDLER
+    // [PIXI V0 [SINGULARITY]] REIFIED FALLBACK HANDLER
     return (payload: Record<string, any>) => {
       return {
         status: 'binding_required',

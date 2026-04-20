@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Outcome Predictor (Simulation Layer)
+ * PIXI V0 [SINGULARITY] [PIXI] Outcome Predictor (Simulation Layer)
  * 
  * Capability:
  * - Logic Rewind: Predicts build breakage or architectural regressions.

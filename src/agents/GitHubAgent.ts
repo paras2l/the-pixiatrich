@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] GITHUB AGENT — Tactical Code Management
+ * [PIXI V0 [SINGULARITY]] GITHUB AGENT — Tactical Code Management
  * 
  * Capability:
  * - Bridges the ActionLayer to the GitHub API via the `gh` CLI or Octokit.

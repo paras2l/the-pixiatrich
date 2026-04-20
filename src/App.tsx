@@ -9,6 +9,7 @@ import { eventBus as SystemBus } from './core/event_bus';
 import { personaEngine, PersonaId } from './core/identity/PersonaEngine';
 import { sovereignBrain } from './core/runtime/SovereignBrain';
 import { updater } from './core/code_push_updater';
+import { GlobalAudioListener } from './interface/ui/components/GlobalAudioListener.tsx';
 
 import { ViewType } from './interface/ui/types.ts';
 
@@ -17,6 +18,11 @@ const App: React.FC = () => {
   const [persona, setPersona] = useState<PersonaId>(personaEngine.getCurrent());
   const [isOverlay, setIsOverlay] = useState(false);
   const [showUpdate, setShowUpdate] = useState(false);
+
+  // Broadcast View State Changes for Smart-Muting
+  useEffect(() => {
+    SystemBus.emit('system:view:changed', { view: activeView });
+  }, [activeView]);
 
   useEffect(() => {
     updater.showUpdateButton();
@@ -59,8 +65,24 @@ const App: React.FC = () => {
     return <OverlayApp />;
   }
 
+  // Pure Full-Screen Bypass for Workspace (Data Matrix Override)
+  if (activeView === 'WORKSPACE') {
+    return (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 99999, background: '#000' }}>
+            <WorkspaceView />
+            {/* Quick exit button for matrix mode */}
+            <button 
+               onClick={() => setActiveView('VOICE')}
+               style={{ position: 'absolute', top: 20, right: 20, zIndex: 100000, background: 'rgba(255,0,0,0.3)', border: '1px solid red', color: 'white', padding: '10px 20px', cursor: 'pointer', fontFamily: 'monospace' }}
+            >
+                EXIT_MATRIX
+            </button>
+        </div>
+    );
+  }
+
   const renderView = () => {
-    switch (activeView) {
+    switch (activeView as any) {
       case 'VOICE': return <VoiceView />;
       case 'CHAT': return <ChatView />;
       case 'SETTINGS': return <SettingsView />;
@@ -71,6 +93,7 @@ const App: React.FC = () => {
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
+      <GlobalAudioListener />
       {/* Nexus Ambience Orbs */}
       <div className="bg-orb" style={{ width: '400px', height: '400px', top: '-80px', left: '-80px', background: 'var(--accent-primary)', opacity: 0.07, animationDuration: '20s' }} />
       <div className="bg-orb" style={{ width: '300px', height: '300px', bottom: '0', right: '-60px', background: 'var(--accent-secondary)', opacity: 0.06, animationDuration: '14s', animationDelay: '-7s' }} />

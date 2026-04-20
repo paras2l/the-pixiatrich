@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { toolRouter } from '../../action/tool_router.ts';
 
 /**
- * PIXI V5 [PIXI] Code Analyzer (The Architect)
+ * PIXI V0 [SINGULARITY] [PIXI] Code Analyzer (The Architect)
  * 
  * Capability:
  * - Security Auditor: Scans for secrets, API keys, and injection vulnerabilities.

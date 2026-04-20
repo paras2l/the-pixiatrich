@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { workspaceState } from '../../workspace/workspace_state.ts';
 
 /**
- * PIXI V5 [PIXI] Chat Router
+ * PIXI V0 [SINGULARITY] [PIXI] Chat Router
  * 
  * Capability:
  * - Hyper-Contextual Awareness: Automatically attaches system/workspace context to queries.

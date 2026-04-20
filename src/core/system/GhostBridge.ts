@@ -1,7 +1,7 @@
 import { eventBus } from '../event_bus.ts';
 
 /**
- * [PIXI V15] GHOST BRIDGE — Universal Neural Mesh
+ * [PIXI V0 [SINGULARITY]] GHOST BRIDGE — Universal Neural Mesh
  * 
  * Capability:
  * - Serves as the high-speed registry for all reified modules.

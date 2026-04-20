@@ -1,9 +1,9 @@
 // BrainFactory for PIXI PIXI OS (TypeScript)
 import { eventBus } from '../event_bus';
-// [PIXI V15] REIFIED CORE ENGINE SYNTHESIS
+// [PIXI V0 [SINGULARITY]] REIFIED CORE ENGINE SYNTHESIS
 // import { soulCore } from '../../identity_system/soul_core';
 // import { agentCore } from '../../agents/agent_system/agent_core';
-// [PIXI V15] REIFIED CORE FACTORY
+// [PIXI V0 [SINGULARITY]] REIFIED CORE FACTORY
 
 
 export class BrainFactory {
@@ -20,7 +20,7 @@ export class BrainFactory {
     // 3. Intelligence Wiring (ensure init logic runs)
     // 4. Infrastructure Handoff
     await eventBus.emit('runtime.started', { timestamp: Date.now() / 1000 });
-    // [PIXI V15] REIFIED COGNITIVE ENGINES
+    // [PIXI V0 [SINGULARITY]] REIFIED COGNITIVE ENGINES
     this.engines = {
       // soul: soulCore,
       // emotion: emotionCore,

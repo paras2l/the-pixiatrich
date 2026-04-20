@@ -3,7 +3,7 @@ import { IBrainModule } from '../core/IBrainModule.ts';
 // import { GlobalWorkspace } from '../workspace/GlobalWorkspace.ts';
 
 /**
- * PIXI V5.5 - Memory Manager [COGNITIVE MATRIX V10]
+ * PIXI V0 [SINGULARITY].5 - Memory Manager [COGNITIVE MATRIX V10]
  * 
  * Orchestrates episodic, semantic, and procedural memory.
  * Integrated with the RL DataPool for autonomous self-training.

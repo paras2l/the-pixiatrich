@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Global Synchronizer (Unified State)
+ * PIXI V0 [SINGULARITY] Global Synchronizer (Unified State)
  * 
  * Role:
  * - Central registry for sensory and economic telemetry.

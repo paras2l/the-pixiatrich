@@ -36,7 +36,7 @@ export class BrainDirector {
     const text = (context.text || '').trim();
     const normalized = text.toLowerCase();
     const recentTurns = context.recentTurns || [];
-    // [PIXI V15] REIFIED SENTIMENT
+    // [PIXI V0 [SINGULARITY]] REIFIED SENTIMENT
     const emotionContext = recentTurns.slice(-1)[0]?.emotion || 'neutral';
     const emotion = context.emotionSnapshot || { emotion: emotionContext, confidence: 0.95 };
     const mood = (context.mood || emotionContext).toLowerCase();
@@ -64,7 +64,7 @@ export class BrainDirector {
 
   buildPromptEnvelope(context: BrainContext): string {
     const directive = this.analyze(context);
-    // [PIXI V15] REIFIED SOUL TRAITS — Persona Aware
+    // [PIXI V0 [SINGULARITY]] REIFIED SOUL TRAITS — Persona Aware
     const persona = personaEngine.getCurrent();
     const soulPrefix = `IDENTITY: ${persona} SOVEREIGN | MOOD: ${directive.mood.toUpperCase()}`;
     const recentStr = this._formatRecentTurns(context.recentTurns || []);
@@ -121,7 +121,7 @@ export class BrainDirector {
     if (!text) return 0.5;
     const assistantTurns = recentTurns.filter(t => t.role === 'assistant').slice(-5);
     if (!assistantTurns.length) return 0.85;
-    // [PIXI V15] REIFIED SIMILARITY
+    // [PIXI V0 [SINGULARITY]] REIFIED SIMILARITY
     const repetition = assistantTurns.reduce((sum, t) => sum + this._jaccardSimilarity(text, t.content || ''), 0) / assistantTurns.length;
     return this._clamp(1.0 - repetition, 0.15, 1.0);
   }

@@ -2,10 +2,10 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 Finance Tools (Market Intelligence)
+ * PIXI V0 [SINGULARITY] Finance Tools (Market Intelligence)
  * 
  * Capability:
- * - Market Sentiment Analysis (PIXI V5.1)
+ * - Market Sentiment Analysis (PIXI V0 [SINGULARITY].1)
  * - Asset Tracking & Risk Evaluation
  * - Trading Guard (Security regex layer)
  * 

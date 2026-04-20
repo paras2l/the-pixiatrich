@@ -1,5 +1,5 @@
 /**
- * PIXI V5 [PIXI] System Event Contract
+ * PIXI V0 [SINGULARITY] [PIXI] System Event Contract
  * 
  * Capability:
  * - Neural Bus Routing.

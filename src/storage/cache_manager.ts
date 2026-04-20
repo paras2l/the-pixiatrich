@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Cache Manager (Storage Tier)
+ * PIXI V0 [SINGULARITY] [PIXI] Cache Manager (Storage Tier)
  * 
  * Capability:
  * - Hybrid Quick-Recall: Manages ultra-fast local memory for mission-hot data.

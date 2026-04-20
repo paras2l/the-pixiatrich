@@ -38,7 +38,7 @@ export class InitiativeEngine {
     if (result.triggered) {
       this.bus.publish({
         topic: 'autonomy.initiative_triggered',
-        source: 'initiative_engine',
+        source: 'InitiativeEngine',
         payload: {
           decision: result.decision,
           suggestions: result.suggestions

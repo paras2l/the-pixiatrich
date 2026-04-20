@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Notification Panel (Alert Controller)
+ * PIXI V0 [SINGULARITY] [PIXI] Notification Panel (Alert Controller)
  * 
  * Capability:
  * - Silent Event Buffer: Queues system updates without interrupting the user.

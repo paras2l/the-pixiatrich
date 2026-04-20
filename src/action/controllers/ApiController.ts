@@ -2,7 +2,7 @@ import axios from 'axios';
 import { databaseManager } from '../../storage/database_manager.ts';
 
 /**
- * PIXI V5 [PIXI] API Controller
+ * PIXI V0 [SINGULARITY] [PIXI] API Controller
  * 
  * Capability:
  * - Robust External Networking.

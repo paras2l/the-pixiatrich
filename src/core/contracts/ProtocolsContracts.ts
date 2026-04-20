@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * Unified Core Protocols [PIXI V15]
+ * Unified Core Protocols [PIXI V0 [SINGULARITY]]
  */
 export type TaskPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 export type TaskStatus = 'PENDING' | 'ACTIVE' | 'DONE' | 'FAILED' | 'QUARANTINED';

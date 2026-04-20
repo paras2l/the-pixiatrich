@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] ETHICAL GUARDRAIL — Sovereignty Ethics
+ * [PIXI V0 [SINGULARITY]] ETHICAL GUARDRAIL — Sovereignty Ethics
  * 
  * Capability:
  * - Enforces the "Sovereign Morality Script".

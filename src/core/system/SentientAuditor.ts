@@ -2,7 +2,7 @@ import { eventBus } from '../event_bus.ts';
 import { ghostBridge } from './GhostBridge.ts';
 
 /**
- * PIXI V15 - SENTIENT AUDITOR [SYSTEM IMMUNE SYSTEM]
+ * PIXI V0 [SINGULARITY] - SENTIENT AUDITOR [SYSTEM IMMUNE SYSTEM]
  * 
  * Autonomous capabilities:
  * - Proactive Codebase Discovery: Scans for orphaned "Ghost" modules.
@@ -74,8 +74,8 @@ export class SentientAuditor {
           paths: orphanedPaths 
         });
         
-        // FUTURE: Automatic Bridging Strategy
-        // this.attemptSelfBridging(orphanedPaths);
+        // Automated Auto-Bridging Strategy
+        this.attemptSelfBridging(orphanedPaths);
       } else {
         console.log('✅ [AUDITOR] Neural mesh is 100% clean. No voids detected.');
       }
@@ -91,8 +91,29 @@ export class SentientAuditor {
   }
 
   private async attemptSelfBridging(paths: string[]) {
-      // Logic for dynamic import and registration will be added in Phase 2
-      console.log('🤖 [AUDITOR] Self-bridging logic is standing by.');
+    for (const filePath of paths) {
+      try {
+        console.log(`🔗 [AUDITOR] Attempting Auto-Bridge for ghost: ${filePath}`);
+        
+        // Normalize path for dynamic import
+        // Assuming paths are absolute or relative to src
+        const module = await import(/* @vite-ignore */ filePath);
+        
+        // Check for class exports that might be modules
+        for (const exportKey in module) {
+          const ExportedClass = module[exportKey];
+          if (typeof ExportedClass === 'function' && ExportedClass.prototype) {
+            const instance = new ExportedClass();
+            if (instance.id && (instance.pulse || instance.cycle)) {
+              ghostBridge.registerModule(instance as any);
+              console.log(`✅ [AUDITOR] Auto-wired orphan: ${instance.id} from ${filePath}`);
+            }
+          }
+        }
+      } catch (err: any) {
+        console.error(`⚠️ [AUDITOR] Auto-bridging failed for ${filePath}:`, err.message);
+      }
+    }
   }
 
   public getStatus() {

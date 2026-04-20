@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Browser Driver (CDP Core)
+ * PIXI V0 [SINGULARITY] [PIXI] Browser Driver (CDP Core)
  * 
  * Capability:
  * - Direct CDP/Playwright Integration

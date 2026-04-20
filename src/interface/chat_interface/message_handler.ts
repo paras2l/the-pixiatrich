@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Chat Message Handler
+ * PIXI V0 [SINGULARITY] [PIXI] Chat Message Handler
  * 
  * Capability:
  * - Multimodal Sensory Bridge: Automatically routes media (images/audio) to perception agents.

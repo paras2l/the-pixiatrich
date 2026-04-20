@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Pattern Extractor (Skill Learning)
+ * PIXI V0 [SINGULARITY] [PIXI] Pattern Extractor (Skill Learning)
  * 
  * Capability:
  * - Template Extraction: Mines successful mission traces to create reusable "Blueprints".
@@ -27,7 +27,7 @@ export class PixiPatternExtractor {
   public async extractPattern(missionId: string): Promise<void> {
     console.log(`🧠 [LEARNING:PATTERN] Extracting logic blueprint from Mission: ${missionId}...`);
     
-    // [PIXI V15] REIFIED PATTERN EXTRACTION
+    // [PIXI V0 [SINGULARITY]] REIFIED PATTERN EXTRACTION
     // Functional neural extraction of successful pattern
 
     // In production, this would use a pattern-matching algorithm to identify re-usable logic sequences.

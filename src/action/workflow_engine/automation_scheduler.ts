@@ -5,7 +5,7 @@ import { workflowRunner } from './workflow_runner.ts';
 import type { ContextualTrigger } from '../../types/global.d.ts';
 
 /**
- * PIXI V5 [PIXI] Automation Scheduler (The Time-Lord)
+ * PIXI V0 [SINGULARITY] [PIXI] Automation Scheduler (The Time-Lord)
  * 
  * Capability:
  * - Contextual Automation: Triggers based on system health, battery, and mood.

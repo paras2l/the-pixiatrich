@@ -2,7 +2,7 @@
 // SOVEREIGN PIXI Logic PIXI.curiosity_engine.question_generator
 
 import { KnowledgeGap, scoreGap } from './knowledge_gap_detector';
-import { SovereignMemory } from '../core/memory/SovereignMemory';
+import { SovereignMemory } from "../core/memory/SovereignMemory";
 
 export interface ResearchQuestion {
   questionId: string;

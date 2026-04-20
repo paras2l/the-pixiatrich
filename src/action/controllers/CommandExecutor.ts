@@ -2,7 +2,7 @@ import { databaseManager } from '../../storage/database_manager.ts';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Command Executor
+ * PIXI V0 [SINGULARITY] [PIXI] Command Executor
  * 
  * Capability:
  * - Secure OS Shell Execution.

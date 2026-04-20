@@ -1,7 +1,7 @@
 import { ghostBridge } from '../system/GhostBridge.ts';
 
 /**
- * [PIXI V15] CAPABILITY ANALYZER — Neural Map Auditor
+ * [PIXI V0 [SINGULARITY]] CAPABILITY ANALYZER — Neural Map Auditor
  * 
  * Capability:
  * - Scans the GhostBridge to map grounded vs phantom capabilities.

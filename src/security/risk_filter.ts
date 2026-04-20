@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Risk Filter (Security Layer)
+ * PIXI V0 [SINGULARITY] [PIXI] Risk Filter (Security Layer)
  * 
  * Capability:
  * - Anomaly Radar: Detects agent behaviors that deviate from the mission blueprint.

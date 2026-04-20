@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * PIXI V5 Economy Layer (The Sovereign Wealth Nexus)
+ * PIXI V0 [SINGULARITY] Economy Layer (The Sovereign Wealth Nexus)
  * 
  * Role:
  * - Unified entry point for Layer 8 of consciousness.

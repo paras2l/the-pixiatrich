@@ -3,7 +3,7 @@ import { eventBus } from './event_bus.ts';
 import { toolRouter } from '../action/tool_router.ts';
 
 /**
- * PIXI V5 [PIXI] Runtime Controller (The Heartbeat)
+ * PIXI V0 [SINGULARITY] [PIXI] Runtime Controller (The Heartbeat)
  * 
  * Capability:
  * - Hot-Swappable Core: Allows internal cognitive modules to reload without system restart.
@@ -19,9 +19,11 @@ export class PixiRuntimeController {
   private setupExitHandlers(): void {
     // 1. Safety Sleeper: Handle OS-level termination signals
     const signals: NodeJS.Signals[] = ['SIGINT', 'SIGTERM'];
-    signals.forEach(sig => {
-      process.on(sig, () => this.initiateSafetySleep(sig));
-    });
+    if (typeof process !== 'undefined' && process.on) {
+      signals.forEach(sig => {
+        process.on(sig, () => this.initiateSafetySleep(sig));
+      });
+    }
 
     // 2. Browser Environment: Handle window closing
     if (typeof window !== 'undefined') {
@@ -65,12 +67,14 @@ export class PixiRuntimeController {
 
       console.log(`💤 [CORE:RUNTIME] Memory flushed. PIXI entering deep sleep.`);
       
-      if (trigger !== 'UI_CLOSE') {
+      if (trigger !== 'UI_CLOSE' && typeof process !== 'undefined' && process.exit) {
         process.exit(0);
       }
     } catch (err) {
       console.error(`💤 [CORE:RUNTIME] Critical error during safety sleep:`, err);
-      process.exit(1);
+      if (typeof process !== 'undefined' && process.exit) {
+        process.exit(1);
+      }
     }
   }
 }

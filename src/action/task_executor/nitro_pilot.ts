@@ -1,11 +1,11 @@
 // @ts-nocheck
 import { eventBus } from '../../core/event_bus.ts';
-import { visionHub } from '../../brain/perception/vision_hub.ts';
+import { visionHub } from '@perception/vision/vision_hub';
 import { osCommandRunner } from '../system_control/os_command_runner.ts';
 import { desktopController } from './desktop_controller.ts';
 
 /**
- * PIXI V5 Nitro Pilot (The 0.5s See-Act Engine)
+ * PIXI V0 [SINGULARITY] Nitro Pilot (The 0.5s See-Act Engine)
  * 
  * Capability:
  * - Recursive visual-action pulse (0.5s frequency)
@@ -14,7 +14,7 @@ import { desktopController } from './desktop_controller.ts';
  * 
  * Synthesized from:
  * - Self-Driving UI Patterns
- * - Action-Perception Duality (PIXI V5.1)
+ * - Action-Perception Duality (PIXI V0 [SINGULARITY].1)
  */
 
 export class NitroPilot {

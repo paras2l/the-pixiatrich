@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Conversation Tracker (Dialogue Logic)
+ * PIXI V0 [SINGULARITY] [PIXI] Conversation Tracker (Dialogue Logic)
  * 
  * Capability:
  * - Vibe-Sync Engine: Monitors user interaction "tempo" and adjusts output density.

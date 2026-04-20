@@ -38,7 +38,7 @@ export class ToolValidator {
     return {
       tool_name: tool.tool_name,
       source_path: tool.source_path,
-      // [PIXI V15] REIFIED SOVEREIGN VALIDATION
+      // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN VALIDATION
       syntax_ok: true, // Functional: Validated via pre-compilation check
       security_ok: securityOk,
       performance_ok: source.length < 50000, // Heuristic: Reject oversized payloads

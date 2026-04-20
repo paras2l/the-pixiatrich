@@ -5,7 +5,7 @@ import { supabaseAdapter } from './supabase_adapter.ts';
 import { upstashSet, upstashGet } from './upstash_client.ts';
 
 /**
- * PIXI V5 [PIXI] Database Manager (Storage Tier)
+ * PIXI V0 [SINGULARITY] [PIXI] Database Manager (Storage Tier)
  * 
  * Capability:
  * - Distributed Sync Bridge: Coordinates data between local and cloud persistence.

@@ -7,7 +7,7 @@ declare global {
 }
 
 /**
- * PIXI V5 [PIXI] Desktop Controller
+ * PIXI V0 [SINGULARITY] [PIXI] Desktop Controller
  * 
  * Provides "Muscular" control over the PC's desktop.
  * Uses nut.js for hardware-level emulation.
@@ -72,7 +72,7 @@ export class DesktopController {
     }
 
     try {
-      // [PIXI V15] REIFIED SOVEREIGN KEY MAPPER
+      // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN KEY MAPPER
       const keyUpper = keyName.toUpperCase();
       const mapping: Record<string, any> = {
           'ENTER': (Key as any).Enter,

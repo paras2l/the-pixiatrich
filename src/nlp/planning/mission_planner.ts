@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Mission Planner (The Goal Decomposer)
+ * PIXI V0 [SINGULARITY] Mission Planner (The Goal Decomposer)
  * 
  * Role:
  * - Translates "Intents" into sequential, multi-step "Missions."

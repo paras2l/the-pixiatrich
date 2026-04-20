@@ -187,7 +187,7 @@ export class SystemBus {
       historyCount: this.history.length,
       modulesCount: this.moduleRegistry.getAllInternalModules().length,
       status: 'active',
-      uptime: process.uptime()
+      uptime: typeof process !== 'undefined' && process.uptime ? process.uptime() : (typeof performance !== 'undefined' ? performance.now() / 1000 : 0)
     };
   }
 }
@@ -195,6 +195,24 @@ export class SystemBus {
 // Alias for parity tests
 export class BusCore extends SystemBus {}
 
-export const eventBus = new SystemBus();
-export const bus = eventBus; // Common alias for BusCore consumers
+// --- LAZY INITIALIZATION ---
+let _eventBus: SystemBus | null = null;
+const getEventBus = (): SystemBus => {
+    if (!_eventBus) _eventBus = new SystemBus();
+    return _eventBus;
+};
+
+/**
+ * [PIXI] System Bus Proxy
+ * Resolves the instance lazily to break circular dependencies.
+ */
+export const eventBus = new Proxy({} as SystemBus, {
+    get: (_, prop) => {
+        const bus = getEventBus();
+        const val = (bus as any)[prop];
+        return typeof val === 'function' ? val.bind(bus) : val;
+    }
+});
+
+export const bus = eventBus;
 export default eventBus;

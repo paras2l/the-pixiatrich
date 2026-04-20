@@ -2,7 +2,7 @@
 // SOVEREIGN PIXI Logic PIXI.curiosity_engine.research_agent
 
 import { ResearchQuestion } from './question_generator';
-import { SovereignMemory } from '../core/memory/SovereignMemory';
+import { SovereignMemory } from "../core/memory/SovereignMemory";
 
 export interface ResearchHit {
   hitId: string;

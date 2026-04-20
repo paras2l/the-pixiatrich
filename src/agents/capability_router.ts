@@ -2,7 +2,7 @@
 import { agentRegistry, AgentSignature } from './agent_registry.ts';
 
 /**
- * PIXI V5 Capability Router (The Expert Dispatcher)
+ * PIXI V0 [SINGULARITY] Capability Router (The Expert Dispatcher)
  * 
  * Capability:
  * - Intelligent Task Routing

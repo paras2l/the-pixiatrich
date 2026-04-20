@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { toolRouter } from '../../action/tool_router.ts';
 
 /**
- * PIXI V5 [PIXI] Repo Explorer (The Scout)
+ * PIXI V0 [SINGULARITY] [PIXI] Repo Explorer (The Scout)
  * 
  * Capability:
  * - Semantic Map: Visualizes file dependencies and architectural cross-links.

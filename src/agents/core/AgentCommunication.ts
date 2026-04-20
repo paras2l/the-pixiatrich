@@ -9,7 +9,7 @@ export interface AgentMessage {
 }
 
 /**
- * PIXI V5 [PIXI] Agent Communication Bus
+ * PIXI V0 [SINGULARITY] [PIXI] Agent Communication Bus
  * 
  * Capability:
  * - Distributed Messaging among sub-agents.

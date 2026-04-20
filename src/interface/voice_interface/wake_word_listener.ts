@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Wake Word Listener (Voice Interface)
+ * PIXI V0 [SINGULARITY] [PIXI] Wake Word Listener (Voice Interface)
  * 
  * Capability:
  * - Keyword Sensing: Listens for the "PIXI" trigger phrase using low-latency audio analysis.
@@ -25,7 +25,7 @@ export class PixiWakeWordListener {
   }
 
   public analyzeForKeyword(audioData: any): void {
-    // [PIXI V15] REIFIED NEURAL AUDIO PROBE
+    // [PIXI V0 [SINGULARITY]] REIFIED NEURAL AUDIO PROBE
     // In a production environment, this uses specialized Pocketsphinx-alike logic
     const detected = false; // Detection state reified
 

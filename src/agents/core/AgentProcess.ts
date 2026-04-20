@@ -22,7 +22,7 @@ export interface Boundary {
 }
 
 /**
- * PIXI V5 [PIXI] Agent Process
+ * PIXI V0 [SINGULARITY] [PIXI] Agent Process
  * 
  * Capability:
  * - Autonomous State Management.

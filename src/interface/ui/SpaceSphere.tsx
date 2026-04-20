@@ -6,7 +6,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { identityCore } from '../../core/identity/IdentityCore.ts';
 
 /**
- * PIXI V5 Space Sphere (The Neural Iris) — Neon Dotted Edition
+ * PIXI V0 [SINGULARITY] Space Sphere (The Neural Iris) — Neon Dotted Edition
  */
 
 const NeuralIris = () => {

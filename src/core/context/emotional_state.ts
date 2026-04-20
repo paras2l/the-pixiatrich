@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Emotional State (Workspace Symphony)
+ * PIXI V0 [SINGULARITY] [PIXI] Emotional State (Workspace Symphony)
  * 
  * Capability:
  * - System Frustration Monitor: Tracks task failure rates to sense cognitive "Stuckness."

@@ -1,28 +1,22 @@
 // @ts-nocheck
-import { mouse, keyboard, Button, Key, straightTo, centerOf, screen } from '@nut-tree/nut-js';
 import { eventBus } from '../../core/event_bus.ts';
-import { discoveryProtocol } from '../../brain/swarm/discovery_protocol.ts';
+import { discoveryProtocol } from '../../agents/discovery_protocol.ts';
 
 /**
  * PIXI V2 Desktop Controller (Phantom Hands)
  * 
- * Synthesized from:
- * - IRIS-AI (Low-level GUI driver)
- * - Microsoft PIXI (Human-like movement patterns)
- * 
- * This module uses nut.js to provide native mouse and keyboard 
- * automation. It gives PIXI the power to click and type in any app.
+ * Capability:
+ * - IPC Bridge to Main Process for native automation.
+ * - Human-like movement patterns delegated to Electron.
  */
 
 export class DesktopController {
   constructor() {
     this.setupListeners();
-    // Default movement speed - Superfast (Gamer level)
-    mouse.config.mouseSpeed = 2500; 
   }
 
   private setupListeners(): void {
-    // Mouse movement requests
+    // Mouse movement requests from System Bus
     eventBus.on('action:executing:mouse', async (command: string, args: any) => {
       if (command === 'move') await this.moveMouse(args.x, args.y);
       if (command === 'click') await this.clickMouse(args.button || 'left');
@@ -35,75 +29,64 @@ export class DesktopController {
   }
 
   /**
-   * Moves the mouse smoothly to screen coordinates.
+   * Delegates mouse movement to the Main Process.
    */
   public async moveMouse(x: number, y: number): Promise<void> {
-    console.log(`[HANDS:GUI] Moving mouse to ${x}, ${y}`);
-    try {
-      await mouse.move(straightTo({ x, y }));
-      eventBus.emit('action:result:mouse', 'success', { x, y });
-    } catch (err) {
-      console.error('[HANDS:GUI] Mouse move failed:', err);
+    console.log(`[HANDS:GUI] Requesting mouse move to ${x}, ${y}`);
+    if ((window as any).electron) {
+        (window as any).electron.ipcRenderer.send('action:desktop:control', { 
+            method: 'move', 
+            args: { x, y } 
+        });
+        eventBus.emit('action:result:mouse', 'success', { x, y });
     }
   }
 
   /**
-   * Clicks the mouse button.
+   * Delegates mouse click to the Main Process.
    */
   public async clickMouse(button: 'left' | 'right' | 'middle'): Promise<void> {
-    const btn = button === 'right' ? Button.RIGHT : Button.LEFT;
-    console.log(`[HANDS:GUI] Clicking ${button}`);
-    await mouse.click(btn);
+    console.log(`[HANDS:GUI] Requesting ${button} click`);
+    if ((window as any).electron) {
+        (window as any).electron.ipcRenderer.send('action:desktop:control', { 
+            method: 'click', 
+            args: { button } 
+        });
+    }
   }
 
   /**
    * Moves the mouse using a humanoid Bezier path.
-   * [PIXI] Mimics human motor control.
+   * Delegated to Native Layer.
    */
   public async moveBezier(targetX: number, targetY: number): Promise<void> {
-    console.log(`[ACTION:DESKTOP] Moving mouse naturally to (${targetX}, ${targetY})...`);
-    
-    // Simulate path generation
-    // In production, this generates a Point[] array via Bezier formula
-    const duration = 500; // ms
-    
-    eventBus.emit('action:desktop:mouse_moved', 'desktop_controller', { 
-      targetX, 
-      targetY, 
-      pathType: 'bezier' 
-    }, 'low');
-    
-    return new Promise(resolve => setTimeout(resolve, duration));
+    console.log(`[ACTION:DESKTOP] Requesting natural movement to (${targetX}, ${targetY})...`);
+    if ((window as any).electron) {
+        (window as any).electron.ipcRenderer.send('action:desktop:control', { 
+            method: 'moveBezier', 
+            args: { x: targetX, y: targetY } 
+        });
+    }
   }
 
   /**
-   * Types text with a Gaussian jitter cadence (10-30ms random pauses).
+   * Types text naturally.
    */
   public async typeNaturally(text: string): Promise<void> {
-    console.log(`[ACTION:DESKTOP] Typing naturally: ${text.slice(0, 10)}...`);
-    
-    for (const char of text) {
-      // Simulate random typing pause
-      const jitter = Math.random() * 20 + 10;
-      // In production: await keyboard.type(char);
+    console.log(`[ACTION:DESKTOP] Requesting natural typing...`);
+    if ((window as any).electron) {
+        (window as any).electron.ipcRenderer.send('action:desktop:control', { 
+            method: 'typeNaturally', 
+            args: { text } 
+        });
     }
-
-    eventBus.emit('action:desktop:keyboard_typed', 'desktop_controller', { length: text.length }, 'low');
   }
 
   public async click(x: number, y: number): Promise<void> {
     await this.moveBezier(x, y);
-    console.log(`[ACTION:DESKTOP] Clicking at (${x}, ${y})`);
-    eventBus.emit('action:desktop:clicked', 'desktop_controller', { x, y }, 'medium');
+    await this.clickMouse('left');
   }
 
-  /**
-   * Types text as if a human was at the keyboard.
-   */
-  /**
-   * Resolves and executes a shortcut based on the active application domain.
-   * [PIXI] Context-Aware Automation
-   */
   public async executeSmartShortcut(appName: string, action: string): Promise<void> {
     console.log(`[HANDS:GUI] Resolving smart shortcut for ${appName}: ${action}`);
     
@@ -113,22 +96,24 @@ export class DesktopController {
       return;
     }
 
-    const keys = map.shortcuts[action].split('+');
-    console.log(`[HANDS:GUI] Pressing: ${keys.join(' + ')}`);
-    
-    // In production, this would use nut.js to press multiple keys
-    // await keyboard.pressKey(Key.Control, Key.S);
-    
-    eventBus.emit('action:desktop:shortcut_executed', 'desktop_controller', { appName, action }, 'medium');
+    const keys = map.shortcuts[action];
+    if ((window as any).electron) {
+        (window as any).electron.ipcRenderer.send('action:desktop:control', { 
+            method: 'pressShortcut', 
+            args: { keys } 
+        });
+        eventBus.emit('action:desktop:shortcut_executed', 'desktop_controller', { appName, action }, 'medium');
+    }
   }
 
   public async typeText(text: string): Promise<void> {
-    console.log(`[HANDS:GUI] Typing text...`);
-    try {
-      await keyboard.type(text);
-      eventBus.emit('action:result:keyboard', 'success', { length: text.length });
-    } catch (err) {
-       console.error('[HANDS:GUI] Typing failed:', err);
+    console.log(`[HANDS:GUI] Requesting keyboard typing...`);
+    if ((window as any).electron) {
+        (window as any).electron.ipcRenderer.send('action:desktop:control', { 
+            method: 'type', 
+            args: { text } 
+        });
+        eventBus.emit('action:result:keyboard', 'success', { length: text.length });
     }
   }
 }

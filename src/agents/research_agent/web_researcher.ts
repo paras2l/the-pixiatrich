@@ -4,7 +4,7 @@ import { toolRouter } from '../../action/tool_router.ts';
 import type { ToolResponse } from '../../types/global.d.ts';
 
 /**
- * PIXI V5 [PIXI] Web Researcher
+ * PIXI V0 [SINGULARITY] [PIXI] Web Researcher
  * 
  * Capability:
  * - Parallel Scraper: Spawns multiple browser contexts for high-speed data acquisition.

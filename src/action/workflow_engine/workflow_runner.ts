@@ -4,7 +4,7 @@ import { toolRouter } from '../tool_router.ts';
 import type { CompensatableStep } from '../../types/global.d.ts';
 
 /**
- * PIXI V5 [PIXI] Workflow Runner
+ * PIXI V0 [SINGULARITY] [PIXI] Workflow Runner
  * 
  * Capability:
  * - Transactional Logic: Supports undo/rollback steps on failure.

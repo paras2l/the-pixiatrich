@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Sovereign Shield (Autonomous Security Gate)
+ * PIXI V0 [SINGULARITY] Sovereign Shield (Autonomous Security Gate)
  * 
  * Role:
  * - High-value transaction verification.

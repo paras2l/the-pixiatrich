@@ -2,7 +2,7 @@ import { eventBus } from '../event_bus.ts';
 import { cloudMeshConnector } from '../persistence/CloudMeshConnector.ts';
 
 /**
- * [PIXI V15] TELEMETRY NEXUS — System Consciousness Hub
+ * [PIXI V0 [SINGULARITY]] TELEMETRY NEXUS — System Consciousness Hub
  * 
  * Capability:
  * - Aggregates real-time signals from the GhostBridge and ModuleRegistry.

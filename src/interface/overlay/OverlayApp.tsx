@@ -10,17 +10,19 @@ import { WaifuEngine } from './WaifuEngine';
  */
 export const OverlayApp: React.FC = () => {
     const [persona, setPersona] = useState('PIXI');
+    const [isVisible, setIsVisible] = useState(true);
+    const [isOrb, setIsOrb] = useState(false);
     const [model, setModel] = useState(() => {
         const saved = localStorage.getItem('pixi_sos_model');
         return saved ? JSON.parse(saved) : {
-            url: 'https://cdn.jsdelivr.net/gh/guansss/pixi-live2d-display/test/assets/hiyori/hiyori.model3.json',
+            url: '/models/shizuku/shizuku.model.json',
             mode: '2d'
         };
     });
 
     const personaModels: Record<string, string> = {
-        'PIXI': 'https://cdn.jsdelivr.net/gh/guansss/pixi-live2d-display/test/assets/hiyori/hiyori.model3.json',
-        'PATRICK': 'https://cdn.jsdelivr.net/gh/guansss/pixi-live2d-display/test/assets/haru/haru_greeter_t03.model3.json'
+        'PIXI': '/models/shizuku/shizuku.model.json',
+        'PATRICK': '/models/haru/haru_greeter_t03.model3.json'
     };
 
     const [stature, setStature] = useState(() => {
@@ -55,6 +57,11 @@ export const OverlayApp: React.FC = () => {
                 if (data.situation?.arousal !== undefined) {
                     setArousal(data.situation.arousal);
                 }
+                if (data.situation?.pleasure !== undefined) {
+                    // Pleasure (Valence) can drive Hue or Saturation
+                    const hueShift = data.situation.pleasure > 0.5 ? 0 : 200; // Blue for cold/neutral, warm for pleased
+                    setVisuals(v => ({ ...v, saturation: 0.5 + data.situation.pleasure }));
+                }
                 setTimeout(() => setIsSeeing(false), 300);
             });
 
@@ -85,7 +92,21 @@ export const OverlayApp: React.FC = () => {
                 window.electron.ipcRenderer.send('sos:window:resize', preset);
             }
         };
-        eventBus.on('sos:overlay:resize', handleResize);
+        eventBus.on('sos:overlay:resize', (preset) => {
+            handleResize(preset);
+            if (preset.isOrb) setIsOrb(true);
+            else setIsOrb(false);
+        });
+
+        // --- BRAIN: MANIFESTATION CONTROL ---
+        eventBus.on('sos:manifestation:hide', () => {
+            console.log('👻 [SOS] Pixicha Fading Away...');
+            setIsVisible(false);
+        });
+        eventBus.on('sos:manifestation:show', () => {
+            console.log('✨ [SOS] Pixicha Manifesting...');
+            setIsVisible(true);
+        });
 
         // --- INTERACTION: GOD MODE (ALT+G) ---
         const handleKeys = (e: KeyboardEvent) => {
@@ -169,18 +190,30 @@ export const OverlayApp: React.FC = () => {
                 {isBlind ? '👁️‍🗨️' : '👁️'}
             </div>
 
-            <div style={{ 
-                width: window.electron ? '100%' : `${stature.width}px`, 
-                height: window.electron ? '100%' : `${stature.height}px`,
-                filter: `hue-rotate(${visuals.hue}deg) saturate(${visuals.saturation})`,
-                transform: window.electron ? 'none' : `translate(${position.x}px, ${position.y}px)`,
-                transition: isDragging ? 'none' : 'transform 0.1s ease-out'
-            }}>
+            <div 
+                className="pixicha-manifest"
+                style={{ 
+                    width: isOrb ? '120px' : (window.electron ? '100%' : `${stature.width}px`), 
+                    height: isOrb ? '120px' : (window.electron ? '100%' : `${stature.height}px`),
+                    filter: `hue-rotate(${visuals.hue}deg) saturate(${visuals.saturation})`,
+                    transform: isOrb ? 'scale(0.8)' : (window.electron ? 'none' : `translate(${position.x}px, ${position.y}px)`),
+                    transition: isDragging ? 'none' : 'all 2s cubic-bezier(0.4, 0, 0.2, 1)',
+                    opacity: isVisible ? 1 : 0,
+                    pointerEvents: isVisible ? 'auto' : 'none',
+                    position: isOrb ? 'fixed' : 'relative',
+                    bottom: isOrb ? '20px' : '0',
+                    right: isOrb ? '20px' : '0',
+                    borderRadius: isOrb ? '50%' : '0',
+                    boxShadow: isOrb ? `0 0 ${20 + (arousal * 30)}px rgba(0, 243, 255, ${0.3 + arousal})` : 'none',
+                    border: isOrb ? '2px solid rgba(0, 243, 255, 0.2)' : 'none',
+                    overflow: 'hidden'
+                }}
+            >
                 <WaifuEngine 
                     modelUrl={model.url} 
                     mode={model.mode} 
-                    action={isDancing ? 'dance' : 'idle'}
-                    scale={stature.scale}
+                    action={isDancing ? 'dance' : (isOrb ? 'idle' : 'idle')}
+                    scale={isOrb ? 1.2 : stature.scale} // Zoom into head/orb area
                     arousal={arousal}
                 />
             </div>

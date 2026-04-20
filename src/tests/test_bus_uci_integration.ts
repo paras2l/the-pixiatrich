@@ -1,10 +1,10 @@
 import { BusCore } from '../core/event_bus';
-import { UnifiedCommandInterface } from '../interface/uci/UnifiedCommandInterface';
+import { UnifiedCommandInterface } from '../uci/UnifiedCommandInterface';
 import { SovereignMemory } from '../core/memory/SovereignMemory';
 import { SkillRegistry } from '../skills/skill_registry';
-import { DeviceManager } from '../interface/uci/DeviceManager';
-import { UnifiedCommandParser } from '../interface/uci/CommandParser';
-import { UnifiedCommandRouter } from '../interface/uci/CommandRouter';
+import { DeviceManager } from '../uci/DeviceManager';
+import { UnifiedCommandParser } from '../uci/CommandParser';
+import { UnifiedCommandRouter } from '../uci/CommandRouter';
 
 async function testBusUCIIntegration() {
   console.log('🧪 Starting Bus-UCI Integration Test...');

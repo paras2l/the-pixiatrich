@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Attention Controller (Workspace Symphony)
+ * PIXI V0 [SINGULARITY] [PIXI] Attention Controller (Workspace Symphony)
  * 
  * Capability:
  * - Focal Flow Conductor: Tracks user cursor and active files to manage cognitive focus.

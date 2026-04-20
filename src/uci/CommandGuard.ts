@@ -1,5 +1,5 @@
 /**
- * PIXI V7.0 - UNIFIED COMMAND GUARD [SECURITY ENFORCEMENT]
+ * PIXI V0 [SINGULARITY].0 - UNIFIED COMMAND GUARD [SECURITY ENFORCEMENT]
  * 
  * Capability:
  * - Permission Level Validation: Checks command author authority.

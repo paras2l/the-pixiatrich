@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Task Reflection Engine
+ * PIXI V0 [SINGULARITY] [PIXI] Task Reflection Engine
  * 
  * Capability:
  * - Efficiency Scoring: Analyzes completed missions and scores them for "Simplicity".

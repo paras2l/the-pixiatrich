@@ -39,6 +39,7 @@ export interface SystemSituation {
   title: string;
   arousal: number;
   isPrivate: boolean;
+  activeApp?: string | null;  // [PIXI V0 [SINGULARITY]] Tracking active expert
 }
 
 export interface SystemHealth {
@@ -55,6 +56,7 @@ export interface WorkspaceState {
   systemLoad: number;
   health: SystemHealth;
   timestamp: number;
+  confidence: number; // [PIXI V0 [SINGULARITY]] Self-assurance metric
 }
 
 export const DEFAULT_STATE: WorkspaceState = {
@@ -74,5 +76,6 @@ export const DEFAULT_STATE: WorkspaceState = {
     cpu_usage: 0,
     memory_usage: 0
   },
-  timestamp: Date.now()
+  timestamp: Date.now(),
+  confidence: 1.0
 };

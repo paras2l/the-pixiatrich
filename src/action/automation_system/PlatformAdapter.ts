@@ -5,7 +5,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { notificationEngine } from '../../core/integration/NotificationEngine.ts';
 
 /**
- * PIXI V5 [PIXI] Universal Platform Adapter
+ * PIXI V0 [SINGULARITY] [PIXI] Universal Platform Adapter
  * 
  * Capability:
  * - Cross-device App Launching (Local & Relay).
@@ -142,7 +142,7 @@ export class PlatformAdapter {
       };
     }
 
-    // [PIXI V15] REIFIED CLOUD HANDOFF
+    // [PIXI V0 [SINGULARITY]] REIFIED CLOUD HANDOFF
     return {
       cpu_percent: 1, // Base neural idling
       memory_percent: 0,

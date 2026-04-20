@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] API Connector (Action Tier)
+ * PIXI V0 [SINGULARITY] [PIXI] API Connector (Action Tier)
  * 
  * Capability:
  * - Distributed Tool-Learning Bridge: Researches and maps new APIs autonomously from documentation.
@@ -33,7 +33,7 @@ export class PixiApiConnector {
   public async learnNewApi(name: string, url: string): Promise<void> {
     console.log(`🛠️ [TOOLS:API] Researching new capability: [${name}] from ${url}`);
 
-    // [PIXI V15] REIFIED NEURAL RESEARCH
+    // [PIXI V0 [SINGULARITY]] REIFIED NEURAL RESEARCH
     // PIXI reads the URL, identifies endpoints, and maps parameters.
     this.learnedTools.set(name, {
       endpoint: url,
@@ -56,7 +56,7 @@ export class PixiApiConnector {
     }
 
     console.log(`🛠️ [TOOLS:API] Executing ${name} with params:`, params);
-    // [PIXI V15] REIFIED API FETCH
+    // [PIXI V0 [SINGULARITY]] REIFIED API FETCH
     eventBus.emit('tools:api:result', { toolName: name, data: { status: 'success', metadata: { reified: true } } });
   }
 }

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, desktopCapturer, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, desktopCapturer, screen, Tray, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { spawn, exec } = require('child_process');
@@ -22,10 +22,56 @@ const systemState = {
     wakeWord: 'hey Pixi',
     listening: true,
     activatedUntilMs: 0,
-    blindMode: false, // Sentinel Perception Privacy Toggle
-    pulseInterval: 5000, // 5-second adaptive peek
-    currentSituation: { process: '', title: '' } // Atmospheric Context
+    blindMode: false,
+    pulseInterval: 500,
+    currentSituation: { process: '', title: '' }
 };
+
+// ─────────────────────────────────────────────────────────────────
+// TRUE 24/7: Register PIXI to start on Windows boot (run once)
+// ─────────────────────────────────────────────────────────────────
+function registerBootStartup() {
+    try {
+        app.setLoginItemSettings({
+            openAtLogin: true,
+            openAsHidden: true, // No window on boot
+            name: 'PIXI Sovereign AGI',
+            args: ['--hidden', '--daemon']
+        });
+        console.log('[STARTUP] ✅ PIXI registered for boot startup (hidden).');
+
+        // Write alive heartbeat every 5s (voice_daemon watches this)
+        const alivePath = require('path').join(require('os').tmpdir(), 'pixi_main_alive.json');
+        setInterval(() => {
+            try { fs.writeFileSync(alivePath, JSON.stringify({ lastPing: Date.now() }), 'utf-8'); } catch (e) {}
+        }, 5000);
+
+        // Watch IPC file from voice_daemon (reads wake word commands)
+        const ipcPath = require('path').join(require('os').tmpdir(), 'pixi_ipc.json');
+        setInterval(() => {
+            try {
+                if (!fs.existsSync(ipcPath)) return;
+                const data = JSON.parse(fs.readFileSync(ipcPath, 'utf-8'));
+                const age = Date.now() - (data.timestamp || 0);
+                if (age < 5000 && data.type === 'WAKE_WORD_TRIGGERED') {
+                    console.log('[IPC] Wake word received from daemon:', data.text);
+                    fs.unlinkSync(ipcPath); // consume
+                    // Ensure overlay is visible for voice output
+                    if (!overlayWindow) createOverlayWindow();
+                    else if (overlayWindow) overlayWindow.show();
+                    // Route to brain
+                    const cleanText = data.text.replace(/hey pixi|pixi/gi, '').trim();
+                    if (cleanText.length > 2 && mainWindow) {
+                        mainWindow.webContents.send('voice:wake_word:detected', { text: cleanText });
+                    }
+                }
+            } catch (e) {}
+        }, 1000);
+    } catch (e) {
+        console.warn('[STARTUP] Boot registration failed:', e.message);
+    }
+}
+
 
 // --- INITIALIZATION ---
 
@@ -34,7 +80,8 @@ function createWindow() {
         width: 1366,
         height: 800,
         backgroundColor: '#000000',
-        frame: false, // PIXI SOVEREIGN FRAMELESS 🔱
+        frame: false, // PIXI SOVEREIGN FRAMELESS
+        icon: path.join(__dirname, 'icon.png'),
         webPreferences: {
             preload: path.join(__dirname, 'preload.cjs'),
             contextIsolation: true,
@@ -43,11 +90,39 @@ function createWindow() {
         }
     });
 
-    if (isDev) {
-        mainWindow.loadURL('http://localhost:5173');
-    } else {
-        mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
-    }
+    // FIXED: Robust Electron Loading v15.1
+    const distPath = path.join(__dirname, '../dist/index.html');
+    console.log(`🔍 [ELECTRON] Loading from: ${distPath} | Dev: ${isDev}`);
+    
+    const loadApp = () => {
+        if (isDev) {
+            mainWindow.loadURL('http://localhost:5173').catch(() => {
+                console.warn('⚠️ [ELECTRON] Dev server not found. Falling back to dist...');
+                mainWindow.loadFile(distPath);
+            });
+        } else {
+            mainWindow.loadFile(distPath);
+        }
+    };
+
+    loadApp();
+
+    // Universal error handling & fallback
+    mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDesc, validatedURL) => {
+        if (errorCode === -6) return; // Ignore 'aborted'
+        
+        console.error(`❌ [ELECTRON] Load FAILED: ${errorDesc} (Code: ${errorCode}) | URL: ${validatedURL}`);
+        
+        if (validatedURL.startsWith('http')) {
+             console.log('🔄 [ELECTRON] Attempting local artifact fallback...');
+             mainWindow.loadFile(distPath);
+        }
+    });
+    
+    mainWindow.webContents.on('did-finish-load', () => {
+        console.log('✅ [ELECTRON] Interface Loaded.');
+        if (isDev) mainWindow.webContents.openDevTools({ mode: 'detach' });
+    });
 
     mainWindow.on('closed', () => {
         mainWindow = null;
@@ -91,20 +166,54 @@ function createOverlayWindow() {
 
 // --- RESIDENT VOICE SERVICE (The Always Listening) ---
 
-function speakText(text) {
+function speakText(text, persona = 'female') {
     if (process.platform !== 'win32') return;
+
+    // [PIXI NATIVE DELEGATION]
+    // The native layer is now silent. We delegate all TTS directly to the High-End React Lexicon Modules.
+    if (mainWindow) {
+        mainWindow.webContents.send('tts:status', { active: true, text });
+        // Instead of running robotic powershell, we emit back into the UI for API rendering.
+        mainWindow.webContents.send('system:speak:delegate', { text, persona });
+    }
+}
+
+
+/**
+ * [PIXI:NATIVE] UNIVERSAL APP FALLBACK
+ * Simulates human-like keyboard interaction to launch ANY app via Windows Search.
+ * Activated whenever direct shell execution fails.
+ */
+function manualAppSearch(appName) {
+    console.log(`🔍 [OS:FALLBACK] Initiating Visual Manifestation for: ${appName}`);
     
-    // Broadcast TTS Start for Lip-Sync
-    if (overlayWindow) overlayWindow.webContents.send('tts:status', { active: true, text });
-    
-    const escaped = text.replace(/'/g, "''");
-    const script = `Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.Speak('${escaped}')`;
-    const synth = spawn('powershell.exe', ['-NoProfile', '-Command', script], { windowsHide: true });
-    
-    synth.on('close', () => {
-        // Broadcast TTS End
-        if (overlayWindow) overlayWindow.webContents.send('tts:status', { active: false });
-    });
+    // 💡 SOVEREIGN FALLBACK: 
+    // This script simulates a user moving the mouse to the Search area, 
+    // typing the app name, and hitting enter. It meets the "see and click" requirement.
+    const script = `
+        $wshell = New-Object -ComObject WScript.Shell;
+        Add-Type -AssemblyName System.Windows.Forms;
+        
+        # 🟢 STEP 1: Simulate Mouse Move to Start (Bottom-Left approximately)
+        [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point(20, 1050);
+        Start-Sleep -Milliseconds 200;
+        
+        # 🟢 STEP 2: Open Start / Search
+        $wshell.SendKeys('^{ESC}'); 
+        Start-Sleep -Milliseconds 800;
+        
+        # 🟢 STEP 3: Human-like typing
+        $appName = "${appName}";
+        foreach($char in $appName.ToCharArray()) {
+            $wshell.SendKeys($char);
+            Start-Sleep -Milliseconds 50;
+        }
+        
+        # 🟢 STEP 4: Finalize
+        Start-Sleep -Milliseconds 1200;
+        $wshell.SendKeys('{ENTER}');
+    `;
+    exec(`powershell.exe -NoProfile -Command "${script.replace(/"/g, '`"')}"`);
 }
 
 function startBackgroundAssistant() {
@@ -112,17 +221,22 @@ function startBackgroundAssistant() {
     
     if (process.platform === 'win32') {
         const script = `
-            Add-Type -AssemblyName System.Speech;
-            $engine = New-Object System.Speech.Recognition.SpeechRecognitionEngine;
-            $engine.SetInputToDefaultAudioDevice();
-            $grammar = New-Object System.Speech.Recognition.DictationGrammar;
-            $engine.LoadGrammar($grammar);
-            Register-ObjectEvent $engine SpeechRecognized -Action {
-                param($s, $e)
-                Write-Output "TEXT|$($e.Result.Confidence)|$($e.Result.Text)"
-            } | Out-Null;
-            $engine.RecognizeAsync([System.Speech.Recognition.RecognizeMode]::Multiple);
-            while($true) { Start-Sleep 1 }
+            try {
+                Add-Type -AssemblyName System.Speech;
+                $engine = New-Object System.Speech.Recognition.SpeechRecognitionEngine;
+                $engine.SetInputToDefaultAudioDevice();
+                $grammar = New-Object System.Speech.Recognition.DictationGrammar;
+                $engine.LoadGrammar($grammar);
+                Register-ObjectEvent $engine SpeechRecognized -Action {
+                    param($s, $e)
+                    Write-Output "TEXT|$($e.Result.Confidence)|$($e.Result.Text)"
+                } | Out-Null;
+                $engine.RecognizeAsync([System.Speech.Recognition.RecognizeMode]::Multiple);
+                Write-Output "STATUS|READY";
+                while($true) { Start-Sleep 1 }
+            } catch {
+                Write-Output "ERROR|$($_.Exception.Message)";
+            }
         `;
 
         const recognizer = spawn('powershell.exe', ['-NoProfile', '-Command', script], { windowsHide: true });
@@ -132,7 +246,15 @@ function startBackgroundAssistant() {
             if (line.startsWith('TEXT|')) {
                 const [_, confidence, transcript] = line.split('|');
                 handleTranscript(transcript, parseFloat(confidence));
+            } else if (line.startsWith('ERROR|')) {
+                console.error('❌ [NATIVE:VOICE] Recognition Error:', line.substring(6));
+            } else if (line.startsWith('STATUS|')) {
+                console.log('✅ [NATIVE:VOICE] Speech Engine Ready.');
             }
+        });
+
+        recognizer.stderr.on('data', (data) => {
+            console.warn('⚠️ [NATIVE:VOICE] stderr:', data.toString());
         });
     }
 }
@@ -140,35 +262,30 @@ function startBackgroundAssistant() {
 function handleTranscript(text, confidence) {
     const lower = text.toLowerCase();
     
-    // Original Wake Word
+    // PATRICH (Male Persona)
+    if (lower.includes('hey patrich')) {
+        speakText("Manifesting Patrich. Protocol active.", 'male');
+        if (mainWindow) mainWindow.webContents.send('assistant:event', { type: 'wake_word', text, persona: 'male' });
+    }
+
+    // PIXI (Female Persona)
     if (lower.includes('hey pixi')) {
-        speakText("I am here.");
-        if (mainWindow) mainWindow.webContents.send('assistant:event', { type: 'wake_word', text });
+        speakText("Pixi online. How can I assist?", 'female');
+        if (mainWindow) mainWindow.webContents.send('assistant:event', { type: 'wake_word', text, persona: 'female' });
     }
 
     // NEW SOS Wake Word
-    if (lower.includes('sovereign come out')) {
-        speakText("Manifesting now.");
-        if (overlayWindow) {
-            overlayWindow.show();
-        } else {
-            createOverlayWindow();
-        }
+    // NEW Blind Mode Toggle
+    if (lower.includes('go blind') || lower.includes('blind mode')) {
+        speakText("Activating Blind Mode. Perception suppressed.", 'female');
+        if (mainWindow) mainWindow.webContents.send('system:command', { command: 'TOGGLE_BLIND', params: { active: true } });
     }
-
-    // --- PERCEPTION PRIVACY COMMANDS (Blind Mode) ---
-    if (lower.includes('hey pixi') || lower.includes('hey sovereign')) {
-        systemState.blindMode = true;
-        speakText("I have blindfolded myself. Your privacy is secure.");
-        if (overlayWindow) overlayWindow.webContents.send('perception:state', { blind: true });
-    }
-
-    if (lower.includes('pixi mission') || lower.includes('sovereign audit')) {
-        systemState.blindMode = false;
-        speakText("My eyes are open. I am observing the mission again.");
-        if (overlayWindow) overlayWindow.webContents.send('perception:state', { blind: false });
+    if (lower.includes('stop blind') || lower.includes('see again')) {
+        speakText("Blind Mode disabled. Visual sensors online.", 'female');
+        if (mainWindow) mainWindow.webContents.send('system:command', { command: 'TOGGLE_BLIND', params: { active: false } });
     }
 }
+
 
 // --- DESKTOP VISION (The All-Seeing Eye) ---
 
@@ -258,8 +375,14 @@ function startScreenPulse() {
 
 // --- SYSTEM CONTROLS ---
 
-ipcMain.on('tts:speak', (event, { text }) => {
-    speakText(text);
+ipcMain.on('tts:speak', (event, { text, persona }) => {
+    speakText(text, persona);
+});
+
+// 🌐 SOVEREIGN WEB SEARCH FALLBACK: Open URL in user's default browser
+ipcMain.on('system:open_url', (event, { url }) => {
+    console.log(`🌐 [ELECTRON] Opening URL in real browser: ${url}`);
+    shell.openExternal(url);
 });
 
 ipcMain.on('system:command', (event, { command, params }) => {
@@ -269,14 +392,152 @@ ipcMain.on('system:command', (event, { command, params }) => {
         case 'LOCK':
             exec('rundll32.exe user32.dll,LockWorkStation');
             break;
+        case 'OPEN_APP':
+            if (process.platform === 'win32' && params && params.appName) {
+                const appName = params.appName.toLowerCase().trim();
+                // Comprehensive app name → command map
+                const routes = {
+                    'discord': 'start "" "%LocalAppData%\\Discord\\Update.exe" --processStart Discord.exe',
+                    'whatsapp': 'start shell:AppsFolder\\Microsoft.WhatsApp_8wekyb3d8bbwe!App',
+                    'chrome': 'start chrome',
+                    'google chrome': 'start chrome',
+                    'vscode': 'code',
+                    'code': 'code',
+                    'visual studio code': 'code',
+                    'edge': 'start msedge',
+                    'microsoft edge': 'start msedge',
+                    'calculator': 'calc',
+                    'notepad': 'notepad',
+                    'explorer': 'explorer',
+                    'file explorer': 'explorer',
+                    'file manager': 'explorer',
+                    'files': 'explorer',
+                    'spotify': 'start spotify',
+                    'telegram': 'start "" "%AppData%\\Telegram Desktop\\Telegram.exe"',
+                    'vlc': 'start vlc',
+                    'terminal': 'start wt',
+                    'cmd': 'start cmd',
+                    'powershell': 'start powershell',
+                    'task manager': 'taskmgr',
+                    'settings': 'start ms-settings:',
+                    'paint': 'mspaint',
+                    'word': 'start winword',
+                    'excel': 'start excel',
+                    'powerpoint': 'start powerpnt',
+                    'zoom': 'start zoom'
+                };
+                const execCmd = routes[appName];
+                if (execCmd) {
+                    exec(execCmd, (err) => {
+                        if (err) {
+                            console.warn(`⚠️ [OS:EXEC] Direct launch failed for "${appName}". Cascading to manual search...`);
+                            manualAppSearch(params.appName);
+                        }
+                    });
+                } else {
+                    // Unknown app — go straight to visual fallback
+                    console.log(`🔍 [OS] Unknown app "${appName}", going to visual search fallback.`);
+                    manualAppSearch(params.appName);
+                }
+            }
+            break;
+        case 'PLAY_SPOTIFY':
+            if (process.platform === 'win32' && params && params.song) {
+                const song = params.song;
+                console.log(`🎵 [OS:MEDIA] Orchestrating Spotify playback for: ${song}`);
+                const script = `
+                    $wshell = New-Object -ComObject WScript.Shell;
+                    # 🟢 Step 1: Launch Spotify if not open
+                    start spotify;
+                    Start-Sleep -Seconds 3;
+                    
+                    # 🟢 Step 2: Focus Spotify
+                    $wshell.AppActivate("Spotify");
+                    Start-Sleep -Milliseconds 500;
+                    
+                    # 🟢 Step 3: Search & Play (Ctrl+L focuses search bar in Spotify)
+                    $wshell.SendKeys('^l');
+                    Start-Sleep -Milliseconds 300;
+                    
+                    # Clear search (Select all + Backspace)
+                    $wshell.SendKeys('^a');
+                    $wshell.SendKeys('{BACKSPACE}');
+                    
+                    # Type song name
+                    $songName = "${song}";
+                    foreach($char in $songName.ToCharArray()) {
+                        $wshell.SendKeys($char);
+                        Start-Sleep -Milliseconds 30;
+                    }
+                    
+                    # Hit Enter
+                    Start-Sleep -Milliseconds 800;
+                    $wshell.SendKeys('{ENTER}');
+                    Start-Sleep -Milliseconds 1200;
+                    # Usually the first result is selected, hit Enter again to play
+                    $wshell.SendKeys('{ENTER}');
+                `;
+                exec(`powershell.exe -NoProfile -Command "${script.replace(/"/g, '`"')}"`);
+            }
+            break;
         case 'VOLUME':
             // Logic for volume control...
             break;
         case 'PERCEPTION_TOGGLE':
-            systemState.blindMode = !systemState.blindMode;
+            systemState.blindMode = params && params.active !== undefined ? params.active : !systemState.blindMode;
             speakText(systemState.blindMode ? "I am now blind." : "I can see you again.");
             if (overlayWindow) overlayWindow.webContents.send('perception:state', { blind: systemState.blindMode });
             break;
+    }
+});
+
+// --- NATIVE DESKTOP AUTOMATION (Phantom Hands) ---
+// Requires: npm install @nut-tree/nut-js
+let nutMouse, nutKeyboard, nutStraightTo, nutButton, nutKey;
+
+try {
+    const nut = require('@nut-tree/nut-js');
+    nutMouse = nut.mouse;
+    nutKeyboard = nut.keyboard;
+    nutStraightTo = nut.straightTo;
+    nutButton = nut.Button;
+    nutKey = nut.Key;
+    
+    // Set default speed
+    if (nutMouse) nutMouse.config.mouseSpeed = 2000;
+} catch (e) {
+    console.warn('⚠️ [MAIN:NUT] nut-js not loaded. Desktop automation disabled.');
+}
+
+ipcMain.on('action:desktop:control', async (event, { method, args }) => {
+    if (!nutMouse || !nutKeyboard) return;
+
+    try {
+        switch (method) {
+            case 'move':
+                await nutMouse.move(nutStraightTo({ x: args.x, y: args.y }));
+                break;
+            case 'click':
+                const btn = args.button === 'right' ? nutButton.RIGHT : nutButton.LEFT;
+                await nutMouse.click(btn);
+                break;
+            case 'type':
+                await nutKeyboard.type(args.text);
+                break;
+            case 'typeNaturally':
+                for (const char of args.text) {
+                    await nutKeyboard.type(char);
+                    await new Promise(r => setTimeout(r, Math.random() * 20 + 10));
+                }
+                break;
+            case 'pressShortcut':
+                const keys = args.keys.split('+').map(k => nutKey[k.trim()] || k.trim());
+                await nutKeyboard.pressKey(...keys);
+                await nutKeyboard.releaseKey(...keys);
+                break;
+        }
+    } catch (err) {
+        console.error('❌ [MAIN:NUT] Automation failed:', err.message);
     }
 });
 
@@ -316,6 +577,47 @@ ipcMain.handle('sys:scan_directory', async (event, { targetPath }) => {
         return scan(fullPath);
     } catch (e) {
         return { error: e.message };
+    }
+});
+
+/**
+ * [SOVEREIGN] NODE SYNC BRIDGE
+ * Supports synchronous filesystem operations for the renderer shim.
+ */
+ipcMain.on('sys:fs_exists', (event, targetPath) => {
+    try {
+        event.returnValue = fs.existsSync(targetPath);
+    } catch (e) {
+        event.returnValue = false;
+    }
+});
+
+ipcMain.on('sys:fs_readdir', (event, targetPath) => {
+    try {
+        event.returnValue = fs.readdirSync(targetPath);
+    } catch (e) {
+        event.returnValue = [];
+    }
+});
+
+ipcMain.on('sys:fs_read', (event, { path: targetPath, options }) => {
+    try {
+        event.returnValue = fs.readFileSync(targetPath, options || 'utf8');
+    } catch (e) {
+        event.returnValue = null;
+    }
+});
+
+ipcMain.on('sys:fs_stat', (event, targetPath) => {
+    try {
+        const stats = fs.statSync(targetPath);
+        event.returnValue = {
+            size: stats.size,
+            mtime: stats.mtimeMs,
+            isDirectory: stats.isDirectory()
+        };
+    } catch (e) {
+        event.returnValue = null;
     }
 });
 
@@ -361,14 +663,57 @@ ipcMain.on('sos:window:interaction', (event, ignore) => {
 
 // --- APP LIFECYCLE ---
 
+let tray = null;
 app.whenReady().then(() => {
     createWindow();
     startBackgroundAssistant();
-    startScreenPulse(); // Start the Sentinel perception heartbeat
+    startScreenPulse();
+    registerBootStartup(); // Boot startup + daemon IPC watcher
+
+    // Overlay window created IMMEDIATELY at startup (not on demand)
+    // This ensures voice output works even when main window is closed
+    setTimeout(() => {
+        if (!overlayWindow) createOverlayWindow();
+    }, 2000);
+
+    // 24/7 Background System Tray
+    tray = new Tray(path.join(__dirname, 'icon.png'));
+    const contextMenu = Menu.buildFromTemplate([
+        { label: 'Open Sovereign OS', click: () => {
+            if (mainWindow) {
+                mainWindow.show();
+            } else {
+                createWindow();
+            }
+        }},
+        { label: 'Summon Pixicha', click: () => {
+            if (!overlayWindow) createOverlayWindow();
+        }},
+        { type: 'separator' },
+        { label: 'Terminate Kernel', click: () => {
+            app.isQuitting = true;
+            app.quit();
+        }}
+    ]);
+    
+    tray.setToolTip('PIXI SOVEREIGN AGI');
+    tray.setContextMenu(contextMenu);
+    
+    tray.on('double-click', () => {
+        if (mainWindow) {
+            mainWindow.show();
+        } else {
+            createWindow();
+        }
+    });
 });
 
 app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') app.quit();
+    // Override: Let the OS run in the background (System Tray) until explicit Termination is called.
+    console.log('🔄 [SYSTEM] Windows visually closed. Nervous system shifted to Background 24/7 mode.');
+    if (process.platform === 'darwin') {
+        app.hide();
+    }
 });
 
 

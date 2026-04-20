@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Cross-Device Bridge (The Shared Pulse)
+ * PIXI V0 [SINGULARITY] Cross-Device Bridge (The Shared Pulse)
  * 
  * Role:
  * - Synchronization of Heartbeat and PAD state across local network mesh.

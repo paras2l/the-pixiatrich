@@ -47,7 +47,7 @@ export class ToolLearningCore {
 
       this.registry.registerLearnedTool(tool);
 
-      // 3. [PIXI V15] REIFIED SOVEREIGN VALIDATION
+      // 3. [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN VALIDATION
 
       // In a real system, we'd run unit tests here.
       this.registry.approveTool(tool.id);

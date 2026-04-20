@@ -5,7 +5,7 @@ import sovereignLexiconV2 from './response/sovereign_lexicon_v2.ts';
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 Language Layer (The PIXI Mind Nexus)
+ * PIXI V0 [SINGULARITY] Language Layer (The PIXI Mind Nexus)
  */
 
 export const LanguageLayer = {

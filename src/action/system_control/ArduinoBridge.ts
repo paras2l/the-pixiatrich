@@ -2,7 +2,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { databaseManager } from '../../storage/database_manager.ts';
 
 /**
- * PIXI V5 [PIXI] Universal Arduino Serial Bridge
+ * PIXI V0 [SINGULARITY] [PIXI] Universal Arduino Serial Bridge
  * 
  * Capability:
  * - Auto-detects USB Microcontrollers (Arduino, CH340, CP210x).

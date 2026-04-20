@@ -1,7 +1,7 @@
 // Knowledge gap detector for the Curiosity Engine [PIXI]
 // SOVEREIGN PIXI Logic PIXI.curiosity_engine.knowledge_gap_detector
 
-import { SovereignMemory } from '../core/memory/SovereignMemory';
+import { SovereignMemory } from "../core/memory/SovereignMemory";
 
 /**
  * WorldStateModel Mock [PIXI] — Reifying broken anchors.

@@ -1,167 +1,258 @@
-import React from 'react';
+// @ts-nocheck
+import React, { useState, useEffect, useRef } from 'react';
 import SpaceSphere from '../SpaceSphere.tsx';
 import RoboticHud from '../RoboticHud.tsx';
 import { eventBus } from '../../../core/event_bus.ts';
+import { capabilityMatrix } from '../../../core/capabilities/CapabilityMatrix';
 
 /**
- * PIXI V5 Voice View
- * 
- * Role:
- * - Central auditory interface.
- * - Displays the primary 3D visualizer.
+ * PIXI V0 [SINGULARITY] Voice View — THE SOVEREIGN EAR
+ *
+ * FULLY WIRED MIC → BRAIN PIPELINE:
+ * Browser SpeechRecognition (Whisper-quality in Chrome) → interim results → brain:think
+ * No wake word needed in VoiceView — PIXI listens ALWAYS.
+ * Voice commands → brain → action + spoken response.
  */
 
 const VoiceView: React.FC = () => {
-  const [status, setStatus] = React.useState('Listening.');
-  const [subtext, setSubtext] = React.useState('Nexus is synchronizing with your vocal resonance. Speak clearly to engage.');
-  const [isProcessing, setIsProcessing] = React.useState(false);
+  const [status, setStatus] = useState('Listening...');
+  const [transcript, setTranscript] = useState('');
+  const [subtext, setSubtext] = useState('Speak naturally. PIXI is always listening.');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [micActive, setMicActive] = useState(false);
+  const recognitionRef = useRef<any>(null);
+  const restartTimerRef = useRef<any>(null);
 
-  React.useEffect(() => {
-    const unsubThinking = eventBus.on('brain:inference:thinking', (message) => {
-      if (message.payload.source === 'VOICE') {
-        setStatus('Synthesizing...');
-        setSubtext('Neural patterns are being distilled into cognitive response.');
+  // ──────────────────────────────────────────────────────────────────────────
+  // CORE: Start the always-on speech recognition → brain pipeline
+  // ──────────────────────────────────────────────────────────────────────────
+  const startListening = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setSubtext('⚠️ Browser does not support Speech Recognition. Use Chrome/Edge.');
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;       // Keep listening always — never stop
+    recognition.interimResults = true;   // Show words as they form
+    recognition.lang = 'en-US';
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      setMicActive(true);
+      setStatus('Listening...');
+      setSubtext('Speak naturally. PIXI is always listening.');
+      console.log('🎤 [VOICEVIEW] Sovereign Ear ACTIVE — continuous mode.');
+    };
+
+    recognition.onresult = (event: any) => {
+      let interimText = '';
+      let finalText = '';
+
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result.isFinal) {
+          finalText += result[0].transcript;
+        } else {
+          interimText += result[0].transcript;
+        }
+      }
+
+      // Show interim text live (so user sees PIXI is listening)
+      if (interimText) {
+        setTranscript(interimText);
+      }
+
+      // Only fire brain on FINAL confirmed text
+      if (finalText.trim()) {
+        const text = finalText.trim();
+        setTranscript(text);
+        setStatus('Processing...');
         setIsProcessing(true);
+
+        console.log(`🎤 [VOICEVIEW] → BRAIN: "${text}"`);
+
+        // DIRECT WIRE: Spoken words go straight to brain (same as chat)
+        eventBus.emit('chat:request:outbound', { text, history: [], source: 'VOICE' });
+      }
+    };
+
+      if (event.error === 'no-speech') return; // Normal — just waiting
+      if (event.error === 'aborted' || event.error === 'network') {
+          console.warn(`🎤 [VOICEVIEW] Transient sensory noise [${event.error}]. Stabilizing...`);
+          return; 
+      }
+      console.warn(`🎤 [VOICEVIEW] Recognition error: ${event.error}`);
+
+    recognition.onend = () => {
+      // AUTO-RESTART: If stopped (timeout, pause), restart immediately
+      // This makes it truly 24/7 — never stops listening
+      if (recognitionRef.current === recognition) {
+        restartTimerRef.current = setTimeout(() => {
+          try {
+            if (recognitionRef.current) {
+                recognition.start();
+                console.log('🎤 [VOICEVIEW] Sensory ears recalibrated.');
+            }
+          } catch (e) {}
+        }, 1200);
+      }
+    };
+
+    recognitionRef.current = recognition;
+    try {
+      recognition.start();
+    } catch (e) {
+      console.error('🎤 [VOICEVIEW] Failed to start recognition:', e);
+    }
+  };
+
+  const stopListening = () => {
+    if (restartTimerRef.current) clearTimeout(restartTimerRef.current);
+    if (recognitionRef.current) {
+      const r = recognitionRef.current;
+      recognitionRef.current = null; // Prevent auto-restart
+      r.stop();
+    }
+    setMicActive(false);
+    setStatus('Paused.');
+  };
+
+  // ──────────────────────────────────────────────────────────────────────────
+  // MOUNT: Auto-start mic + boot greeting from PIXI
+  // ──────────────────────────────────────────────────────────────────────────
+  useEffect(() => {
+    // Start the sovereign ear immediately on mount
+    startListening();
+
+    // Boot greeting — PIXI speaks to you when she comes online
+    setTimeout(() => {
+      eventBus.emit('brain:process', {
+        text: "[SYSTEM]: PIXI just booted. Warmly greet Paras (be spontaneous, mention time of day or a random smart thought). Keep it under 2 sentences.",
+        mode: 'proactive'
+      });
+    }, 1500);
+
+    return () => {
+      stopListening();
+    };
+  }, []);
+
+  // ──────────────────────────────────────────────────────────────────────────
+  // BRAIN RESPONSE LISTENERS
+  // ──────────────────────────────────────────────────────────────────────────
+  useEffect(() => {
+    const unsubThink = eventBus.on('brain:inference:thinking', (msg: any) => {
+      setStatus('Thinking...');
+      setIsProcessing(true);
+    });
+
+    const unsubComplete = eventBus.on('brain:inference:complete', (msg: any) => {
+      const text = msg.payload?.text || msg.text || '';
+      if (text) {
+        setStatus('Responding.');
+        setSubtext(text.substring(0, 120));
+        setIsProcessing(false);
+
+        // Speak the response (no key needed — WebSpeech fallback)
+        eventBus.emit('interface:voice:output', { text, persona: 'female' });
+
+        setTimeout(() => {
+          setStatus('Listening...');
+          setSubtext('Speak naturally. PIXI is always listening.');
+          setTranscript('');
+        }, 4000);
       }
     });
 
-    const unsubComplete = eventBus.on('brain:inference:complete', (message) => {
-      if (message.payload.source !== 'VOICE') return;
-      setStatus('Responding.');
-      setSubtext(message.payload.text);
-      setIsProcessing(false);
-      
-      // Auto-reset after some time
-      setTimeout(() => {
-        setStatus('Listening.');
-        setSubtext('Ready for next auditory input.');
-      }, 5000);
-    });
-
     return () => {
-      unsubThinking();
+      unsubThink();
       unsubComplete();
     };
   }, []);
 
   return (
-    <div className="voice-view" style={{ 
-      width: '100%', 
-      height: '100%', 
+    <div className="voice-view" style={{
+      width: '100%',
+      height: '100%',
       position: 'relative',
       background: 'radial-gradient(circle at center, var(--bg-deep) 0%, #000 100%)'
     }}>
-      
-      {/* 3D Visualizer - Central Soul */}
-      <div style={{ position: 'absolute', inset: 0, zIndex: 1, filter: isProcessing ? 'hue-rotate(90deg) saturate(2)' : 'none', transition: 'all 1s' }}>
+
+      {/* Capability warning banner */}
+      {(!capabilityMatrix.api || !capabilityMatrix.voice || capabilityMatrix.mode !== 'online') && (
+        <div style={{
+          position: 'absolute', top: 0, left: 0, right: 0, zIndex: 100,
+          background: 'linear-gradient(90deg, #ff5f6d 0%, #ffc371 100%)',
+          color: '#222', padding: '10px 0', textAlign: 'center', fontWeight: 700, fontSize: '15px', letterSpacing: '1px',
+        }}>
+          {capabilityMatrix.mode === 'offline' && '⚠️ Running in local mode. Some advanced features are unavailable. '}
+          {!capabilityMatrix.api && 'API not connected. '}
+          {!capabilityMatrix.voice && 'Voice output disabled. '}
+        </div>
+      )}
+
+      {/* 3D Visualizer */}
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: 1,
+        filter: isProcessing ? 'hue-rotate(90deg) saturate(2)' : 'none',
+        transition: 'all 1s'
+      }}>
         <SpaceSphere />
       </div>
 
-      {/* HUD Overlay - Technical Data */}
-      <div className="voice-view-overlay" style={{ position: 'absolute', inset: 0, zIndex: 10, pointerEvents: 'none', padding: '100px 40px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-          <span style={{ 
-            fontFamily: 'var(--font-mono)', 
-            color: 'var(--accent-primary)', 
-            fontSize: '11px', 
-            letterSpacing: '2px',
-            opacity: 0.7
-          }}>{isProcessing ? 'COGNITIVE_LOAD_HIGH' : 'NEURAL_CALIBRATION_OK'}</span>
-          <h1 className="voice-title" style={{ 
-            fontSize: '52px', 
-            margin: 0, 
-            fontWeight: 800, 
-            color: 'white',
-            letterSpacing: '-1px'
-          }}>{status}</h1>
-          <p className="hud-hide-mobile" style={{ 
-            fontSize: '14px', 
-            color: 'var(--text-dim)', 
-            maxWidth: '400px',
-            lineHeight: '1.6',
-            marginTop: '10px'
+      {/* HUD Overlay */}
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: 10,
+        pointerEvents: 'none', padding: '100px 40px',
+        display: 'flex', flexDirection: 'column', gap: '8px'
+      }}>
+        <span style={{
+          fontFamily: 'var(--font-mono)', color: 'var(--accent-primary)',
+          fontSize: '11px', letterSpacing: '2px', opacity: 0.7
+        }}>
+          {micActive ? '● MIC_LIVE' : '○ MIC_PAUSED'} | {isProcessing ? 'COGNITIVE_LOAD_HIGH' : 'NEURAL_CALIBRATION_OK'}
+        </span>
+
+        <h1 style={{ fontSize: '52px', margin: 0, fontWeight: 800, color: 'white', letterSpacing: '-1px' }}>
+          {status}
+        </h1>
+
+        {/* Live transcript */}
+        {transcript && (
+          <p style={{
+            fontSize: '18px', color: 'var(--accent-primary)', marginTop: '8px',
+            fontFamily: 'var(--font-mono)', opacity: 0.9
           }}>
-            {subtext}
+            "{transcript}"
           </p>
-        </div>
+        )}
+
+        <p style={{ fontSize: '14px', color: 'var(--text-dim)', maxWidth: '500px', lineHeight: '1.6', marginTop: '4px' }}>
+          {subtext}
+        </p>
       </div>
-      
+
       <RoboticHud />
 
-      {/* Interactive Controls Overlay */}
-      <div className="voice-controls" style={{ 
-        position: 'absolute', 
-        bottom: '80px', 
-        left: '50%', 
-        transform: 'translateX(-50%)',
-        zIndex: 20,
-        display: 'flex',
-        gap: '20px'
+      {/* Mic toggle button (manual override) */}
+      <div style={{
+        position: 'absolute', bottom: '40px', left: '50%', transform: 'translateX(-50%)',
+        zIndex: 20, pointerEvents: 'auto'
       }}>
-        <button 
-          className="glass thrill-hover" 
-          aria-label="Sound Settings"
-          title="Sound Settings"
+        <button
+          onClick={micActive ? stopListening : startListening}
           style={{
-            width: '60px',
-            height: '60px',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            border: '1px solid var(--border-color)',
-            background: 'rgba(255, 255, 255, 0.05)'
-          }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" strokeWidth="2">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          </svg>
-        </button>
-        
-        <button 
-          className="glass thrill-hover" 
-          aria-label="Toggle Microphone"
-          title="Toggle Microphone"
-          style={{
-          width: '80px',
-          height: '80px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          border: '2px solid var(--accent-primary)',
-          background: 'rgba(var(--accent-primary), 0.1)',
-          boxShadow: '0 0 20px var(--glow-color)'
-        }}>
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="var(--accent-primary)">
-            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-            <line x1="12" y1="19" x2="12" y2="23"></line>
-            <line x1="8" y1="23" x2="16" y2="23"></line>
-          </svg>
-        </button>
-
-        <button 
-          className="glass thrill-hover" 
-          aria-label="Security Settings"
-          title="Security Settings"
-          style={{
-          width: '60px',
-          height: '60px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          border: '1px solid var(--border-color)',
-          background: 'rgba(255, 255, 255, 0.05)'
-        }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" strokeWidth="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
+            width: '64px', height: '64px', borderRadius: '50%',
+            background: micActive ? 'var(--grad)' : 'rgba(255,255,255,0.1)',
+            border: `2px solid ${micActive ? 'var(--accent-primary)' : 'rgba(255,255,255,0.2)'}`,
+            color: 'white', fontSize: '24px', cursor: 'pointer',
+            boxShadow: micActive ? '0 0 30px var(--glow-color)' : 'none',
+            transition: 'all 0.3s'
+          }}
+        >
+          {micActive ? '🎤' : '🔇'}
         </button>
       </div>
     </div>
@@ -169,4 +260,3 @@ const VoiceView: React.FC = () => {
 };
 
 export default VoiceView;
-

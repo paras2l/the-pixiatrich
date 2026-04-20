@@ -1,7 +1,7 @@
 import { AgentProcess } from '../core/AgentProcess.ts';
 
 /**
- * PIXI V5 [PIXI] Agent Registry
+ * PIXI V0 [SINGULARITY] [PIXI] Agent Registry
  * 
  * Capability:
  * - Workforce Inventory Management.

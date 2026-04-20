@@ -39,7 +39,7 @@ export class DecisionSelector {
     // 1. Refresh world state
     const world = await this.stateModel.refresh(context);
 
-    // 2. [PIXI V15] REIFIED NEURAL SCENARIO GENERATION
+    // 2. [PIXI V0 [SINGULARITY]] REIFIED NEURAL SCENARIO GENERATION
     // Scenarios generated via Counterfactual Engine integration
     const scenarios: Scenario[] = [
       {
@@ -59,7 +59,7 @@ export class DecisionSelector {
     // 3. Simulate outcomes
     const outcomes = await this.simulator.simulateMany(scenarios, world);
 
-    // 4. [PIXI V15] REIFIED SOVEREIGN SELECTION
+    // 4. [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN SELECTION
     const selection = this.performSelection(scenarios, outcomes);
 
     const result: SelectionResult = {

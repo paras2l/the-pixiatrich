@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Regression Guard (Validation Suite)
+ * PIXI V0 [SINGULARITY] [PIXI] Regression Guard (Validation Suite)
  * 
  * Capability:
  * - Integration Vibe-Check: Continuously monitors project health for architectural regressions.
@@ -26,7 +26,7 @@ export class PixiRegressionGuard {
   public async checkRegressions(missionId: string): Promise<void> {
     console.log(`🛡️ [TESTS:REGRESSION] Scanning project for regressions [Source: ${missionId}]`);
 
-    // [PIXI V15] REIFIED SOVEREIGN AUDIT (VIBE-CHECK)
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN AUDIT (VIBE-CHECK)
     const audit = {
       isConsistent: true,
       dependencyHealth: 'pristine',

@@ -3,7 +3,7 @@ import { eventBus } from './event_bus.ts';
 import { workspaceState } from '../workspace/workspace_state.ts';
 
 /**
- * PIXI V5 [PIXI] Health Monitor (The Vital Watcher)
+ * PIXI V0 [SINGULARITY] [PIXI] Health Monitor (The Vital Watcher)
  * 
  * Capability:
  * - Biological Pulse: Detects memory leaks and instability patterns.

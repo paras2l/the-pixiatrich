@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Wealth-Link Engine (The Financial Sovereign)
+ * PIXI V0 [SINGULARITY] Wealth-Link Engine (The Financial Sovereign)
  * 
  * Capability:
  * - Capital Management (Seed fund tracking)

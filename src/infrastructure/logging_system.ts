@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Logging System
+ * PIXI V0 [SINGULARITY] [PIXI] Logging System
  * 
  * Capability:
  * - Cognitive Audit Trail (Thoughts & Reasons)

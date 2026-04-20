@@ -4,7 +4,7 @@ import { SelfNarrativeLog } from './SelfNarrativeLog';
 
 /**
  * [PIXI] Identity Management Core
- * [PIXI V15] REIFIED SOVEREIGN IDENTITY ENGINE
+ * [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN IDENTITY ENGINE
 
  */
 
@@ -47,7 +47,7 @@ export class IdentityManager {
       system_mission: "Provide absolute autonomous intelligence and strategic partnership",
       creator: "Paras",
       organization: "Antigravity",
-      version: "4.0",
+      version: "0.0 [SINGULARITY]",
       initialized_at: now,
       last_updated_at: now,
       operational_status: "active",

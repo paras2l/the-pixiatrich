@@ -43,7 +43,7 @@ export class LearningCycle {
 
     // Functional learning probe: Search for missing tools in the reasoning objective
     if (reasoningSummary.available && this.engine) {
-        // [PIXI V15] REIFIED NEURAL PROBE
+        // [PIXI V0 [SINGULARITY]] REIFIED NEURAL PROBE
         // Search objective for patterns indicating missing tools
         const detector = this.engine.getDetector();
         const missionResult = { 

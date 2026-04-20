@@ -3,7 +3,7 @@ import { apiKeyManager, ApiKeySlot } from '../../../core/api_key_manager.ts';
 import { PersonaId, personaEngineMock as personaEngine } from '../contracts.ts';
 import { eventBus } from '../../../core/event_bus.ts';
 
-const PROVIDER_OPTIONS: ApiKeySlot['provider'][] = ['OPENROUTER', 'OPENAI', 'GEMINI', 'ANTHROPIC', 'CUSTOM'];
+const PROVIDER_OPTIONS: ApiKeySlot['provider'][] = ['GROQ', 'OPENROUTER', 'OPENAI', 'GEMINI', 'ANTHROPIC', 'CUSTOM'];
 
 const SettingsView: React.FC = () => {
 
@@ -57,10 +57,22 @@ const SettingsView: React.FC = () => {
   };
 
 
-  const handleAddSlot = () => {
-    apiKeyManager.addSlot('OPENROUTER');
-    apiKeyManager.saveToCloud(user_id);
+  const handleAddSlot = async (e?: React.MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    
+    console.log('➕ [SYSTEM] Neural Slot Expansion Initiated...');
+    await apiKeyManager.addSlot('GROQ');
+    
+    // Immediate React state update
     setSlots([...apiKeyManager.getSlots()]);
+    
+    // Background cloud propagation
+    apiKeyManager.saveToCloud(user_id).catch(err => {
+        console.error('❌ [SYSTEM] Cloud sync failed:', err);
+    });
   };
 
   const currentPersona = personaEngine.getCurrent();
@@ -128,18 +140,21 @@ const SettingsView: React.FC = () => {
                 onClick={handleAddSlot}
                 className="thrill-hover"
                 style={{
-                  background: 'var(--accent-primary)',
+                  background: 'var(--grad)',
                   border: 'none',
-                  width: '40px',
-                  height: '40px',
+                  width: '44px',
+                  height: '44px',
                   borderRadius: '50%',
                   color: 'white',
-                  fontSize: '24px',
+                  fontSize: '26px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 0 15px var(--glow-color)'
+                  boxShadow: '0 0 15px var(--glow-color)',
+                  zIndex: 100,
+                  transition: 'transform 0.2s',
+                  pointerEvents: 'auto'
                 }}>
                 +
               </button>
@@ -295,14 +310,14 @@ const SettingsView: React.FC = () => {
                 active={currentPersona === 'PIXI'} 
                 description="Playful, iridescent energy. Optimized for creative brainstorming and warmth." 
                 color="var(--PIXI-accent1)"
-                onSelect={() => personaEngine.switchTo('PIXI')}
+                onSelect={() => personaEngine.setPersona('PIXI')}
               />
               <PersonaCard 
                 id="PATRICK" 
                 active={currentPersona === 'PATRICK'} 
                 description="Precise, tactical focus. Optimized for engineering and executive action." 
                 color="var(--pat-accent1)"
-                onSelect={() => personaEngine.switchTo('PATRICK')}
+                onSelect={() => personaEngine.setPersona('PATRICK')}
               />
             </div>
             

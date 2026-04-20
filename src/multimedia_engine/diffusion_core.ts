@@ -37,7 +37,7 @@ export class DiffusionEngine {
     console.log(`🎨 [PIXI_DIFFUSION] Generating Reality: ${request.prompt}`);
     
     try {
-        // [PIXI V7] Functional bridge to external synthesis node
+        // [PIXI V0 [SINGULARITY]] Functional bridge to external synthesis node
         // In a real environment, this would use 'fal' or 'replicate' or local ONNX
         const response = await fetch('https://api.PIXI-brain.com/v1/generate', {
             method: 'POST',

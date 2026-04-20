@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Weakness Detector (Capability Evolution)
+ * PIXI V0 [SINGULARITY] [PIXI] Weakness Detector (Capability Evolution)
  * 
  * Capability:
  * - Patterned Error Recognition: Detects repeating failures in specific agent/tool pairs.

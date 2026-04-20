@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Goal State (Workspace Symphony)
+ * PIXI V0 [SINGULARITY] [PIXI] Goal State (Workspace Symphony)
  * 
  * Capability:
  * - Mission Objectives Sync: Maintains the "Global Identity" of the current mission group.

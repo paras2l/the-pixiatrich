@@ -3,7 +3,7 @@ import { osCommandRunner } from './os_command_runner';
 import { BusMessage } from '../../core/bus/ProtocolManager';
 
 export class ToolExecutor {
-    // [PIXI V15] REIFIED SOVEREIGN TOOL DISPATCHER
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN TOOL DISPATCHER
     // Core event-driven tool execution foundation
 
     
@@ -36,7 +36,7 @@ export class ToolExecutor {
 }
 
 /**
- * [PIXI V7] AGENT EXECUTOR - THE MOTOR CORTEX
+ * [PIXI V0 [SINGULARITY]] AGENT EXECUTOR - THE MOTOR CORTEX
  * This bridges the SovereignBrain's 'Goal' to the specialist agents.
  */
 export class AgentExecutor {

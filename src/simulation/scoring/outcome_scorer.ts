@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { ScenarioBranch } from '../imagination/counterfactual_engine.ts';
 
 /**
- * PIXI V5 Outcome Scorer (Success Predictor)
+ * PIXI V0 [SINGULARITY] Outcome Scorer (Success Predictor)
  * 
  * Role:
  * - Ranks imaginary scenario branches.

@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Improvement Planner (Capability Evolution)
+ * PIXI V0 [SINGULARITY] [PIXI] Improvement Planner (Capability Evolution)
  * 
  * Capability:
  * - Refinement Strategist: Designs specific protocol updates and goal-paths for learning.

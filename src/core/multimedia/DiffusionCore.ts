@@ -40,7 +40,7 @@ export class DiffusionCore {
       });
     }
 
-    // [PIXI V15] REIFIED SOVEREIGN MULTIMEDIA GENERATION
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN MULTIMEDIA GENERATION
     // Core diffusion routine integrated into the PIXI apparatus.
 
     

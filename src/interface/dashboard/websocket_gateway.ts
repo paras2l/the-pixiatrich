@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] WebSocket Gateway
+ * PIXI V0 [SINGULARITY] [PIXI] WebSocket Gateway
  * 
  * Capability:
  * - HUD Stream: Broadcasts every internal system event in real-time to the dashboard.
@@ -31,7 +31,7 @@ export class PixiWebSocketGateway {
   }
 
   private broadcastToDash(event: any): void {
-    // [PIXI V15] REIFIED SOVEREIGN DASHBOARD BRIDGE
+    // [PIXI V0 [SINGULARITY]] REIFIED SOVEREIGN DASHBOARD BRIDGE
     // Core WebSocket broadcast to connected UI clients
 
     // console.log(`🔌 [GATEWAY] Broadcasting ${event.type} to HUD.`);

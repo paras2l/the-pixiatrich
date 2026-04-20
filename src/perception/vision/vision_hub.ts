@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] VISION HUB — Sensory Integration
+ * [PIXI V0 [SINGULARITY]] VISION HUB — Sensory Integration
  * 
  * Capability:
  * - Aggregates visual data from screen, camera, and window capture.

@@ -2,7 +2,7 @@
 import { eventBus } from '../event_bus.ts';
 
 /**
- * PIXI V5 Global Event Bus (The World Ingestor)
+ * PIXI V0 [SINGULARITY] Global Event Bus (The World Ingestor)
  * 
  * Role:
  * - Bridges external world events (Webhooks, News, Location) to internal cognition.

@@ -16,6 +16,12 @@ export class CodePushUpdater {
 
   async checkForUpdates() {
     try {
+      // Prevent 404 from placeholder
+      if (this.repo.includes('yourusername') || this.repo.includes('YOUR_USERNAME')) {
+          console.log('🔄 [UPDATE] Updater using placeholder repository. Skipping fetch.');
+          return;
+      }
+      
       // Fetch GitHub API releases
       const response = await fetch(`https://api.github.com/repos/YOUR_USERNAME/pixi-sovereign-core/releases/latest`);
       const data = await response.json();

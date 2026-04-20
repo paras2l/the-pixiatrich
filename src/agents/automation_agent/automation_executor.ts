@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { workflowRunner } from '../../action/workflow_engine/workflow_runner.ts';
 
 /**
- * PIXI V5 [PIXI] Automation Executor (The Hand)
+ * PIXI V0 [SINGULARITY] [PIXI] Automation Executor (The Hand)
  * 
  * Capability:
  * - Parallel Swarm: Can dispatch and track multiple concurrent workflow branches.

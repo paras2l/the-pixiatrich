@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] SOVEREIGN WALLET — Economic Agency
+ * [PIXI V0 [SINGULARITY]] SOVEREIGN WALLET — Economic Agency
  * 
  * Capability:
  * - Manages the system's digital assets and resource expenditure.

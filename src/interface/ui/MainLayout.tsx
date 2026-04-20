@@ -1,6 +1,7 @@
 import React from 'react';
 import { ViewType } from './types.ts';
 import { PersonaId } from './contracts.ts';
+import { eventBus as SystemBus } from '../../core/event_bus';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -10,6 +11,25 @@ interface MainLayoutProps {
 }
 
 const MainLayout: React.FC<MainLayoutProps> = ({ children, activeView, setActiveView, persona }) => {
+  const [ghostCount, setGhostCount] = React.useState(0);
+  const [isBlind, setIsBlind] = React.useState(false);
+
+  React.useEffect(() => {
+    // Listen for Blind Mode
+    const unsubBlind = SystemBus.subscribe('system:privacy:blind', (msg) => {
+      setIsBlind(!!msg.payload.active);
+    });
+
+    // Listen for Auditor Discoveries
+    const unsubAudit = SystemBus.subscribe('sys.discovery', (msg) => {
+      setGhostCount(msg.payload.ghostCount || 0);
+    });
+
+    return () => {
+      unsubBlind();
+      unsubAudit();
+    };
+  }, []);
   return (
     <div className="layout-container" style={{ display: 'flex', width: '100vw', height: '100vh', position: 'relative' }}>
       
@@ -78,59 +98,65 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, activeView, setActive
         {/* NEXUS TOP BAR */}
         <header className="glass main-topbar" style={{
           zIndex: 110,
-          background: 'rgba(var(--bg-deep), 0.5)'
+          background: 'rgba(var(--bg-deep), 0.5)',
+          padding: '0 20px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          height: '60px',
+          borderBottom: '1px solid var(--border-color)'
         }}>
-          {/* Top Left: Logo & Mode */}
+          {/* Top Left: Logo & Auditor Status */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div className="nexus-logo" style={{ 
               fontFamily: 'var(--font-heading)', 
               fontWeight: 800, 
-              fontSize: 'clamp(16px, 2vw, 20px)', 
+              fontSize: '20px', 
               background: 'var(--grad)', 
               WebkitBackgroundClip: 'text', 
               WebkitTextFillColor: 'transparent',
               letterSpacing: '2px'
             }}>NEXUS</div>
+            {ghostCount > 0 && (
+              <span style={{ 
+                fontSize: '10px', 
+                background: 'rgba(255, 64, 129, 0.2)', 
+                color: '#ff4081', 
+                padding: '2px 8px', 
+                borderRadius: '4px',
+                border: '1px solid rgba(255, 64, 129, 0.3)',
+                animation: 'pulse 2s infinite'
+              }}>
+                👻 {ghostCount} GHOSTS
+              </span>
+            )}
           </div>
 
-          {/* Top Center: View Toggle Pill (HIDDEN ON MOBILE, managed via Sidebar/BottomNav) */}
-          <div className="nav-spacer" style={{ display: 'flex', background: 'rgba(255,255,255,0.05)', borderRadius: '999px', padding: '4px', border: '1px solid var(--border-color)' }}>
-             <button 
-              onClick={() => setActiveView('VOICE')}
-              style={{
-                padding: '6px 16px',
-                borderRadius: '999px',
-                border: 'none',
-                background: activeView === 'VOICE' ? 'var(--grad)' : 'transparent',
-                color: activeView === 'VOICE' ? 'white' : 'var(--text-dim)',
-                fontSize: '11px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'var(--transition-fast)'
-              }}
-            >VOICE</button>
-            <button 
-              onClick={() => setActiveView('CHAT')}
-              style={{
-                padding: '6px 16px',
-                borderRadius: '999px',
-                border: 'none',
-                background: activeView === 'CHAT' ? 'var(--grad)' : 'transparent',
-                color: activeView === 'CHAT' ? 'white' : 'var(--text-dim)',
-                fontSize: '11px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'var(--transition-fast)'
-              }}
-            >CHAT</button>
-          </div>
-
-          {/* Top Right: Persona Toggle Indicator */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div className="nav-spacer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-              <span style={{ fontSize: '8px', color: 'var(--text-dim)', opacity: 0.6 }}>ACTIVE</span>
+          {/* Top Center: Blind Mode Indicator */}
+          {isBlind && (
+            <div className="blind-alert" style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '8px', 
+              background: 'rgba(255,255,255,0.05)', 
+              padding: '6px 16px', 
+              borderRadius: '999px',
+              border: '1px solid rgba(255,255,255,0.1)'
+            }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff4081" strokeWidth="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+              <span style={{ fontSize: '10px', color: '#ff4081', fontWeight: 600, letterSpacing: '1px' }}>BLIND MODE ACTIVE</span>
             </div>
-            {/* Minimal Avatar */}
+          )}
+
+          {/* Top Right: Persona */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+              <span style={{ fontSize: '8px', color: 'var(--text-dim)', opacity: 0.6 }}>IDENTITY</span>
+              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--accent-primary)' }}>{persona}</span>
+            </div>
             <div style={{ 
               width: '32px', 
               height: '32px', 
@@ -141,7 +167,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, activeView, setActive
               justifyContent: 'center',
               boxShadow: '0 0 10px var(--glow-color)'
             }}>
-              <span style={{ fontSize: '12px' }}>{persona === 'PIXI' ? '🌸' : '⚡'}</span>
+              <span style={{ fontSize: '14px' }}>{persona === 'PIXI' ? '🌸' : '⚡'}</span>
             </div>
           </div>
         </header>

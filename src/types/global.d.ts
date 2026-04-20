@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * PIXI V5 [PIXI] Global Type Definitions
+ * PIXI V0 [SINGULARITY] [PIXI] Global Type Definitions
  * 
  * Extends the global Window interface to support the Native IPC Bridge.
  */

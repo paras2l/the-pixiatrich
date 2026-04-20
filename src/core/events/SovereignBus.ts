@@ -1,5 +1,5 @@
 /**
- * PIXI V7.0 - SOVEREIGN EVENT BUS [NATIVE NEURAL SIGNALING]
+ * PIXI V0 [SINGULARITY].0 - SOVEREIGN EVENT BUS [NATIVE NEURAL SIGNALING]
  * 
  * Capability:
  * - High-Performance Pub/Sub: Zero-dependency event distribution.

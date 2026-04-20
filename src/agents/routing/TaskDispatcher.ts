@@ -12,7 +12,7 @@ export interface DispatchRecord {
 }
 
 /**
- * PIXI V5 [PIXI] Task Dispatcher
+ * PIXI V0 [SINGULARITY] [PIXI] Task Dispatcher
  * 
  * Capability:
  * - Workforce Load Balancing.

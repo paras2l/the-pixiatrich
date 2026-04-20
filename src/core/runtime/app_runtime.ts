@@ -19,11 +19,10 @@ export class AppRuntime {
     if (this.isRunning) return;
     console.log('[RUNTIME] 🚀 Bootloader Initiated.');
 
-    // [PIXI V15] Neural Ignition Switchboard
-    await ModuleRegistry.ignite(sovereignBrain);
+    // [PIXI V0 [SINGULARITY]] Master Neural Ignition
+    await sovereignBrain.ignite();
     
     this.isRunning = true;
-    this.startHeartbeat();
 
     this.bus.publish({
       topic: 'system.boot_complete',
@@ -57,5 +56,23 @@ export class AppRuntime {
   }
 }
 
-export const appRuntime = new AppRuntime();
+// --- LAZY INITIALIZATION ---
+let _runtime: AppRuntime | null = null;
+const getRuntime = (): AppRuntime => {
+    if (!_runtime) _runtime = new AppRuntime(eventBus);
+    return _runtime;
+};
+
+/**
+ * [PIXI] App Runtime Proxy
+ * Manages the high-level application heartbeat with lazy reification.
+ */
+export const appRuntime = new Proxy({} as AppRuntime, {
+    get: (_, prop) => {
+        const runtime = getRuntime();
+        const val = (runtime as any)[prop];
+        return typeof val === 'function' ? val.bind(runtime) : val;
+    }
+});
+
 export default appRuntime;

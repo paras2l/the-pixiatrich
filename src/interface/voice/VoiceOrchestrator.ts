@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { wakeWordProcessor } from '../../implants/sensory/wake_word_processor.ts';
 
 /**
- * PIXI V5 Voice Orchestrator (The Sentient Ears)
+ * PIXI V0 [SINGULARITY] Voice Orchestrator (The Sentient Ears)
  * 
  * Role:
  * - 24/7 Background hearing.

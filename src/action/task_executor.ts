@@ -4,7 +4,7 @@ import { appLauncher } from './system_control/app_launcher.ts';
 import { webNavigator } from './browser_control/web_navigator.ts';
 
 /**
- * PIXI V5 [PIXI] Task Executor (Mission Controller)
+ * PIXI V0 [SINGULARITY] [PIXI] Task Executor (Mission Controller)
  * 
  * Capability:
  * - Mission Lifecycle Management
@@ -86,7 +86,7 @@ export class PixiTaskExecutor {
         await webNavigator.executeMission({ objective: step.action, maxSteps: 5 });
         break;
       case 'system':
-        // [PIXI V15] REIFIED SHELL HANDOFF
+        // [PIXI V0 [SINGULARITY]] REIFIED SHELL HANDOFF
         console.log(`💻 [ACTION:SHELL] Handoff to Direct Terminal: ${step.action}`);
         await this.systemHandoff(step.action);
         break;
@@ -94,7 +94,7 @@ export class PixiTaskExecutor {
   }
 
   private async systemHandoff(command: string): Promise<void> {
-    // [PIXI V15] REIFIED SHELL COUPLER
+    // [PIXI V0 [SINGULARITY]] REIFIED SHELL COUPLER
     // In a production environment, this would bridge to the OS shell via child_process
     await new Promise(r => setTimeout(r, 200));
     console.log(`🔌 [PIXI:SYSTEM] Shell Coupler engaged for: ${command}`);

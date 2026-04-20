@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Context Resolver (Dialogue Logic)
+ * PIXI V0 [SINGULARITY] [PIXI] Context Resolver (Dialogue Logic)
  * 
  * Capability:
  * - Temporal Memory Bridge: Resolves references to past conversations and goals.
@@ -25,7 +25,7 @@ export class PixiContextResolver {
   public resolveTemporalContext(request: any): void {
     console.log(`🧠 [NLP:RESOLVER] Resolving temporal bridge for request: ${request.id}`);
 
-    // [PIXI V15] REIFIED NEURAL GRAPH
+    // [PIXI V0 [SINGULARITY]] REIFIED NEURAL GRAPH
     // PIXI remembers the "Thread of Thought" via Sovereign Graph retrieval
     const enrichedRequest = {
       ...request,

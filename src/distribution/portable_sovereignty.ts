@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * Pixi V5 [PIXI] Portable Sovereignty
+ * PIXI V0 [SINGULARITY] [PIXI] Portable Sovereignty
  * 
  * Capability:
  * - Environment Export: Packages system state into a portable format (Docker/Virtual).

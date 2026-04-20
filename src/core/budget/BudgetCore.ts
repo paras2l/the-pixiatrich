@@ -147,5 +147,8 @@ export class BudgetCore {
   }
 }
 
+import { memorySystem } from '../memory/MemorySystem';
+import { eventBus } from '../event_bus';
+
 // Export a singleton instance for use throughout the app
-export const budgetCore = new BudgetCore(new MemorySystem(), SystemBus);
+export const budgetCore = new BudgetCore(memorySystem, eventBus);

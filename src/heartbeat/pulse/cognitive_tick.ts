@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Cognitive Tick (The 心臓 Heartbeat)
+ * PIXI V0 [SINGULARITY] Cognitive Tick (The 心臓 Heartbeat)
  * 
  * Role:
  * - High-frequency (60Hz / 0.1s) consciousness loop.

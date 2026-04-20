@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * PIXI V5 Agent Registry (The Identity Hub)
+ * PIXI V0 [SINGULARITY] Agent Registry (The Identity Hub)
  * 
  * Capability:
  * - Agent Signature Tracking

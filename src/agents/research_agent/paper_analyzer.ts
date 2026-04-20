@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { toolRouter } from '../../action/tool_router.ts';
 
 /**
- * PIXI V5 [PIXI] Paper Analyzer (The Scholar)
+ * PIXI V0 [SINGULARITY] [PIXI] Paper Analyzer (The Scholar)
  * 
  * Capability:
  * - AGI Hunter: Scans Arxiv and academic repositories for latest AI breakthroughs.

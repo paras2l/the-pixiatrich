@@ -2,7 +2,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { knowledgeMemory } from '../../storage/knowledge_memory.ts';
 
 /**
- * PIXI V5 Wealth Hub (Capital Core)
+ * PIXI V0 [SINGULARITY] Wealth Hub (Capital Core)
  * 
  * Role:
  * - Central orchestrator for all economic assets.

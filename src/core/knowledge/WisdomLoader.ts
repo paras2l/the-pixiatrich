@@ -1,8 +1,14 @@
 import { hydrateAgentWisdom } from '../contracts/agent_protocols.ts';
 import { LogicBible_OS } from '../system/LogicBible_OS.ts';
 
+// [NATIVE HARDENING] Static Imports for Logic Bibles
+// This ensures the JSON assets are bundled correctly in the production build.
+import TradingBible from './LogicBible_Trading.json';
+import ResearcherBible from './LogicBible_Researcher.json';
+import CoderBible from './LogicBible_Coder.json';
+
 /**
- * [PIXI V15] WISDOM LOADER
+ * [PIXI V0 [SINGULARITY]] WISDOM LOADER
  * 
  * Capability:
  * - Aggregates all JSON and TypeScript-based Logic Bibles.
@@ -14,32 +20,29 @@ export class WisdomLoader {
     console.log('📚 [PIXI:WISDOM] Initializing Wisdom Hydration...');
 
     try {
-      // 1. Dynamic Import of Knowledge Bibles
-      const trading = await this.safeImport('./LogicBible_Trading.json');
-      const researcher = await this.safeImport('./LogicBible_Researcher.json');
-      const coder = await this.safeImport('./LogicBible_Coder.json');
+      const osMetrics = await LogicBible_OS.getSystemMetrics();
 
       const compositeWisdom = {
         specialists: {
           PIXI_TRADER: {
             name: 'PIXI_TRADER',
-            system_prompt: trading?.prompts?.FUNDAMENTALS_ANALYST || 'Trading expert.',
-            wisdom: trading
+            system_prompt: 'Trading expert.',
+            wisdom: TradingBible
           },
           PIXI_RESEARCHER: {
             name: 'PIXI_RESEARCHER',
-            system_prompt: researcher?.prompts?.RESEARCH_LEAD || 'Research expert.',
-            wisdom: researcher
+            system_prompt: 'Research expert.',
+            wisdom: ResearcherBible
           },
           PIXI_CODER: {
             name: 'PIXI_CODER',
-            system_prompt: coder?.prompts?.SYSTEM_ARCHITECT || 'Coding expert.',
-            wisdom: coder
+            system_prompt: 'Coding expert.',
+            wisdom: CoderBible
           },
           PIXI_OS_ENGINEER: {
               name: 'PIXI_OS_ENGINEER',
               system_prompt: 'System Administrator and OS Optimizer.',
-              wisdom: LogicBible_OS.getSystemMetrics()
+              wisdom: osMetrics
           }
         },
         coordination: {
@@ -64,15 +67,6 @@ export class WisdomLoader {
       console.log('✨ [PIXI:WISDOM] Neural pathways reified. Universal Singularity active.');
     } catch (error) {
       console.error('❌ [PIXI:WISDOM] Hydration Failure:', error);
-    }
-  }
-
-  private static async safeImport(path: string): Promise<any> {
-    try {
-      return await import(path);
-    } catch (e) {
-      console.warn(`⚠️ [PIXI:WISDOM] Missing Bible at ${path}. Using limited capability template.`);
-      return {};
     }
   }
 }

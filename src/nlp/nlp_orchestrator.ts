@@ -5,7 +5,7 @@ import { intentDetector, SovereignIntent } from './intent_detection.ts';
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] NLP Orchestrator
+ * PIXI V0 [SINGULARITY] [PIXI] NLP Orchestrator
  * 
  * Capability:
  * - Sensory Input Unification

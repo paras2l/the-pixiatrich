@@ -4,7 +4,7 @@ import { riskEstimator } from '../simulation/risk_estimator.ts';
 import { globalWorkspace } from '../workspace/global_workspace.ts';
 
 /**
- * PIXI V5 Logic Jail (The Action Governor)
+ * PIXI V0 [SINGULARITY] Logic Jail (The Action Governor)
  * 
  * Capability:
  * - Sovereign Risk Classification (0.0 - 1.0)

@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * PIXI V5 Interface Layer (The Sense-Response Nexus)
+ * PIXI V0 [SINGULARITY] Interface Layer (The Sense-Response Nexus)
  * 
  * Role:
  * - Unified entry point for Layer 1 of consciousness.

@@ -1,4 +1,4 @@
-// PIXI V5 Serial Arduino Bridge (TypeScript)
+// PIXI V0 [SINGULARITY] Serial Arduino Bridge (TypeScript)
 // Handles USB Microcontroller communication
 
 // Note: Node.js only. Requires 'serialport' package for real hardware use.

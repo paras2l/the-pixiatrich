@@ -2,7 +2,7 @@
 // import { GlobalWorkspace } from './workspace/GlobalWorkspace.ts';
 
 /**
- * PIXI V5.5 - LogicBible: APPLICATION LAYER [V10 - HARDENED]
+ * PIXI V0 [SINGULARITY].5 - LogicBible: APPLICATION LAYER [V10 - HARDENED]
  * 
  * Central registry for specialized application automation (Blender, 
  * WhatsApp, Browser, etc.)
@@ -90,11 +90,10 @@ if obj:
         };
     }
 
-    // --- 4. WORKSPACE SYNC (IDE INTEGRATION) ---
     public static async syncWorkspaceState() {
         // Logic to read active VSCode terminals and buffer output
         // Ensures PIXI is always aware of the user's coding progress
-        console.log('[PIXI_APPS] Synchronizing Neural State with VSCode Workspace.');
+        // console.log('[PIXI_APPS] Synchronizing Neural State with VSCode Workspace.');
     }
 
     // --- 5. LOGIC MAPPING (THE COMMAND REGISTRY) ---

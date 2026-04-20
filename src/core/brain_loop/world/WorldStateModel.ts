@@ -89,7 +89,7 @@ export class WorldStateModel {
 
   private async retrieveRelevantKnowledge(context: ContextSnapshot): Promise<WorldKnowledgeItem[]> {
     const query = `${context.currentApplication} ${context.userActivity}`;
-    // [PIXI V15] REIFIED MEMORY RETRIEVAL
+    // [PIXI V0 [SINGULARITY]] REIFIED MEMORY RETRIEVAL
     const memories = await this.memory.searchSemantic(query, 5);
     return memories.map(m => ({
       docId: m.id,

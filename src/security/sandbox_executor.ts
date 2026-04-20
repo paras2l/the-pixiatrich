@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Sandbox Executor (Security Layer)
+ * PIXI V0 [SINGULARITY] [PIXI] Sandbox Executor (Security Layer)
  * 
  * Capability:
  * - Virtual Vault: Executes untrusted logic in an isolated local environment.

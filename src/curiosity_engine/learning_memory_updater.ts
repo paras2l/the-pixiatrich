@@ -2,7 +2,7 @@
 // SOVEREIGN PIXI Logic PIXI.curiosity_engine.learning_memory_updater
 
 import { SummaryBatch, SummaryRecord } from './knowledge_summarizer';
-import { SovereignMemory } from '../core/memory/SovereignMemory';
+import { SovereignMemory } from "../core/memory/SovereignMemory";
 
 /**
  * WorldStateModel Mock [PIXI] — Reifying broken anchors.

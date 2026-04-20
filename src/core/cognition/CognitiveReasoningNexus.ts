@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] COGNITIVE REASONING NEXUS
+ * [PIXI V0 [SINGULARITY]] COGNITIVE REASONING NEXUS
  * 
  * Capability:
  * - High-speed bridge between the ReasoningEngine and the ActionLayer.

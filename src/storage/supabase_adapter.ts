@@ -2,7 +2,7 @@ import { supabaseClient } from '../lib/database/supabase_client.ts';
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Supabase Adapter (Cloud Sync Engine)
+ * PIXI V0 [SINGULARITY] [PIXI] Supabase Adapter (Cloud Sync Engine)
  * 
  * Capability:
  * - Distributed Sync: Synchronizes intelligence parameters across the device swarm.

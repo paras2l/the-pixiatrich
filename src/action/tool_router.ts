@@ -26,7 +26,7 @@ import { wealthLink } from '../tools/finance/wealth_link.ts';
 import type { ToolResponse } from '../types/global.d.ts';
 
 /**
- * PIXI V5 [PIXI] Tool Router
+ * PIXI V0 [SINGULARITY] [PIXI] Tool Router
  * 
  * Capability:
  * - Dynamic Negotiation: Checks system health and connectivity before routing.

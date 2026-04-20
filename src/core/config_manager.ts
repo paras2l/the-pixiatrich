@@ -2,7 +2,7 @@
 import { eventBus } from './event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] Configuration Manager
+ * PIXI V0 [SINGULARITY] [PIXI] Configuration Manager
  * 
  * Capability:
  * - Dynamic Registry: Loads and hot-reloads .yaml configurations.

@@ -1,7 +1,7 @@
 import { taskExecutor as agentExecutor } from '../action/task_executor';
 
 /**
- * PIXI V5 Action Layer (The PIXI Muscle Nexus)
+ * PIXI V0 [SINGULARITY] Action Layer (The PIXI Muscle Nexus)
  * 
  * Role:
  * - Unified entry point for agential execution and correction.

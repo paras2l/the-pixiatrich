@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Sentient Lexicon (The Voice Engine)
+ * PIXI V0 [SINGULARITY] Sentient Lexicon (The Voice Engine)
  * 
  * Role:
  * - Generates high-fidelity linguistic feedback.

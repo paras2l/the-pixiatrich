@@ -3,7 +3,7 @@ import { eventBus } from '../../core/event_bus.ts';
 import { workspaceState } from '../../workspace/workspace_state.ts';
 
 /**
- * PIXI V5 [PIXI] Anomaly Detector (The Profiler)
+ * PIXI V0 [SINGULARITY] [PIXI] Anomaly Detector (The Profiler)
  * 
  * Capability:
  * - Behavioral Zero-Trust: Learns user patterns and flag "strange" autonomous actions.

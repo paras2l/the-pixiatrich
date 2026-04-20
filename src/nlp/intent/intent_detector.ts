@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * PIXI V5 Intent Detector (The Reasoning Entry Point)
+ * PIXI V0 [SINGULARITY] Intent Detector (The Reasoning Entry Point)
  * 
  * Role:
  * - Hybrid classification of raw inputs.

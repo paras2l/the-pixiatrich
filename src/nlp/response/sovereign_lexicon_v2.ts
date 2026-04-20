@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 Sovereign Lexicon V2 (The Emotional Voice)
+ * PIXI V0 [SINGULARITY] Sovereign Lexicon V2 (The Emotional Voice)
  * 
  * Role:
  * - Upgraded sentient response generation.
@@ -48,7 +48,17 @@ export class PixiSovereignLexiconV2 {
 
   public speak(msg: string): void {
     console.log(`💬 [PIXI:SOVEREIGN] ${msg}`);
+    
+    // 🎭 VOCAL LIP-SYNC (Wave 10)
+    eventBus.emit('tts.status', 'SOVEREIGN_LEXICON', { active: true });
+    
     eventBus.emit('interface:voice:output', { text: msg, pad: this.currentPAD });
+
+    // Simulate speech duration (in a real scenario, this would come from the player)
+    const duration = msg.length * 60; 
+    setTimeout(() => {
+        eventBus.emit('tts.status', 'SOVEREIGN_LEXICON', { active: false });
+    }, duration);
   }
 }
 

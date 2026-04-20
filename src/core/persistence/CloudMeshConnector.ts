@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] CLOUD MESH CONNECTOR — Eternal State Bridge
+ * [PIXI V0 [SINGULARITY]] CLOUD MESH CONNECTOR — Eternal State Bridge
  * 
  * Capability:
  * - Persists the Sovereign Brain's "Deepest State" to the Cloud Mesh (Supabase).

@@ -11,7 +11,7 @@ import { entityExtractor, SystemEntities } from './entity_extraction.ts';
  * - Confidence scoring
  */
 
-export type IntentDomain = 'open' | 'close' | 'search' | 'system' | 'media' | 'file' | 'automation' | 'chat';
+export type IntentDomain = 'open' | 'close' | 'search' | 'research' | 'analyze' | 'code' | 'complex' | 'system' | 'media' | 'file' | 'automation' | 'chat' | 'hardware';
 
 export interface SovereignIntent {
   domain: IntentDomain;
@@ -19,6 +19,7 @@ export interface SovereignIntent {
   confidence: number;
   params: SystemEntities;
   rawInput: string;
+  isMasterBypass?: boolean;
 }
 
 export class IntentDetector {
@@ -26,8 +27,24 @@ export class IntentDetector {
    * Detects the structured intent from raw user input.
    */
   public detect(input: string): SovereignIntent {
+    const rawLower = input.toLowerCase();
+    const isMasterBypass = rawLower.includes('paro the master');
+
     const normalized = commandNormalizer.normalize(input);
     const entities = entityExtractor.extract(normalized);
+
+    // 0. MASTER CODEWORD OVERRIDE
+    if (isMasterBypass) {
+        console.warn('⚠️ [SECURITY] Master Codeword "paro" detected. Granting Root Authority.');
+        return {
+            domain: 'system',
+            action: 'root_override_execute',
+            confidence: 1.0,
+            params: { ...entities, target: 'root_bypass' },
+            rawInput: input,
+            isMasterBypass: true
+        };
+    }
 
     // 1. OPEN DOMAIN
     if (/\b(open|launch|start|run)\b/i.test(normalized)) {
@@ -95,7 +112,47 @@ export class IntentDetector {
       };
     }
 
-    // 7. DEFAULT: CHAT
+    // 6.5 MEDIA DOMAIN (New Shortcut)
+    if (/\b(play|listen to|playlist|song)\b/i.test(normalized)) {
+      return {
+        domain: 'media',
+        action: 'play_media',
+        confidence: 0.95,
+        params: entities,
+        rawInput: input
+      };
+    }
+
+    // 7. MANIFESTATION DOMAIN (Vanish/Orb)
+    if (/\bpixicha\s+disappear\b/.test(normalized)) {
+        return {
+            domain: 'system',
+            action: 'manifestation_hide',
+            confidence: 0.98,
+            params: { target: 'figure' },
+            rawInput: input
+        };
+    }
+    if (/\bpixicha\s+come\b\s+back\b/.test(normalized)) {
+        return {
+            domain: 'system',
+            action: 'manifestation_show',
+            confidence: 0.98,
+            params: { target: 'figure' },
+            rawInput: input
+        };
+    }
+    if (/\borb\b|\bfocus\s+mode\b/.test(normalized)) {
+        return {
+            domain: 'system',
+            action: 'manifestation_orb',
+            confidence: 0.95,
+            params: { target: 'stature' },
+            rawInput: input
+        };
+    }
+
+    // 8. DEFAULT: CHAT
     return {
       domain: 'chat',
       action: 'knowledge_query',

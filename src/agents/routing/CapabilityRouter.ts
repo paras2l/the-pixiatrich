@@ -2,7 +2,7 @@ import { agentRegistry } from '../management/AgentRegistry.ts';
 import { AgentProcess } from '../core/AgentProcess.ts';
 
 /**
- * PIXI V5 [PIXI] Capability Router
+ * PIXI V0 [SINGULARITY] [PIXI] Capability Router
  * 
  * Capability:
  * - Semantic Agent-Task Matching.

@@ -1,5 +1,5 @@
 /**
- * PIXI V5 [PIXI] Memory Entry Contract
+ * PIXI V0 [SINGULARITY] [PIXI] Memory Entry Contract
  * 
  * Capability:
  * - Knowledge Atomization.

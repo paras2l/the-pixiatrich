@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 God-Tier HUD Overlays
+ * PIXI V0 [SINGULARITY] God-Tier HUD Overlays
  * 
  * Capability:
  * - Floating Glassmorphic Vitals (PAD Model)

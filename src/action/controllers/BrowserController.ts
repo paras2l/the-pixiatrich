@@ -1,7 +1,7 @@
 import { databaseManager } from '../../storage/database_manager.ts';
 
 /**
- * PIXI V5 [PIXI] Browser Controller
+ * PIXI V0 [SINGULARITY] [PIXI] Browser Controller
  * 
  * Orchestrates web automation and browser-level intelligence.
  * Vision-First: Can provide screenshots for neural analysis.

@@ -1,9 +1,9 @@
 // @ts-nocheck
 import { eventBus } from '../core/event_bus.ts';
-import { knowledgeGraph } from '../memory/knowledge_graph/graph_builder.ts';
+import { knowledgeGraph } from '../core/memory/KnowledgeGraph.ts';
 
 /**
- * PIXI V5 Discovery Protocol (The Mastery Engine)
+ * PIXI V0 [SINGULARITY] Discovery Protocol (The Mastery Engine)
  * 
  * Capability:
  * - Autonomous Application Mastery
@@ -35,8 +35,7 @@ export class PixiDiscoveryProtocol {
     this.masteryMaps.set(appName, map);
 
     // Update Memory with new mastery
-    await knowledgeGraph.addEntity({
-      id: `mastery_${appName}`,
+    knowledgeGraph.addEntity(`mastery_${appName}`, {
       label: `Mastered: ${appName}`,
       type: 'skill',
       metadata: { shortcuts: Object.keys(map.shortcuts).length }

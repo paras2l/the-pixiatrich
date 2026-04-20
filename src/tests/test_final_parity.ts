@@ -1,5 +1,5 @@
 import { BusCore } from '../core/event_bus';
-import { UnifiedCommandInterface } from '../interface/uci/UnifiedCommandInterface';
+import { UnifiedCommandInterface } from '../uci/UnifiedCommandInterface';
 import { ToolLearningCore } from '../learning/tools/ToolLearningCore';
 import { SovereignMemory } from '../core/memory/SovereignMemory';
 import { SkillRegistry } from '../skills/skill_registry';

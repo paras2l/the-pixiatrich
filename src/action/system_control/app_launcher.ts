@@ -2,7 +2,7 @@
 import { eventBus } from '../../core/event_bus.ts';
 
 /**
- * PIXI V5 [PIXI] App Launcher (Executive Controller)
+ * PIXI V0 [SINGULARITY] [PIXI] App Launcher (Executive Controller)
  * 
  * Capability:
  * - 3-Tier Execution (Fast / Smart / Learn)

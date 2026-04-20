@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * PIXI V5 Simulation Layer (The Counterfactual Nexus)
+ * PIXI V0 [SINGULARITY] Simulation Layer (The Counterfactual Nexus)
  * 
  * Role:
  * - Unified entry point for Layer 10 of consciousness.

@@ -1,5 +1,5 @@
 /**
- * [PIXI V15] LOGIC BIBLE — Agent Routing & Swarm Coordination
+ * [PIXI V0 [SINGULARITY]] LOGIC BIBLE — Agent Routing & Swarm Coordination
  * 
  * Capability:
  * - Master Decision Matrix for Specialist Agent Selection.
@@ -7,7 +7,7 @@
  * - REIFIED: This is the definitive wisdom anchor for agent orchestration.
  */
 export const AgentLogicBible = {
-  version: '15.0',
+  version: '0.0 [SINGULARITY]',
   id: 'AGENT_LOGIC_BIBLE',
   
   routing: {

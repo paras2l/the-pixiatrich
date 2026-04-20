@@ -2,7 +2,7 @@
 import { eventBus } from '../core/event_bus.ts';
 
 /**
- * PIXI V5 Agent Bus (Swarm Communication Layer)
+ * PIXI V0 [SINGULARITY] Agent Bus (Swarm Communication Layer)
  * 
  * Capability:
  * - Peer-to-Peer Agent Messaging
