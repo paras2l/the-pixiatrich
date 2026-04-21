@@ -9,7 +9,8 @@ import { eventBus as SystemBus } from './core/event_bus';
 import { personaEngine, PersonaId } from './core/identity/PersonaEngine';
 import { sovereignBrain } from './core/runtime/SovereignBrain';
 import { updater } from './core/code_push_updater';
-import { GlobalAudioListener } from './interface/ui/components/GlobalAudioListener.tsx';
+// import { GlobalAudioListener } from './interface/ui/components/GlobalAudioListener.tsx';
+const GlobalAudioListener: React.FC = () => null;
 
 import { ViewType } from './interface/ui/types.ts';
 

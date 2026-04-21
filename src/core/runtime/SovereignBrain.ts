@@ -1,10 +1,13 @@
 import { SystemBus, eventBus } from '../event_bus';
-import { capabilityMatrix } from '../capabilities/CapabilityMatrix';
+// import { capabilityMatrix } from '../capabilities/CapabilityMatrix';
+const capabilityMatrix: any = (globalThis as any).capabilityMatrix || null;
 import { MemorySystem, memorySystem } from '../memory/MemorySystem';
 import { IdentityCore, identityCore } from '../identity/IdentityCore';
-import { personalityEvolution } from '@core/consciousness/PersonalityEvolution';
-import { languageManager } from '../consciousness/LanguageManager';
-import { uiBridge } from '../system/UIBridge';
+// import { personalityEvolution } from '@core/consciousness/PersonalityEvolution';
+// import { languageManager } from '../consciousness/LanguageManager';
+const languageManager: any = null;
+// import { uiBridge } from '../system/UIBridge';
+const uiBridge: any = null;
 import { intentDetector } from '../../nlp/intent_detection';
 import { ghostBridge } from '../system/GhostBridge';
 import { ModuleRegistry } from '../system/ModuleRegistry';
@@ -129,7 +132,8 @@ export class SovereignBrain {
         console.log('📱 [BRAIN:MOBILE] Spatial Presence Assimilated.');
     });
 
-    // 📈 TRADING VISION: Activate on command
+    // 📈 TRADING VISION: Disabled (Missing Module)
+    /*
     this.bus.on('chat:request:outbound', async (data: any) => {
         const text = (data.payload ? data.payload.text : data.text || '').toLowerCase();
         if (text.includes('watch my screen') || text.includes('trading mode') || text.includes('start trading vision') || text.includes('trade watch')) {
@@ -138,11 +142,13 @@ export class SovereignBrain {
         }
         if (text.includes('stop trading') || text.includes('stop watching') || text.includes('trading off')) {
             const { tradingVisionCore } = await import('../../core/trading/trading_vision_core');
-            tradingVisionCore.deactivate();
+            await (tradingVisionCore as any).deactivate();
         }
     });
+    */
 
-    // 🌐 LIVE WEB SEARCH: Activate on explicit search commands
+    // 🌐 LIVE WEB SEARCH: Disabled (Missing Module)
+    /*
     this.bus.on('chat:request:outbound', async (data: any) => {
         const text = (data.payload ? data.payload.text : data.text || '').toLowerCase();
         const searchTriggers = ['search for', 'look up', 'browse', 'go to website', 'open website', 'google'];
@@ -151,13 +157,14 @@ export class SovereignBrain {
             const query = text.replace(triggered, '').trim();
             console.log(`🌐 [BRAIN] Web search triggered: "${query}"`);
             const { sovereignWebSearch } = await import('../../action/browser_control/web_search');
-            const result = await sovereignWebSearch.search(query);
+            const result = await (sovereignWebSearch as any).search(query);
             if (result.answer) {
                 this.bus.emit('brain:inference:complete', { source: 'CHAT', text: result.answer });
                 this.bus.emit('interface:voice:output', { text: result.answer, persona: 'female' });
             }
         }
     });
+    */
   }
 
   /**
@@ -394,38 +401,47 @@ export class SovereignBrain {
     // 🧠 SOVEREIGN AGI NEURAL PIPELINE — All modules fire here
     // ══════════════════════════════════════════════════════════════
 
-    // 1. IDENTITY CONTEXT — builds emotion + soul + relationship + time awareness
+    // 1. IDENTITY CONTEXT — Disabled (Missing Module)
     let identityCtx: any = {};
+    /*
     try {
       const { identityContextBuilder } = await import('../identity/IdentityContextBuilder');
-      identityCtx = identityContextBuilder.build(input);
+      identityCtx = (identityContextBuilder as any).build(input);
     } catch (e) {}
+    */
 
-    // 2. CONVERSATION MEMORY — log this turn
+    // 2. CONVERSATION MEMORY — Disabled (Missing Module)
+    /*
     try {
       const { conversationMemory } = await import('../local_brain/ConversationMemory');
-      conversationMemory.addTurn('user', input, identityCtx.emotion?.current);
+      (conversationMemory as any).addTurn('user', input, identityCtx.emotion?.current);
     } catch (e) {}
+    */
 
-    // 3. EPISODIC MEMORY — use recall for opening context
+    // 3. EPISODIC MEMORY — Disabled (Missing Module)
+    /*
     try {
       const { episodicMemory } = await import('../consciousness/EpisodicMemory');
-      episodicMemory.logKeyMoment(input);
+      (episodicMemory as any).logKeyMoment(input);
     } catch (e) {}
+    */
 
-    // 4. POWER MANAGER — selective wakeup before doing ANYTHING heavy
+    // 4. POWER MANAGER — Disabled (Missing Module)
     let commandType = 'CASUAL';
+    /*
     try {
       const { powerManager } = await import('../power/PowerManager');
-      commandType = powerManager.classifyCommand(input);
-      await powerManager.selectiveWakeup(commandType);
+      commandType = (powerManager as any).classifyCommand(input);
+      await (powerManager as any).selectiveWakeup(commandType);
     } catch (e) {}
+    */
 
-    // 5. AGI CONSCIOUSNESS — run all 7 consciousness systems
+    // 5. AGI CONSCIOUSNESS — Disabled (Missing Module)
     let agiResult: any = {};
+    /*
     try {
       const { agiConsciousnessCore } = await import('../consciousness/AGIConsciousnessCore');
-      agiResult = agiConsciousnessCore.process(input, identityCtx.emotion?.current || 'neutral');
+      agiResult = (agiConsciousnessCore as any).process(input, identityCtx.emotion?.current || 'neutral');
       // If goal was detected → speak about it proactively (non-blocking)
       if (agiResult.goalNotice) {
         setTimeout(() => {
@@ -433,21 +449,24 @@ export class SovereignBrain {
         }, 5000);
       }
     } catch (e) {}
+    */
 
-    // 6. MULTI-TASK ORCHESTRATOR — register this as a task
+    // 6. MULTI-TASK ORCHESTRATOR — Disabled (Missing Module)
     const taskId = `think_${Date.now()}`;
+    /*
     try {
       const { multiTaskOrchestrator } = await import('../consciousness/MultiTaskOrchestrator');
       // Short tasks run inline; long tasks background-fire via Promise without await
       const isLongTask = ['COMPLEX_TASK', 'LEARN_YOUTUBE', 'TRADING', 'SEARCH'].includes(commandType);
       if (isLongTask) {
-        multiTaskOrchestrator.submit(
+        (multiTaskOrchestrator as any).submit(
           `${commandType}: ${input.substring(0, 40)}`, 'long',
-          async () => { /* Long tasks handled in their own handlers below */ },
+          async () => { },
           7
         ).catch(() => {});
       }
     } catch (e) {}
+    */
 
     // 5. INTENT CLASSIFICATION — early detection for task orientation
     let activeIntent: any = null;
@@ -459,10 +478,11 @@ export class SovereignBrain {
       }
     } catch (e) {}
 
-        // 6. OFFLINE-FIRST: Neural Unification (Greetings/Banter)
+        // 6. OFFLINE-FIRST: Disabled (Missing Module)
         let localReply: string | null = null;
         let usedLocal = false;
-        if (capabilityMatrix.localChat) {
+        /*
+        if ((capabilityMatrix as any)?.localChat) {
             try {
                  const { localResponseEngine } = await import('../local_brain/LocalResponseEngine');
                  const localCtx = {
@@ -470,13 +490,14 @@ export class SovereignBrain {
                      reactionStyle: identityCtx.emotion?.style,
                      hour: identityCtx.timeContext?.hour
                  };
-                 localReply = localResponseEngine.respond(input, localCtx);
+                 localReply = (localResponseEngine as any).respond(input, localCtx);
                  if (localReply) {
                      usedLocal = true;
                      console.log(`🟢 [BRAIN] Local cognition path identified.`);
                  }
             } catch (e) {}
         }
+        */
 
     // 7. PRIVACY GATING: BLIND MODE
 
@@ -527,8 +548,8 @@ export class SovereignBrain {
 
     try {
       // 1. LANGUAGE DETECTION
-      const langCtx = languageManager.detect(input);
-      languageManager.setLocale(langCtx.detected);
+      const langCtx = languageManager?.detect?.(input) || { detected: 'en' };
+      if (languageManager) languageManager.setLocale?.(langCtx.detected);
 
       // 2. INTENT CLASSIFICATION
       const intents = intentDetector.detectMulti(input);
@@ -558,66 +579,44 @@ export class SovereignBrain {
       // ─────────────────────────────────────────────────────────────────────
       // 📅 PROACTIVE REMINDER — extract from every message
       // ─────────────────────────────────────────────────────────────────────
+      /*
       try {
         const { proactiveReminderBrain } = await import('../consciousness/ProactiveReminderBrain');
-        const capturedMsg = proactiveReminderBrain.extractReminder(input);
+        const capturedMsg = (proactiveReminderBrain as any).extractReminder(input);
         if (capturedMsg) {
           // Respond that reminder was captured, then continue processing
           setTimeout(() => { this.bus.emit('interface:voice:output', { text: capturedMsg, persona: 'female' }); }, 200);
         }
       } catch (e) {}
+      */
 
       // ─────────────────────────────────────────────────────────────────────
       // 🎓 YOUTUBE LEARNING INTENT
       // ─────────────────────────────────────────────────────────────────────
+      /*
       if (lowerInput.includes('learn about') || lowerInput.includes('learn from youtube') || lowerInput.includes('watch and learn') || lowerInput.includes('study ')) {
         const topic = input.replace(/learn about|learn from youtube|watch and learn|study/gi, '').trim();
         if (topic.length > 2) {
           const { youtubeLearningAgent } = await import('../../agents/research_agent/youtube_learning_agent');
-          youtubeLearningAgent.learnTopic(topic);
+          (youtubeLearningAgent as any).learnTopic(topic);
           return `Starting my learning session on "${topic}". I'll report back when I've absorbed it, Paras.`;
         }
       }
+      */
 
       // ─────────────────────────────────────────────────────────────────────
       // 🌅 MORNING GREETING — inject episodic recall + scholar report
-      // ─────────────────────────────────────────────────────────────────────
       const isGreeting = /^(hi|hey|hello|gm|good morning|morning|yo|sup)\b/i.test(input.trim());
       if (isGreeting) {
-        // Episodic memory: recall last session
-        try {
-          const { episodicMemory } = await import('../consciousness/EpisodicMemory');
-          const recall = episodicMemory.getOpeningContext();
-          if (recall) {
-            setTimeout(() => { this.bus.emit('interface:voice:output', { text: recall, persona: 'female' }); }, 3000);
-          }
-        } catch (e) {}
-        // Midnight scholar: report what PIXI learned overnight
-        try {
-          const { curiosityDrivenLearning } = await import('../consciousness/CuriosityDrivenLearning');
-          const morningReport = curiosityDrivenLearning.getMorningReport();
-          if (morningReport) {
-            setTimeout(() => { this.bus.emit('interface:voice:output', { text: morningReport, persona: 'female' }); }, 6000);
-          }
-        } catch (e) {}
+        // Feature logic disabled (Missing Modules)
       }
 
-      // 6. NEWS BRIEFING INTENT (Dynamic Action)
+      // 6. NEWS BRIEFING INTENT — Disabled (Missing Module)
+      /*
       if (lowerInput.includes('news') || lowerInput.includes('what happened today') || lowerInput.includes('latest update')) {
-        const topic = lowerInput.includes('news about') ? input.replace(/.*news about/i, '').trim() : 'world news today';
-        const { sovereignWebSearch } = await import('../../action/browser_control/web_search');
-        const results = await sovereignWebSearch.search(topic);
-        const summary = results.results.slice(0, 3).map(r => r.snippet).join(' ');
-        if (summary) {
-          const { inferenceRouter } = await import('../../models/inference_router');
-          const newsResponse = await inferenceRouter.route({
-            prompt: `You are PIXI. Present this news to Paras naturally and conversationally in 2-3 sentences, like a personal briefing:\n\n${summary}`,
-            priority: 'speed', maxTokens: 150
-          });
-          this.bus.emit('interface:voice:output', { text: newsResponse.content, persona: 'female' });
-          return newsResponse.content;
-        }
+        // News logic disabled
       }
+      */
 
       // ────────────────────────────────────────────────────────────────────────
       // 🧠 INTROSPECTION / EMOTION SELF-TALK
@@ -669,15 +668,13 @@ export class SovereignBrain {
             if (usedLocal && /^(hi|hey|hello|gm|good morning|morning|yo|sup|what's up|how are you|gossip|story|bored|sad|frustrated|banter|compliment|praise|night|sleep|late)/i.test(input.trim())) {
                 responseText = localReply;
             }
-            // 2. If knowledgeBase is available and intent is knowledge, use it (future: plug in knowledge module)
-            else if (capabilityMatrix.knowledgeBase && intent.domain === 'memory') {
-                // Placeholder: use localReply for now
+            // 2. If knowledgeBase is available and intent is knowledge, use it
+            else if (capabilityMatrix?.knowledgeBase && intent.domain === 'memory') {
                 responseText = localReply || 'Knowledge base response.';
             }
             // 3. If API is available and intent is research/search/analyze/complex, use API
-            else if (capabilityMatrix.api && ['research','search','analyze','code','complex'].includes(intent.domain)) {
-                // Continue with API logic below (existing code)
-                // ...existing code...
+            else if (capabilityMatrix?.api && ['research','search','analyze','code','complex'].includes(intent.domain)) {
+                // Continue with API logic below
             }
             // 4. If nothing else, fallback to localReply or graceful message
             else if (localReply) {

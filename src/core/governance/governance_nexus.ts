@@ -11,7 +11,12 @@ import { PlanningEngine } from '../planning/PlanningEngine.ts';
 import { memorySystem } from '../memory/MemorySystem.ts';
 import { WorldModel } from '../world/WorldModel.ts';
 import { EvolutionCore } from '../evolution/EvolutionCore.ts';
-import { GuardianCore } from '../../guardian_layer/GuardianCore.ts';
+// import { GuardianCore } from '../../guardian_layer/GuardianCore.ts';
+class GuardianCoreStub {
+  constructor(memory: any) {}
+  pulse() {}
+}
+const GuardianCore: any = GuardianCoreStub;
 import { SoulCore } from '../identity/Soul.ts';
 import { ReasoningCore } from '../reasoning_engine.ts';
 

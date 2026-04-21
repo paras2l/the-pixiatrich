@@ -14,26 +14,90 @@ export class SovereignSupabaseClient {
       return null;
     }
 
+    const dispatch = this.dispatch.bind(this);
+
     return {
-      from: (table: string) => ({
-        upsert: async (data: any, options: any) => this.dispatch('POST', table, data),
-        select: (column: string) => ({
-          eq: (field: string, val: any) => ({
-            eq: (field2: string, val2: any) => ({
-              single: async () => this.dispatch('GET', table, { [field]: val, [field2]: val2 })
-            })
-          })
-        }),
-        rpc: async (fn: string, params: any) => this.dispatch('POST', `rpc/${fn}`, params)
-      }),
-      rpc: async (fn: string, params: any) => this.dispatch('POST', `rpc/${fn}`, params)
+      from: (table: string) => {
+        const chain: any = {
+          params: {} as Record<string, any>,
+          upsert: async (data: any) => dispatch('POST', table, data),
+          select: (columns: string = '*') => {
+            // In a real client, columns would be used. 
+            return chain;
+          },
+          eq: (field: string, value: any) => {
+            chain.params[field] = value;
+            return chain;
+          },
+          // Make the chain thenable so it can be awaited
+          then: (onfulfilled?: (value: any) => any) => {
+            return dispatch('GET', table, chain.params).then(onfulfilled);
+          },
+          single: async () => {
+            // For single, we'd ideally tell dispatch to expect a single object
+            return dispatch('GET', table, chain.params);
+          }
+        };
+        return chain;
+      },
+      rpc: async (fn: string, params: any) => dispatch('POST', `rpc/${fn}`, params)
     };
   }
 
   private async dispatch(method: string, path: string, payload?: any) {
-    // Sovereign fetch implementation purging 'axios' or 'official-sdk'
-    console.log(`📡 [SOVEREIGN:CLOUD] Dispatched ${method} to ${path}`);
-    return { data: null, error: null }; // Simulation of reified network layer
+    const isRpc = path.startsWith('rpc/');
+    const url = `${this.url}/rest/v1/${path}`;
+    
+    const headers: Record<string, string> = {
+      'apikey': this.key,
+      'Authorization': `Bearer ${this.key}`,
+      'Content-Type': 'application/json',
+    };
+
+    if (method === 'POST' && !isRpc) {
+      headers['Prefer'] = 'resolution=merge-duplicates';
+    }
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second window for slower links
+
+    try {
+      let fetchUrl = url;
+      let options: RequestInit = {
+        method,
+        headers,
+        signal: controller.signal
+      };
+
+      if (method === 'GET' && payload) {
+        const query = new URLSearchParams();
+        Object.entries(payload).forEach(([k, v]) => {
+          query.append(k, `eq.${v}`);
+        });
+        fetchUrl += `?${query.toString()}`;
+      } else if (payload) {
+        options.body = JSON.stringify(payload);
+      }
+
+      console.log(`📡 [SOVEREIGN:CLOUD] Dispatching ${method} to ${fetchUrl}`);
+      const response = await fetch(fetchUrl, options);
+      clearTimeout(timeoutId);
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`❌ [SOVEREIGN:CLOUD] Error: ${response.status} ${errorText}`);
+        return { data: null, error: errorText };
+      }
+
+      const data = response.status === 204 ? null : await response.json();
+      return { data, error: null };
+    } catch (error: any) {
+      clearTimeout(timeoutId);
+      const isTimeout = error.name === 'AbortError';
+      const msg = isTimeout ? 'Network Timeout (8s)' : error.message;
+      console.error(`❌ [SOVEREIGN:CLOUD] ${isTimeout ? '⌛' : '💥'} Error:`, msg);
+      return { data: null, error: msg };
+    }
   }
 }
 

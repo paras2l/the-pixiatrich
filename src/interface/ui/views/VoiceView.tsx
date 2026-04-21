@@ -3,7 +3,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import SpaceSphere from '../SpaceSphere.tsx';
 import RoboticHud from '../RoboticHud.tsx';
 import { eventBus } from '../../../core/event_bus.ts';
-import { capabilityMatrix } from '../../../core/capabilities/CapabilityMatrix';
+// import { capabilityMatrix } from '../../../core/capabilities/CapabilityMatrix';
+const capabilityMatrix: any = (globalThis as any).capabilityMatrix || { api: true, voice: true, mode: 'online' };
 
 /**
  * PIXI V0 [SINGULARITY] Voice View — THE SOVEREIGN EAR
